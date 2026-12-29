@@ -37,7 +37,24 @@
 
     /* Form Styles */
     form { padding: 14px 16px; }
-    .section-title { background: #e0f2fe; color: #0c4a6e; padding: 8px 12px; border-left: 4px solid #0284c7; font-weight: bold; margin: 18px 0 12px; border-radius: 4px; font-size: 15px; }
+    .section-title { background: #e0f2fe; color: #0c4a6e; padding: 8px 12px; border-left: 4px solid #0284c7; font-weight: bold; margin: 18px 0 12px; border-radius: 4px; font-size: 15px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .dir-status-badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 12px; background: #fff; color: #0369a1; border: 1px solid #7dd3fc; }
+    .dir-status-badge.ready { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .dir-status-badge.err { background: #fee2e2; color: #991b1b; border-color: #fca5a5; cursor: pointer; }
+
+    .quick-search-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; position: relative; }
+    .quick-search-box label { display: block; margin-bottom: 6px; color: #1e3a8a; font-size: 13px; font-weight: 700; }
+    .quick-search-row { display: flex; gap: 8px; align-items: center; }
+    .quick-search-row input { flex: 1; }
+    .btn-clear-search { background: #e2e8f0; color: #334155; border: none; padding: 10px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-clear-search:hover { background: #cbd5e1; }
+    .quick-search-results { display: none; position: absolute; left: 12px; right: 12px; top: calc(100% - 4px); background: #fff; border: 1px solid #94a3b8; border-radius: 8px; box-shadow: 0 12px 28px rgba(15,23,42,0.18); max-height: 280px; overflow-y: auto; z-index: 50; }
+    .quick-search-item { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; font-size: 13px; line-height: 1.4; }
+    .quick-search-item:hover { background: #eef2ff; }
+    .quick-search-item strong { color: #1e1b4b; display: block; }
+    .quick-search-item small { color: #475569; }
+    .quick-search-empty { padding: 10px 12px; font-size: 13px; color: #64748b; text-align: center; }
+
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
     body.desktop-forced .grid { grid-template-columns: repeat(3, 1fr); }
     .field { display: flex; flex-direction: column; }
@@ -58,6 +75,7 @@
     .btn-img-clear { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
     .btn-img-clear:hover { background: #fecaca; }
     input:focus, select:focus { outline: none; border-color: #4338ca; box-shadow: 0 0 0 2px rgba(67,56,202,0.15); }
+    .locked-field { background-color: #f1f5f9 !important; color: #334155; cursor: not-allowed; }
     .blocked { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; cursor: not-allowed; }
     .input-error { border-color: #dc2626 !important; background-color: #fef2f2 !important; }
     .udise-info { display: none; margin-top: 5px; padding: 6px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
@@ -136,6 +154,9 @@
     .pill-no { background: #ffe4e6; color: #9f1239; }
     .doc-link { color: #2563eb; font-weight: 600; text-decoration: none; margin-right: 8px; }
     .doc-link:hover { text-decoration: underline; }
+    .school-table-footer { padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #475569; }
+    .btn-load-more { background: #4338ca; color: #fff; border: none; padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-load-more:hover { background: #3730a3; }
     #repLoading { text-align: center; padding: 36px; font-weight: 600; color: #4338ca; }
 
     /* Modals */
@@ -198,13 +219,26 @@
           </div>
           <ul>
             <li>ಪ್ರತಿ ಆಸ್ತಿ (ಸರ್ವೆ ನಂಬರ್ / ಗ್ರಾಮ ಠಾಣಾ) ಗೆ ಪ್ರತ್ಯೇಕವಾಗಿ ನಮೂದಿಸಿ (ಒಂದೇ UDISE ಗೆ ಗರಿಷ್ಠ <strong>5</strong> ನಮೂದುಗಳು).</li>
-            <li><strong>ಸ್ವಂತ ಕಟ್ಟಡ (J)</strong> ಮತ್ತು <strong>ಜಾಗ ಮಂಜೂರು (L)</strong> ಎರಡೂ <strong>"ಇಲ್ಲ"</strong> ಎಂದಾದರೆ, ಉಳಿದ ಪ್ರಶ್ನೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ಬಂಧಿಸಲ್ಪಡುತ್ತವೆ — ನೇರವಾಗಿ <strong>Submit</strong> ಮಾಡಬಹುದು.</li>
+            <li><strong>ಸ್ವಂತ ಕಟ್ಟಡ (K)</strong> ಮತ್ತು <strong>ಜಾಗ ಮಂಜೂರು (M)</strong> ಎರಡೂ <strong>"ಇಲ್ಲ"</strong> ಎಂದಾದರೆ, ಉಳಿದ ಪ್ರಶ್ನೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ಬಂಧಿಸಲ್ಪಡುತ್ತವೆ — ನೇರವಾಗಿ <strong>Submit</strong> ಮಾಡಬಹುದು.</li>
             <li>ಪಹಣಿ/ಇ-ಖಾತಾ ಮತ್ತು ಆಸ್ತಿ ಫೋಟೋ ಚಿತ್ರಗಳು ತಲಾ <strong>1 MB ಗಿಂತ ಕಡಿಮೆ</strong> ಇರಬೇಕು.</li>
             <li>ಮೊಬೈಲ್ <strong>GPS (Location)</strong> ಆನ್ ಮಾಡಿ, ಶಾಲಾ ಆಸ್ತಿ ಸ್ಥಳದಲ್ಲಿ ನಿಂತು Geotag ಪಡೆಯಿರಿ.</li>
           </ul>
         </div>
 
-        <div class="section-title">A. ಶಾಲೆಯ ವಿವರ</div>
+        <div class="section-title">
+          <span>A. ಶಾಲೆಯ ವಿವರ</span>
+          <span id="dirStatusBadge" class="dir-status-badge" onclick="retryLoadSchoolDirectory()">⏳ ಶಾಲಾ ಪಟ್ಟಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ...</span>
+        </div>
+
+        <div class="quick-search-box">
+          <label for="quickSchoolSearch">🔍 ತ್ವರಿತ ಶಾಲೆ / UDISE ಹುಡುಕಾಟ (ಐಚ್ಛಿಕ — ನೇರವಾಗಿ ಶಾಲೆ ಆಯ್ಕೆಮಾಡಲು / Reverse Order Selection):</label>
+          <div class="quick-search-row">
+            <input type="text" id="quickSchoolSearch" placeholder="ಶಾಲೆಯ ಹೆಸರು ಅಥವಾ UDISE ಕೋಡ್ ಟೈಪ್ ಮಾಡಿ (ಉದಾ: 292701... ಅಥವಾ GHPS) — ಜಿಲ್ಲೆ, ತಾಲ್ಲೂಕು, ಕ್ಲಸ್ಟರ್ ತಾನಾಗಿ ತುಂಬುತ್ತದೆ..." autocomplete="off">
+            <button type="button" class="btn-clear-search" onclick="clearQuickSearch()">✕ ತೆರವು</button>
+          </div>
+          <div id="quickSchoolResults" class="quick-search-results"></div>
+        </div>
+
         <div class="grid">
           <div class="field">
             <label>ಜಿಲ್ಲೆ <span class="req">*</span></label>
@@ -216,17 +250,25 @@
           </div>
           <div class="field">
             <label>ಕ್ಲಸ್ಟರ್ <span class="req">*</span></label>
-            <input type="text" id="cluster" name="cluster" required>
+            <select id="cluster" name="cluster" required><option value="">ಮೊದಲು ತಾಲ್ಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ</option></select>
           </div>
           <div class="field">
             <label>ಶಾಲೆಯ ಹೆಸರು <span class="req">*</span></label>
-            <input type="text" id="schoolName" name="schoolName" required>
+            <select id="schoolName" name="schoolName" required><option value="">ಮೊದಲು ಕ್ಲಸ್ಟರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ</option></select>
           </div>
           <div class="field">
             <label>UDISE ಕೋಡ್ <span class="req">*</span></label>
-            <input type="text" id="udise" name="udise" maxlength="11" pattern="[0-9]{11}" title="11 ಅಂಕಿಯ UDISE ಕೋಡ್ ನಮೂದಿಸಿ" required>
+            <input type="text" id="udise" name="udise" class="locked-field" maxlength="11" pattern="[0-9]{11}" title="ಶಾಲೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿದಾಗ UDISE ಕೋಡ್ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತುಂಬುತ್ತದೆ (ಲಾಕ್ ಮಾಡಲಾಗಿದೆ)" readonly required>
             <div id="udiseInfo" class="udise-info"></div>
-            <span class="hint">ಒಂದೇ UDISE ಕೋಡ್‌ಗೆ ಗರಿಷ್ಠ 5 ಸರ್ವೆ ನಂಬರ್‌ಗಳನ್ನು ನಮೂದಿಸಬಹುದು.</span>
+            <span class="hint">ಶಾಲೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿದಾಗ UDISE ಕೋಡ್ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತುಂಬುತ್ತದೆ ಮತ್ತು ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ (ಗರಿಷ್ಠ 5 ನಮೂದುಗಳು).</span>
+          </div>
+          <div class="field">
+            <label>ಶಾಲಾ ಕಾರ್ಯಾಚರಣೆಯ ಸ್ಥಿತಿ <span class="req">*</span></label>
+            <select id="schoolStatus" name="schoolStatus" required>
+              <option value="">ಆಯ್ಕೆಮಾಡಿ</option>
+              <option value="Operational">Operational</option>
+              <option value="Closed">Closed</option>
+            </select>
           </div>
           <div class="field">
             <label>ಮುಖ್ಯ ಶಿಕ್ಷಕರ ಹೆಸರು <span class="req">*</span></label>
@@ -494,8 +536,8 @@
         </div>
 
         <div class="filters">
-          <select id="repDistFilter" onchange="renderReport()"><option value="All">ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು / All Districts (8)</option></select>
-          <input type="text" id="repSearchBox" placeholder="ಶಾಲೆ, ತಾಲ್ಲೂಕು ಅಥವಾ UDISE ಹುಡುಕಿ..." oninput="renderReport()">
+          <select id="repDistFilter" onchange="schoolTableLimit = 300; renderReport()"><option value="All">ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು / All Districts (8)</option></select>
+          <input type="text" id="repSearchBox" placeholder="ಶಾಲೆ, ತಾಲ್ಲೂಕು ಅಥವಾ UDISE ಹುಡುಕಿ..." oninput="schoolTableLimit = 300; renderReport()">
         </div>
 
         <!-- TAB 1: OVERVIEW -->
@@ -535,6 +577,7 @@
               <tbody id="schoolBody"></tbody>
             </table>
           </div>
+          <div id="schoolTableFooter" class="school-table-footer" style="display:none;"></div>
         </div>
       </div>
     </div>
@@ -552,7 +595,7 @@
         <div class="reminder-steps">
           <ol>
             <li><strong>ಪ್ರತಿ ಆಸ್ತಿಗೆ ಒಂದು ನಮೂದು:</strong> ಒಂದು ಶಾಲೆಗೆ ಹಲವು ಸರ್ವೆ ನಂಬರ್‌ಗಳಿದ್ದರೆ, ಪ್ರತಿ ಆಸ್ತಿಗೆ ಪ್ರತ್ಯೇಕವಾಗಿ ಸಲ್ಲಿಸಿ (ಒಂದೇ UDISE ಕೋಡ್‌ಗೆ ಗರಿಷ್ಠ <strong>5</strong> ನಮೂದುಗಳು).</li>
-            <li><strong>ಸ್ವಂತ ಕಟ್ಟಡ &amp; ಜಾಗ ಇಲ್ಲದಿದ್ದರೆ:</strong> ಕಾಲಂ J (ಸ್ವಂತ ಕಟ್ಟಡ) ಮತ್ತು ಕಾಲಂ L (ಜಾಗ ಮಂಜೂರು) ಎರಡಕ್ಕೂ <strong>"ಇಲ್ಲ"</strong> ಆಯ್ಕೆಮಾಡಿದರೆ, ಉಳಿದ ಪ್ರಶ್ನೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ಬಂಧಿಸಲ್ಪಡುತ್ತವೆ. ನೀವು ನೇರವಾಗಿ <strong>Submit</strong> ಮಾಡಬಹುದು.</li>
+            <li><strong>ಸ್ವಂತ ಕಟ್ಟಡ &amp; ಜಾಗ ಇಲ್ಲದಿದ್ದರೆ:</strong> ಕಾಲಂ K (ಸ್ವಂತ ಕಟ್ಟಡ) ಮತ್ತು ಕಾಲಂ M (ಜಾಗ ಮಂಜೂರು) ಎರಡಕ್ಕೂ <strong>"ಇಲ್ಲ"</strong> ಆಯ್ಕೆಮಾಡಿದರೆ, ಉಳಿದ ಪ್ರಶ್ನೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ಬಂಧಿಸಲ್ಪಡುತ್ತವೆ. ನೀವು ನೇರವಾಗಿ <strong>Submit</strong> ಮಾಡಬಹುದು.</li>
             <li><strong>ಚಿತ್ರಗಳ ಗಾತ್ರ:</strong> ಪಹಣಿ / ಇ-ಖಾತಾ ಮತ್ತು ಆಸ್ತಿ ಫೋಟೋ ತಲಾ <strong>1 MB ಗಿಂತ ಕಡಿಮೆ</strong> ಇರಬೇಕು.</li>
             <li><strong>GPS / Geotag:</strong> ಶಾಲಾ ಆಸ್ತಿಯ ಸ್ಥಳದಲ್ಲೇ ನಿಂತು ಮೊಬೈಲ್ Location ಆನ್ ಮಾಡಿ Geotag ಪಡೆಯಿರಿ.</li>
           </ol>
@@ -574,8 +617,8 @@
       <div class="modal-body geo-alert-body">
         <strong>ಗಮನಿಸಿ (Reminder):</strong>
         <div class="reminder-steps">
-          ನೀವು <strong>"ಶಾಲೆಗೆ ಸ್ವಂತ ಕಟ್ಟಡ ಇದೆಯೇ?" (J)</strong> ಮತ್ತು <strong>"ಜಾಗ ಮಂಜೂರಾಗಿದೆಯೇ?" (L)</strong> ಎರಡಕ್ಕೂ <strong>"ಇಲ್ಲ"</strong> ಎಂದು ಆಯ್ಕೆಮಾಡಿದ್ದೀರಿ.<br><br>
-          ಆದ್ದರಿಂದ ಉಳಿದ ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳನ್ನು (M ನಿಂದ AO ವರೆಗೆ) ಖಾಲಿ ಬಿಡಲಾಗಿದೆ ಹಾಗೂ ಕಡ್ಡಾಯವಲ್ಲ. ನೀವು ಯಾವುದೇ ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿ ಇಲ್ಲದೆ ನೇರವಾಗಿ <strong>ಮಾಹಿತಿ ಸಲ್ಲಿಸಿ (Submit)</strong> ಬಟನ್ ಒತ್ತಬಹುದು.
+          ನೀವು <strong>"ಶಾಲೆಗೆ ಸ್ವಂತ ಕಟ್ಟಡ ಇದೆಯೇ?" (K)</strong> ಮತ್ತು <strong>"ಜಾಗ ಮಂಜೂರಾಗಿದೆಯೇ?" (M)</strong> ಎರಡಕ್ಕೂ <strong>"ಇಲ್ಲ"</strong> ಎಂದು ಆಯ್ಕೆಮಾಡಿದ್ದೀರಿ.<br><br>
+          ಆದ್ದರಿಂದ ಉಳಿದ ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳನ್ನು (N ನಿಂದ AP ವರೆಗೆ) ಖಾಲಿ ಬಿಡಲಾಗಿದೆ ಹಾಗೂ ಕಡ್ಡಾಯವಲ್ಲ. ನೀವು ಯಾವುದೇ ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿ ಇಲ್ಲದೆ ನೇರವಾಗಿ <strong>ಮಾಹಿತಿ ಸಲ್ಲಿಸಿ (Submit)</strong> ಬಟನ್ ಒತ್ತಬಹುದು.
         </div>
         <div class="geo-alert-actions">
           <button type="button" class="btn-geo-cancel" onclick="closeBothNoReminder()">ಮುಚ್ಚಿ / Close</button>
@@ -667,10 +710,13 @@
         distSelect.value = d.district;
         populateTaluks(d.district);
         talukSelect.value = d.taluk;
-        document.getElementById('cluster').value = d.cluster;
-        document.getElementById('schoolName').value = d.schoolName;
+        populateClusters(d.district, d.taluk);
+        clusterSelect.value = d.cluster;
+        populateSchools(d.district, d.taluk, d.cluster);
+        schoolSelect.value = d.schoolName;
         udiseInput.value = d.udise;
         checkDuplicateUdise();
+        schoolStatusSelect.value = d.schoolStatus || '';
         document.getElementById('hmName').value = d.hmName;
         document.getElementById('mobile').value = d.mobile;
         document.getElementById('totalProperties').value = d.totalProperties;
@@ -699,63 +745,489 @@
       document.getElementById('layoutModeBtn').textContent = isDesktopForced ? '📱 Mobile View' : '💻 Desktop View';
     }
 
-    // ================= EXACT 8 DISTRICTS & 53 TALUKS/BLOCKS =================
+    // ================= DEPENDENT DROPDOWNS (DISTRICT -> TALUK -> CLUSTER -> SCHOOL) & FAST SEARCH =================
     let DISTRICT_MAP = {
-      "ಮೈಸೂರು": ["ಮೈಸೂರು ಉತ್ತರ", "ಮೈಸೂರು ದಕ್ಷಿಣ", "ಮೈಸೂರು ಗ್ರಾಮಾಂತರ", "ನಂಜನಗೂಡು", "ಹೆಗ್ಗಡದೇವನಕೋಟೆ", "ಹುಣಸೂರು", "ಕೃಷ್ಣರಾಜನಗರ", "ಪಿರಿಯಾಪಟ್ಟಣ", "ತಿರುಮಕೂಡಲು ನರಸೀಪುರ"],
-      "ಮಂಡ್ಯ": ["ಮಂಡ್ಯ ದಕ್ಷಿಣ", "ಮಂಡ್ಯ ಉತ್ತರ", "ಕೃಷ್ಣರಾಜಪೇಟೆ", "ಮದ್ದೂರು", "ಮಳವಳ್ಳಿ", "ನಾಗಮಂಗಲ", "ಪಾಂಡವಪುರ", "ಶ್ರೀರಂಗಪಟ್ಟಣ"],
-      "ಹಾಸನ": ["ಹಾಸನ", "ಅರಸೀಕೆರೆ", "ಚನ್ನರಾಯಪಟ್ಟಣ", "ಹೊಳೆನರಸೀಪುರ", "ಸಕಲೇಶಪುರ", "ಆಲೂರು", "ಅರಕಲಗೂಡು", "ಬೇಲೂರು"],
-      "ಚಾಮರಾಜನಗರ": ["ಚಾಮರಾಜನಗರ", "ಗುಂಡ್ಲುಪೇಟೆ", "ಕೊಳ್ಳೇಗಾಲ", "ಯಳಂದೂರು", "ಹನೂರು"],
-      "ಕೊಡಗು": ["ಮಡಿಕೇರಿ", "ಸೋಮವಾರಪೇಟೆ", "ವಿರಾಜಪೇಟೆ"],
-      "ದಕ್ಷಿಣ ಕನ್ನಡ": ["ಮಂಗಳೂರು ಉತ್ತರ", "ಮಂಗಳೂರು ದಕ್ಷಿಣ", "ಮೂಡುಬಿದಿರೆ", "ಬಂಟ್ವಾಳ", "ಬೆಳ್ತಂಗಡಿ", "ಪುತ್ತೂರು", "ಸುಳ್ಯ"],
-      "ಉಡುಪಿ": ["ಉಡುಪಿ", "ಬ್ರಹ್ಮಾವರ", "ಬೈಂದೂರು", "ಕಾರ್ಕಳ", "ಕುಂದಾಪುರ"],
-      "ಚಿಕ್ಕಮಗಳೂರು": ["ಚಿಕ್ಕಮಗಳೂರು", "ಕಡೂರು", "ತರೀಕೆರೆ", "ಮೂಡಿಗೆರೆ", "ಕೊಪ್ಪ", "ನರಸಿಂಹರಾಜಪುರ", "ಶೃಂಗೇರಿ", "ಬಿರೂರು"]
+      "CHAMARAJANAGARA": ["CHAMARAJA NAGAR", "GUNDULPET", "HANUR", "KOLLEGAL", "YELANDUR"],
+      "CHIKKAMANGALURU": ["BIRURU", "CHIKMAGALUR", "KADUR", "KOPPA", "MOODIGERE", "NARASIMHARAJAPURA", "SRINGERI", "TARIKERE"],
+      "DAKSHINA KANNADA": ["BANTWAL", "BELTHANGADY", "MANGALURU NORTH", "MANGALURU SOUTH", "MOODABIDRE", "PUTTUR", "SULLIA"],
+      "HASSAN": ["ALUR", "ARAKALAGUDU", "ARASIKERE", "BELUR", "CHANNARAYAPATNA", "HASSAN", "HOLENARASIPURA", "SAKALESHAPURA"],
+      "KODAGU": ["MADIKERI", "SOMAVARPET", "VIRAJPET"],
+      "MANDYA": ["KRISHNARAJA PET", "MADDUR", "MALAVALLY", "MANDYA NORTH", "MANDYA SOUTH", "NAGAMANGALA", "PANDAVAPURA", "SRIRANGA PATNA"],
+      "MYSURU": ["H.D.KOTE", "HUNSUR", "K.R.NAGARA", "MYSORE NORTH", "MYSORE RURAL", "MYSORE SOUTH", "NANJANAGUD", "PERIYA PATNA", "T.N.PURA"],
+      "UDUPI": ["BRAHAMAVARA", "BYNDOOR", "KARKALA", "KUNDAPURA", "UDUPI"]
     };
+    let CLUSTER_MAP = {};
+    let SCHOOL_LIST_MAP = {};
+    let ALL_SCHOOLS_INDEX = [];
+    let isDirectoryLoaded = false;
+
+    const DIR_LOCAL_CACHE_KEY = 'mysore_school_dir_v1';
+    const DIR_LOCAL_CACHE_TTL = 6 * 60 * 60 * 1000; // 6 hours
 
     const distSelect = document.getElementById('district');
     const talukSelect = document.getElementById('taluk');
+    const clusterSelect = document.getElementById('cluster');
+    const schoolSelect = document.getElementById('schoolName');
+    const schoolStatusSelect = document.getElementById('schoolStatus');
+    const udiseInput = document.getElementById('udise');
+    const udiseInfo = document.getElementById('udiseInfo');
+    const submitBtn = document.getElementById('submitBtn');
+    const dirStatusBadge = document.getElementById('dirStatusBadge');
+    const quickSearchInput = document.getElementById('quickSchoolSearch');
+    const quickSearchResults = document.getElementById('quickSchoolResults');
+
+    function fastSortStr(a, b) {
+      return a < b ? -1 : (a > b ? 1 : 0);
+    }
+
+    function updateDirBadge(text, cls) {
+      if (!dirStatusBadge) return;
+      dirStatusBadge.textContent = text;
+      dirStatusBadge.className = 'dir-status-badge' + (cls ? ' ' + cls : '');
+    }
+
+    function readLocalSchoolCache() {
+      try {
+        const raw = localStorage.getItem(DIR_LOCAL_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.ts || !parsed.dir) return null;
+        if (Date.now() - parsed.ts > DIR_LOCAL_CACHE_TTL) return null;
+        return parsed.dir;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writeLocalSchoolCache(dir) {
+      try {
+        localStorage.setItem(DIR_LOCAL_CACHE_KEY, JSON.stringify({ ts: Date.now(), dir: dir }));
+      } catch (e) {
+        // Ignore storage quota or private mode errors
+      }
+    }
+
+    function buildSchoolHierarchy(dir) {
+      if (!dir || !Array.isArray(dir.schools) || dir.schools.length === 0) return;
+
+      const prevDist = distSelect.value;
+      const prevTaluk = talukSelect.value;
+      const prevCluster = clusterSelect.value;
+      const prevSchool = schoolSelect.value;
+
+      const newDistSet = {};
+      const newClusterSet = {};
+      const newSchoolMap = {};
+      const flatIndex = new Array(dir.schools.length);
+      let flatCount = 0;
+
+      for (let i = 0; i < dir.schools.length; i++) {
+        const item = dir.schools[i];
+        const dist = dir.districts[item[0]];
+        const taluk = dir.taluks[item[1]];
+        const cluster = dir.clusters[item[2]];
+        const name = item[3];
+        const udise = item[4];
+        const status = item[5];
+
+        if (!dist || !taluk || !name) continue;
+
+        if (!newDistSet[dist]) newDistSet[dist] = Object.create(null);
+        newDistSet[dist][taluk] = true;
+
+        if (!newClusterSet[dist]) newClusterSet[dist] = Object.create(null);
+        if (!newClusterSet[dist][taluk]) newClusterSet[dist][taluk] = Object.create(null);
+        newClusterSet[dist][taluk][cluster] = true;
+
+        if (!newSchoolMap[dist]) newSchoolMap[dist] = Object.create(null);
+        if (!newSchoolMap[dist][taluk]) newSchoolMap[dist][taluk] = Object.create(null);
+        if (!newSchoolMap[dist][taluk][cluster]) newSchoolMap[dist][taluk][cluster] = [];
+        newSchoolMap[dist][taluk][cluster].push({ name: name, udise: udise, status: status });
+
+        flatIndex[flatCount++] = {
+          d: dist,
+          t: taluk,
+          c: cluster,
+          n: name,
+          u: udise,
+          s: status,
+          k: (name + ' ' + udise + ' ' + cluster + ' ' + taluk).toLowerCase()
+        };
+      }
+      flatIndex.length = flatCount;
+
+      const newDistMap = {};
+      const distKeys = Object.keys(newDistSet);
+      for (let i = 0; i < distKeys.length; i++) {
+        const d = distKeys[i];
+        newDistMap[d] = Object.keys(newDistSet[d]).sort(fastSortStr);
+      }
+
+      const newClusterMap = {};
+      for (let i = 0; i < distKeys.length; i++) {
+        const d = distKeys[i];
+        newClusterMap[d] = {};
+        const tKeys = Object.keys(newClusterSet[d]);
+        for (let j = 0; j < tKeys.length; j++) {
+          const t = tKeys[j];
+          newClusterMap[d][t] = Object.keys(newClusterSet[d][t]).sort(fastSortStr);
+          const cKeys = newClusterMap[d][t];
+          for (let k = 0; k < cKeys.length; k++) {
+            const c = cKeys[k];
+            newSchoolMap[d][t][c].sort((a, b) => fastSortStr(a.name, b.name));
+          }
+        }
+      }
+
+      DISTRICT_MAP = newDistMap;
+      CLUSTER_MAP = newClusterMap;
+      SCHOOL_LIST_MAP = newSchoolMap;
+      ALL_SCHOOLS_INDEX = flatIndex;
+      isDirectoryLoaded = true;
+
+      populateDistricts(DISTRICT_MAP);
+      if (prevDist && DISTRICT_MAP[prevDist]) {
+        distSelect.value = prevDist;
+        populateTaluks(prevDist);
+        if (prevTaluk && CLUSTER_MAP[prevDist] && CLUSTER_MAP[prevDist][prevTaluk]) {
+          talukSelect.value = prevTaluk;
+          populateClusters(prevDist, prevTaluk);
+          if (prevCluster && SCHOOL_LIST_MAP[prevDist][prevTaluk][prevCluster]) {
+            clusterSelect.value = prevCluster;
+            populateSchools(prevDist, prevTaluk, prevCluster);
+            if (prevSchool) {
+              schoolSelect.value = prevSchool;
+              const selectedOpt = schoolSelect.options[schoolSelect.selectedIndex];
+              if (selectedOpt && selectedOpt.dataset.udise) {
+                udiseInput.value = selectedOpt.dataset.udise;
+                checkDuplicateUdise();
+                if (selectedOpt.dataset.status) schoolStatusSelect.value = selectedOpt.dataset.status;
+              }
+            }
+          }
+        }
+      }
+
+      updateDirBadge('✅ ' + flatCount + ' ಶಾಲೆಗಳು ಸಿದ್ಧ', 'ready');
+    }
 
     function populateDistricts(mapData) {
       if (mapData && Object.keys(mapData).length > 0) DISTRICT_MAP = mapData;
       const prevDist = distSelect.value;
-      distSelect.innerHTML = '<option value="">ಜಿಲ್ಲೆ ಆಯ್ಕೆಮಾಡಿ</option>';
-      Object.keys(DISTRICT_MAP).forEach(d => {
+      const frag = document.createDocumentFragment();
+      const defOpt = document.createElement('option');
+      defOpt.value = '';
+      defOpt.textContent = 'ಜಿಲ್ಲೆ ಆಯ್ಕೆಮಾಡಿ';
+      frag.appendChild(defOpt);
+
+      Object.keys(DISTRICT_MAP).sort(fastSortStr).forEach(d => {
         const opt = document.createElement('option');
-        opt.value = d; opt.textContent = d;
-        distSelect.appendChild(opt);
+        opt.value = d;
+        opt.textContent = d;
+        frag.appendChild(opt);
       });
+      distSelect.innerHTML = '';
+      distSelect.appendChild(frag);
       if (prevDist && DISTRICT_MAP[prevDist]) distSelect.value = prevDist;
     }
 
     function populateTaluks(distName) {
-      talukSelect.innerHTML = '<option value="">ತಾಲ್ಲೂಕು / ಬ್ಲಾಕ್ ಆಯ್ಕೆಮಾಡಿ</option>';
+      const frag = document.createDocumentFragment();
+      const defOpt = document.createElement('option');
+      defOpt.value = '';
+      defOpt.textContent = distName ? 'ತಾಲ್ಲೂಕು / ಬ್ಲಾಕ್ ಆಯ್ಕೆಮಾಡಿ' : 'ಮೊದಲು ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ';
+      frag.appendChild(defOpt);
+
       (DISTRICT_MAP[distName] || []).forEach(t => {
         const opt = document.createElement('option');
-        opt.value = t; opt.textContent = t;
-        talukSelect.appendChild(opt);
+        opt.value = t;
+        opt.textContent = t;
+        frag.appendChild(opt);
       });
+      talukSelect.innerHTML = '';
+      talukSelect.appendChild(frag);
+
+      clusterSelect.innerHTML = '<option value="">ಮೊದಲು ತಾಲ್ಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
+      schoolSelect.innerHTML = '<option value="">ಮೊದಲು ಕ್ಲಸ್ಟರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
+      udiseInput.value = '';
+      schoolStatusSelect.value = '';
+      checkDuplicateUdise();
     }
 
-    // Populate districts immediately before any external calls
+    function populateClusters(distName, talukName) {
+      const frag = document.createDocumentFragment();
+      const defOpt = document.createElement('option');
+      defOpt.value = '';
+      if (!talukName) {
+        defOpt.textContent = 'ಮೊದಲು ತಾಲ್ಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ';
+      } else if (!isDirectoryLoaded) {
+        defOpt.textContent = 'ಕ್ಲಸ್ಟರ್‌ಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ...';
+      } else {
+        defOpt.textContent = 'ಕ್ಲಸ್ಟರ್ ಆಯ್ಕೆಮಾಡಿ';
+      }
+      frag.appendChild(defOpt);
+
+      const list = (CLUSTER_MAP[distName] && CLUSTER_MAP[distName][talukName]) ? CLUSTER_MAP[distName][talukName] : [];
+      list.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c === 'NULL' ? 'NULL (ಕ್ಲಸ್ಟರ್ ರಹಿತ)' : c;
+        frag.appendChild(opt);
+      });
+      clusterSelect.innerHTML = '';
+      clusterSelect.appendChild(frag);
+
+      schoolSelect.innerHTML = '<option value="">ಮೊದಲು ಕ್ಲಸ್ಟರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
+      udiseInput.value = '';
+      schoolStatusSelect.value = '';
+      checkDuplicateUdise();
+    }
+
+    function populateSchools(distName, talukName, clusterName) {
+      const frag = document.createDocumentFragment();
+      const defOpt = document.createElement('option');
+      defOpt.value = '';
+      defOpt.textContent = clusterName ? 'ಶಾಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ' : 'ಮೊದಲು ಕ್ಲಸ್ಟರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ';
+      frag.appendChild(defOpt);
+
+      const list = (SCHOOL_LIST_MAP[distName] && SCHOOL_LIST_MAP[distName][talukName] && SCHOOL_LIST_MAP[distName][talukName][clusterName])
+        ? SCHOOL_LIST_MAP[distName][talukName][clusterName]
+        : [];
+      list.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.name;
+        opt.textContent = s.name + (s.udise ? ' (' + s.udise + ')' : '');
+        opt.dataset.udise = s.udise || '';
+        opt.dataset.status = s.status || '';
+        frag.appendChild(opt);
+      });
+      schoolSelect.innerHTML = '';
+      schoolSelect.appendChild(frag);
+
+      udiseInput.value = '';
+      schoolStatusSelect.value = '';
+      checkDuplicateUdise();
+    }
+
+    // ================= REVERSE-ORDER / QUICK SCHOOL SEARCH =================
+    let quickSearchTimer = null;
+
+    function selectSchoolFromQuickSearch(item) {
+      if (!item) return;
+      distSelect.value = item.d;
+      populateTaluks(item.d);
+      talukSelect.value = item.t;
+      populateClusters(item.d, item.t);
+      clusterSelect.value = item.c;
+      populateSchools(item.d, item.t, item.c);
+      schoolSelect.value = item.n;
+
+      udiseInput.value = item.u || '';
+      checkDuplicateUdise();
+      schoolStatusSelect.value = item.s || '';
+
+      quickSearchInput.value = item.n + (item.u ? ' (' + item.u + ')' : '');
+      quickSearchResults.style.display = 'none';
+      quickSearchResults.innerHTML = '';
+    }
+
+    function clearQuickSearch() {
+      quickSearchInput.value = '';
+      quickSearchResults.style.display = 'none';
+      quickSearchResults.innerHTML = '';
+    }
+
+    function renderQuickSearchResults() {
+      const q = quickSearchInput.value.trim().toLowerCase();
+      if (q.length < 2) {
+        quickSearchResults.style.display = 'none';
+        quickSearchResults.innerHTML = '';
+        return;
+      }
+      if (!isDirectoryLoaded || ALL_SCHOOLS_INDEX.length === 0) {
+        quickSearchResults.innerHTML = '<div class="quick-search-empty">⏳ ಶಾಲಾ ಪಟ್ಟಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ... ದಯವಿಟ್ಟು 1-2 ಸೆಕೆಂಡ್ ಕಾಯಿರಿ.</div>';
+        quickSearchResults.style.display = 'block';
+        return;
+      }
+
+      const activeDist = distSelect.value.trim();
+      const activeTaluk = talukSelect.value.trim();
+      const matches = [];
+      const MAX_RESULTS = 30;
+
+      // Search within selected District/Taluk first if selected; if none found there, fall back to all 11,614 schools
+      for (let pass = 0; pass < 2; pass++) {
+        const useFilter = (pass === 0) && (activeDist !== '' || activeTaluk !== '');
+        if (pass === 1 && (matches.length > 0 || (!activeDist && !activeTaluk))) break;
+
+        for (let i = 0; i < ALL_SCHOOLS_INDEX.length; i++) {
+          const item = ALL_SCHOOLS_INDEX[i];
+          if (useFilter) {
+            if (activeDist && item.d !== activeDist) continue;
+            if (activeTaluk && item.t !== activeTaluk) continue;
+          }
+          if (item.k.indexOf(q) !== -1) {
+            matches.push(item);
+            if (matches.length >= MAX_RESULTS) break;
+          }
+        }
+      }
+
+      if (matches.length === 0) {
+        quickSearchResults.innerHTML = '<div class="quick-search-empty">ಯಾವುದೇ ಶಾಲೆ ಕಂಡುಬಂದಿಲ್ಲ. ಹೆಸರು ಅಥವಾ UDISE ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.</div>';
+        quickSearchResults.style.display = 'block';
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      matches.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'quick-search-item';
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = item.n + (item.u ? ' (' + item.u + ')' : '');
+        const subEl = document.createElement('small');
+        const cLabel = item.c === 'NULL' ? 'NULL (ಕ್ಲಸ್ಟರ್ ರಹಿತ)' : item.c;
+        subEl.textContent = item.d + ' → ' + item.t + ' → ' + cLabel + (item.s ? ' • ' + item.s : '');
+        div.appendChild(titleEl);
+        div.appendChild(subEl);
+        div.addEventListener('click', () => selectSchoolFromQuickSearch(item));
+        frag.appendChild(div);
+      });
+
+      if (matches.length >= MAX_RESULTS) {
+        const note = document.createElement('div');
+        note.className = 'quick-search-empty';
+        note.textContent = 'ಮೊದಲ 30 ಫಲಿತಾಂಶಗಳನ್ನು ತೋರಿಸಲಾಗಿದೆ — ಇನ್ನಷ್ಟು ನಿಖರವಾಗಿ ಟೈಪ್ ಮಾಡಿ';
+        frag.appendChild(note);
+      }
+
+      quickSearchResults.innerHTML = '';
+      quickSearchResults.appendChild(frag);
+      quickSearchResults.style.display = 'block';
+    }
+
+    quickSearchInput.addEventListener('input', function() {
+      clearTimeout(quickSearchTimer);
+      quickSearchTimer = setTimeout(renderQuickSearchResults, 120);
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.quick-search-box')) {
+        quickSearchResults.style.display = 'none';
+      }
+    });
+
+    // Populate fallback districts immediately before any external calls
     populateDistricts(DISTRICT_MAP);
-    distSelect.addEventListener('change', function() { populateTaluks(this.value.trim()); });
+    distSelect.addEventListener('change', function() {
+      populateTaluks(this.value.trim());
+    });
+    talukSelect.addEventListener('change', function() {
+      populateClusters(distSelect.value.trim(), this.value.trim());
+    });
+    clusterSelect.addEventListener('change', function() {
+      populateSchools(distSelect.value.trim(), talukSelect.value.trim(), this.value.trim());
+    });
+    schoolSelect.addEventListener('change', function() {
+      const selectedOpt = this.options[this.selectedIndex];
+      const autoUdise = selectedOpt ? (selectedOpt.dataset.udise || '') : '';
+      const autoStatus = selectedOpt ? (selectedOpt.dataset.status || '') : '';
+      udiseInput.value = autoUdise;
+      checkDuplicateUdise();
+      schoolStatusSelect.value = autoStatus || '';
+    });
 
     const isAppsScriptEnv = typeof google !== 'undefined' && google.script && google.script.run;
 
     // [ACTION_REQUIRED]: Update with your deployed Google Apps Script Web App URL
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxFpIT8xnIyiKY0ipPiIZbQW0uZTpCOhhCh_3_aLLhXRMDB3qJKg8xJifPH3H5ATSXbLQ/exec';
 
-    if (isAppsScriptEnv) {
-      google.script.run
-        .withSuccessHandler(function(map) {
-          if (map && Object.keys(map).length > 0) populateDistricts(map);
-        })
-        .withFailureHandler(function(err) {
-          console.error('District map load fallback used:', err);
-        })
-        .getDistrictTalukMap();
+    async function postToAppsScript(payloadObj, maxAttempts) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('https://') !== 0) {
+        throw new Error('APPS_SCRIPT_URL ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ. ದಯವಿಟ್ಟು Web App /exec ಲಿಂಕ್ ಅನ್ನು ಸೇರಿಸಿ.');
+      }
+      const attempts = maxAttempts || 3;
+      let lastErr = null;
+      for (let attempt = 1; attempt <= attempts; attempt++) {
+        try {
+          const response = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            credentials: 'omit',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payloadObj)
+          });
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+          const text = await response.text();
+          let json;
+          try {
+            json = JSON.parse(text);
+          } catch (parseErr) {
+            throw new Error('Apps Script ನಿಂದ ಅಮಾನ್ಯ ಪ್ರತಿಕ್ರಿಯೆ ಬಂದಿದೆ (Web App Access = Anyone ಇದೆಯೇ ಪರಿಶೀಲಿಸಿ).');
+          }
+          if (!json || json.success === false) {
+            throw new Error((json && json.error) || 'Apps Script ಕಾರ್ಯಾಚರಣೆ ವಿಫಲವಾಗಿದೆ.');
+          }
+          return json;
+        } catch (err) {
+          lastErr = err;
+          if (attempt < attempts) {
+            await new Promise(r => setTimeout(r, attempt * 1000));
+          }
+        }
+      }
+      throw lastErr || new Error('Apps Script ಸಂಪರ್ಕ ವಿಫಲವಾಗಿದೆ.');
     }
 
-    // ================= SUPABASE CLIENT CONFIG (SAFE INIT) =================
+    function loadSchoolDirectory() {
+      updateDirBadge('⏳ ಶಾಲಾ ಪಟ್ಟಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ...', '');
+      if (isAppsScriptEnv) {
+        google.script.run
+          .withSuccessHandler(function(dir) {
+            if (dir && dir.schools && dir.schools.length > 0) {
+              writeLocalSchoolCache(dir);
+              buildSchoolHierarchy(dir);
+            } else {
+              updateDirBadge('⚠️ ಶಾಲಾ ಪಟ್ಟಿ ಲಭ್ಯವಿಲ್ಲ (ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ)', 'err');
+            }
+          })
+          .withFailureHandler(function(err) {
+            console.error('School directory load fallback used:', err);
+            updateDirBadge('⚠️ ಶಾಲಾ ಪಟ್ಟಿ ಲೋಡ್ ದೋಷ (ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ)', 'err');
+          })
+          .getSchoolDirectory();
+      } else {
+        postToAppsScript({ action: 'getSchoolDirectory' }, 3)
+          .then(res => {
+            if (res && res.directory && res.directory.schools && res.directory.schools.length > 0) {
+              writeLocalSchoolCache(res.directory);
+              buildSchoolHierarchy(res.directory);
+            } else {
+              updateDirBadge('⚠️ ಶಾಲಾ ಪಟ್ಟಿ ಲಭ್ಯವಿಲ್ಲ (ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ)', 'err');
+            }
+          })
+          .catch(err => {
+            console.error('School directory fetch error:', err);
+            updateDirBadge('⚠️ ಶಾಲಾ ಪಟ್ಟಿ ಲೋಡ್ ದೋಷ (ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ)', 'err');
+          });
+      }
+    }
+
+    function retryLoadSchoolDirectory() {
+      if (!isDirectoryLoaded) {
+        loadSchoolDirectory();
+      }
+    }
+
+    const cachedLocalDir = readLocalSchoolCache();
+    if (cachedLocalDir && cachedLocalDir.schools && cachedLocalDir.schools.length > 0) {
+      buildSchoolHierarchy(cachedLocalDir);
+    } else {
+      loadSchoolDirectory();
+    }
+
+    // ================= SUPABASE CLIENT CONFIG (SAFE INIT + PAGINATION) =================
     const SUPABASE_URL = 'https://vzchnkjbcjssyqhkvzsn.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ6Y2hua2piY2pzc3lxaGt2enNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDkwMjUsImV4cCI6MjExMzAyNTAyNX0.gxWYcrmHETiqGO_xnGegF2tHtdSVbEIuRe-Vj5mVB0k';
     let supabaseClient = null;
@@ -767,41 +1239,103 @@
       console.error('Supabase init error:', e);
     }
 
-    // ================= UDISE CHECK =================
-    let udiseCountsMap = {};
-    if (isAppsScriptEnv) {
-      google.script.run.withSuccessHandler(function(counts) {
-        udiseCountsMap = counts || {};
-        checkDuplicateUdise();
-      }).getUdiseSubmissionCounts();
-    } else if (supabaseClient) {
-      supabaseClient
-        .from('school_property_records')
-        .select('udise_code')
-        .then(function(res) {
-          if (res && res.data) {
-            const counts = {};
-            res.data.forEach(function(r) {
-              const u = String(r.udise_code || '').trim();
-              if (u) counts[u] = (counts[u] || 0) + 1;
-            });
-            udiseCountsMap = counts;
-            checkDuplicateUdise();
-          }
-        })
-        .catch(function(err) {
-          console.error('UDISE count load error:', err);
-        });
+    async function fetchAllSupabaseRows(selectCols, orderCol) {
+      if (!supabaseClient) return [];
+      const pageSize = 1000;
+      let allRows = [];
+      let from = 0;
+      while (true) {
+        let query = supabaseClient
+          .from('school_property_records')
+          .select(selectCols)
+          .range(from, from + pageSize - 1);
+        if (orderCol) {
+          query = query.order(orderCol, { ascending: true });
+        }
+        const { data, error } = await query;
+        if (error) throw error;
+        if (!data || data.length === 0) break;
+        allRows = allRows.concat(data);
+        if (data.length < pageSize) break;
+        from += pageSize;
+      }
+      return allRows;
     }
 
-    const udiseInput = document.getElementById('udise');
-    const udiseInfo = document.getElementById('udiseInfo');
-    const submitBtn = document.getElementById('submitBtn');
+    // ================= ON-DEMAND UDISE CHECK (ZERO EGRESS ON PAGE LOAD) =================
+    let udiseCountsMap = {};
+    const pendingUdiseLookups = {};
+
+    function fetchUdiseCountIfNeeded(udiseVal) {
+      const val = String(udiseVal || '').trim();
+      if (!val) return Promise.resolve(0);
+      if (udiseCountsMap[val] !== undefined) return Promise.resolve(udiseCountsMap[val]);
+      if (pendingUdiseLookups[val]) return pendingUdiseLookups[val];
+
+      if (udiseInput.value.trim() === val) {
+        udiseInfo.style.display = 'block';
+        udiseInfo.className = 'udise-info notice';
+        udiseInfo.textContent = '⏳ ಈ UDISE ಕೋಡ್‌ನ ಹಿಂದಿನ ನಮೂದುಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...';
+      }
+
+      const promise = (async () => {
+        try {
+          let count = 0;
+          if (isAppsScriptEnv) {
+            count = await new Promise((resolve, reject) => {
+              google.script.run
+                .withSuccessHandler(res => resolve(Number(res) || 0))
+                .withFailureHandler(reject)
+                .getUdiseSubmissionCount(val);
+            });
+          } else if (supabaseClient) {
+            const { count: sbCount, error } = await supabaseClient
+              .from('school_property_records')
+              .select('id', { count: 'exact', head: true })
+              .eq('udise_code', val);
+            if (error) throw error;
+            count = typeof sbCount === 'number' ? sbCount : 0;
+          }
+          udiseCountsMap[val] = count;
+          return count;
+        } catch (err) {
+          console.error('UDISE count check error:', err);
+          if (udiseInput.value.trim() === val && udiseCountsMap[val] === undefined) {
+            udiseInfo.style.display = 'none';
+          }
+          return null;
+        } finally {
+          delete pendingUdiseLookups[val];
+          if (udiseInput.value.trim() === val && udiseCountsMap[val] !== undefined) {
+            checkDuplicateUdise();
+          }
+        }
+      })();
+
+      pendingUdiseLookups[val] = promise;
+      return promise;
+    }
 
     function checkDuplicateUdise() {
       const val = udiseInput.value.trim();
-      const count = udiseCountsMap[val] || 0;
-      if (val && count >= 5) {
+      if (!val) {
+        udiseInfo.style.display = 'none';
+        udiseInput.classList.remove('input-error');
+        udiseInput.setCustomValidity('');
+        submitBtn.disabled = false;
+        return false;
+      }
+
+      if (udiseCountsMap[val] === undefined) {
+        fetchUdiseCountIfNeeded(val);
+        udiseInput.classList.remove('input-error');
+        udiseInput.setCustomValidity('');
+        submitBtn.disabled = false;
+        return false;
+      }
+
+      const count = udiseCountsMap[val];
+      if (count >= 5) {
         udiseInfo.style.display = 'block';
         udiseInfo.className = 'udise-info warn';
         udiseInfo.textContent = '⚠️ ಗರಿಷ್ಠ ಮಿತಿ ತಲುಪಿದೆ: ಈ UDISE ಕೋಡ್ (' + val + ') ಈಗಾಗಲೇ 5 ಸರ್ವೆ ನಂಬರ್‌ಗಳಿಗೆ ದಾಖಲಾಗಿದೆ.';
@@ -809,7 +1343,7 @@
         udiseInput.setCustomValidity('Maximum 5 entries per UDISE reached');
         submitBtn.disabled = true;
         return true;
-      } else if (val && count > 0) {
+      } else if (count > 0) {
         udiseInfo.style.display = 'block';
         udiseInfo.className = 'udise-info notice';
         udiseInfo.textContent = 'ℹ️ ಗಮನಿಸಿ: ಈ UDISE ಕೋಡ್‌ಗೆ ಈಗಾಗಲೇ ' + count + ' ಸರ್ವೆ ನಂಬರ್ ದಾಖಲಾಗಿವೆ (ಗರಿಷ್ಠ 5 ಗೆ ಅವಕಾಶವಿದೆ).';
@@ -1170,37 +1704,23 @@
         });
       }
 
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('https://') !== 0) {
-        throw new Error('APPS_SCRIPT_URL ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ. ದಯವಿಟ್ಟು Web App /exec ಲಿಂಕ್ ಅನ್ನು ಸೇರಿಸಿ.');
-      }
-
-      const response = await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        credentials: 'omit',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'uploadFiles',
-          udise: udise,
-          schoolName: schoolName,
-          rtcObj: rtcObj,
-          photoObj: photoObj
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error('ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ದೋಷ (HTTP ' + response.status + ')');
-      }
-
-      const result = await response.json();
-      if (!result || result.success === false) {
-        throw new Error((result && result.error) || 'Google Drive ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ.');
-      }
+      const result = await postToAppsScript({
+        action: 'uploadFiles',
+        udise: udise,
+        schoolName: schoolName,
+        rtcObj: rtcObj,
+        photoObj: photoObj
+      }, 3);
       return { docUrl: result.docUrl || '', photoUrl: result.photoUrl || '' };
     }
 
     // ================= FORM SUBMISSION =================
     document.getElementById('schoolForm').addEventListener('submit', async function(e) {
       e.preventDefault();
+      const preCheckUdise = udiseInput.value.trim();
+      if (preCheckUdise && udiseCountsMap[preCheckUdise] === undefined) {
+        await fetchUdiseCountIfNeeded(preCheckUdise);
+      }
       if (checkDuplicateUdise()) return;
       if (!supabaseClient) {
         alert('Supabase ಸಂಪರ್ಕ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟವನ್ನು Reload ಮಾಡಿ.');
@@ -1238,6 +1758,7 @@
           cluster: document.getElementById('cluster').value.trim(),
           school_name: schoolVal,
           udise_code: udiseVal,
+          school_status: document.getElementById('schoolStatus').value,
           hm_name: document.getElementById('hmName').value.trim(),
           mobile: document.getElementById('mobile').value.trim(),
           village_name: document.getElementById('village').value.trim(),
@@ -1298,6 +1819,7 @@
               cluster: payload.cluster,
               schoolName: payload.school_name,
               udise: payload.udise_code,
+              schoolStatus: payload.school_status,
               hmName: payload.hm_name,
               mobile: payload.mobile,
               totalProperties: totalPropRaw
@@ -1310,9 +1832,12 @@
           status.className = 'success';
           status.textContent = 'ಮಾಹಿತಿ ನೀಡಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು! ಚಿತ್ರಗಳು Google Drive ನಲ್ಲಿ ಹಾಗೂ ವಿವರಗಳು Supabase ನಲ್ಲಿ ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಾಗಿವೆ.';
           document.getElementById('schoolForm').reset();
+          clearQuickSearch();
           clearImagePreview('rtcFile', 'rtcPreview');
           clearImagePreview('photoFile', 'photoPreview');
           talukSelect.innerHTML = '<option value="">ಮೊದಲು ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
+          clusterSelect.innerHTML = '<option value="">ಮೊದಲು ತಾಲ್ಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
+          schoolSelect.innerHTML = '<option value="">ಮೊದಲು ಕ್ಲಸ್ಟರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
           resetAllToggles();
 
           if (totalPropsNum > 1) {
@@ -1344,6 +1869,7 @@
     let isReportView = false, reportLoaded = false;
     let REPORT_DATA = { taluks: [], schools: [] };
     let MODAL_LISTS = {};
+    let schoolTableLimit = 300;
 
     function toggleMainView() {
       isReportView = !isReportView;
@@ -1387,11 +1913,12 @@
       const taluks = buildTalukStats(schools);
       REPORT_DATA = { generatedAt: timeStr, schools: schools, taluks: taluks };
       reportLoaded = true;
+      schoolTableLimit = 300;
 
       document.getElementById('repUpdatedAt').textContent = 'ನವೀಕರಣ: ' + timeStr;
       const sel = document.getElementById('repDistFilter');
       sel.innerHTML = '<option value="All">ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು / All Districts (8)</option>';
-      Object.keys(DISTRICT_MAP).forEach(d => {
+      Object.keys(DISTRICT_MAP).sort(fastSortStr).forEach(d => {
         const opt = document.createElement('option');
         opt.value = d; opt.textContent = d;
         sel.appendChild(opt);
@@ -1429,15 +1956,7 @@
       }
 
       try {
-        const { data, error } = await supabaseClient
-          .from('school_property_records')
-          .select('*')
-          .order('id', { ascending: true });
-
-        if (error) {
-          document.getElementById('repLoading').textContent = 'ವರದಿ ದೋಷ: ' + error.message;
-          return;
-        }
+        const data = await fetchAllSupabaseRows('*', 'id');
 
         const schools = (data || []).map(r => {
           const geoRaw = String(r.geo_location || '').trim();
@@ -1447,8 +1966,10 @@
           return {
             district: String(r.district || '').trim(),
             taluk: String(r.taluk || '').trim(),
+            cluster: String(r.cluster || '').trim(),
             schoolName: String(r.school_name || '').trim(),
             udise: String(r.udise_code || '').trim(),
+            schoolStatus: String(r.school_status || '').trim(),
             hmName: String(r.hm_name || '').trim(),
             hasOwnBuilding: String(r.has_own_building || '').trim(),
             runningPlace: String(r.school_running_place || '').trim(),
@@ -1489,19 +2010,29 @@
       const list = MODAL_LISTS[key] || [];
       document.getElementById('ddTitle').textContent = title;
       document.getElementById('ddSub').textContent = (sub ? sub + ' • ' : '') + list.length + ' ಶಾಲೆಗಳು / Records';
-      document.getElementById('ddBody').innerHTML = list.length === 0
+      const displayList = list.slice(0, 300);
+      let html = displayList.length === 0
         ? '<p style="text-align:center;color:#64748b;padding:20px;">ಈ ವಿಭಾಗದಲ್ಲಿ ಯಾವುದೇ ಶಾಲೆಗಳು ದಾಖಲಾಗಿಲ್ಲ.</p>'
-        : list.map(s => {
+        : displayList.map(s => {
             let links = '';
             if (s.docUrl && s.docUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + s.docUrl + '" target="_blank">📄 ದಾಖಲೆ</a>';
             if (s.photoUrl && s.photoUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + s.photoUrl + '" target="_blank">📷 ಫೋಟೋ</a>';
             if (s.geotagUrl && s.geotagUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + s.geotagUrl + '" target="_blank">📍 Map</a>';
 
-            return '<div class="dd-item"><div><strong>' + (s.schoolName || 'Unnamed') + '</strong><br><small style="color:#475569;">' + s.district + ' • ' + s.taluk + ' • UDISE: ' + s.udise + ' • HM: ' + (s.hmName || '—') + '</small></div><div>' + (links || '<small style="color:#94a3b8;">No Docs</small>') + '</div></div>';
+            return '<div class="dd-item"><div><strong>' + (s.schoolName || 'Unnamed') + '</strong>' + (s.schoolStatus ? ' <small style="color:#0f766e;">(' + s.schoolStatus + ')</small>' : '') + '<br><small style="color:#475569;">' + s.district + ' • ' + s.taluk + ' • UDISE: ' + s.udise + ' • HM: ' + (s.hmName || '—') + '</small></div><div>' + (links || '<small style="color:#94a3b8;">No Docs</small>') + '</div></div>';
           }).join('');
+      if (list.length > 300) {
+        html += '<p style="text-align:center;color:#64748b;font-size:12px;">ಮೊದಲ 300 ದಾಖಲೆಗಳನ್ನು ತೋರಿಸಲಾಗಿದೆ (ಒಟ್ಟು ' + list.length + '). ಇತರ ಶಾಲೆಗಳನ್ನು ಹುಡುಕಲು "ಶಾಲಾ ಪಟ್ಟಿ" ಟ್ಯಾಬ್ ಬಳಸಿ.</p>';
+      }
+      document.getElementById('ddBody').innerHTML = html;
       document.getElementById('ddModal').style.display = 'flex';
     }
     function closeModal() { document.getElementById('ddModal').style.display = 'none'; }
+
+    function showMoreSchoolRows() {
+      schoolTableLimit += 300;
+      renderReport();
+    }
 
     function renderReport() {
       MODAL_LISTS = {};
@@ -1557,7 +2088,7 @@
       const dList = Object.values(dMap).map(d => {
         d.pct = d.total > 0 ? d.done / d.total : 0;
         return d;
-      }).sort((a, b) => b.pct - a.pct || b.total - a.total || a.district.localeCompare(b.district));
+      }).sort((a, b) => b.pct - a.pct || b.total - a.total || fastSortStr(a.district, b.district));
 
       const maxTotal = Math.max(...dList.map(x => x.total), 1);
       document.getElementById('distBarsList').innerHTML = dList.map((d, idx) => {
@@ -1602,7 +2133,7 @@
           if (t.district !== d.district) return false;
           if (q && (t.taluk + ' ' + t.district).toLowerCase().indexOf(q) === -1) return false;
           return true;
-        }).sort((a, b) => b.pct - a.pct || b.total - a.total || a.taluk.localeCompare(b.taluk));
+        }).sort((a, b) => b.pct - a.pct || b.total - a.total || fastSortStr(a.taluk, b.taluk));
 
         return '<div class="dist-acc"><div class="dist-acc-hdr"><span>📍 ' + d.district + ' (' + d.talukCount + ' ತಾಲ್ಲೂಕು)</span>' +
           '<span>ಒಟ್ಟು: ' + d.total + ' • ಇ-ಖಾತೆ: ' + d.done + ' (' + (d.pct * 100).toFixed(1) + '%)</span></div>' +
@@ -1615,24 +2146,35 @@
           '</tbody></table></div></div>';
       }).join('');
 
-      document.getElementById('schoolBody').innerHTML = filteredSchools.map(s => {
+      const visibleSchools = filteredSchools.slice(0, schoolTableLimit);
+      document.getElementById('schoolBody').innerHTML = visibleSchools.map(s => {
         const pillCls = s.eKhata === 'ಹೌದು' ? 'pill-yes' : (s.eKhata === 'ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ' ? 'pill-proc' : 'pill-no');
         let links = '';
         if (s.docUrl && s.docUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + s.docUrl + '" target="_blank">📄 ದಾಖಲೆ</a>';
         if (s.photoUrl && s.photoUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + s.photoUrl + '" target="_blank">📷 ಫೋಟೋ</a>';
         if (s.geotagUrl && s.geotagUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + s.geotagUrl + '" target="_blank">📍 Map</a>';
-        return '<tr><td><strong>' + (s.schoolName || '—') + '</strong><br><small style="color:#64748b;">UDISE: ' + s.udise + '</small></td>' +
+        return '<tr><td><strong>' + (s.schoolName || '—') + '</strong>' + (s.schoolStatus ? ' <small style="color:#0f766e;">(' + s.schoolStatus + ')</small>' : '') + '<br><small style="color:#64748b;">UDISE: ' + s.udise + '</small></td>' +
           '<td>' + s.district + '<br><small style="color:#64748b;">' + s.taluk + '</small></td>' +
           '<td>' + (s.docType || '—') + '<br><small>' + (s.surveyOrGrama || '—') + '</small></td>' +
           '<td><span class="pill ' + pillCls + '">' + (s.eKhata || '—') + '</span><br><small>Tax: ' + (s.taxStatus || '—') + '</small></td>' +
           '<td>ಒತ್ತುವರಿ: ' + (s.encroach || 'ಇಲ್ಲ') + '<br>ನ್ಯಾಯಾಲಯ: ' + (s.court || 'ಇಲ್ಲ') + '</td>' +
           '<td>' + (links || '—') + '</td></tr>';
       }).join('');
+
+      const footer = document.getElementById('schoolTableFooter');
+      if (filteredSchools.length > visibleSchools.length) {
+        footer.style.display = 'flex';
+        footer.innerHTML = '<span>ತೋರಿಸಲಾಗುತ್ತಿದೆ: <strong>' + visibleSchools.length + '</strong> / ' + filteredSchools.length + ' ದಾಖಲೆಗಳು</span>' +
+          '<button type="button" class="btn-load-more" onclick="showMoreSchoolRows()">ಇನ್ನಷ್ಟು ತೋರಿಸಿ (+300)</button>';
+      } else {
+        footer.style.display = filteredSchools.length > 0 ? 'flex' : 'none';
+        footer.innerHTML = '<span>ಒಟ್ಟು ದಾಖಲೆಗಳು: <strong>' + filteredSchools.length + '</strong></span>';
+      }
     }
   </script>
   <script>
-    // Block, clear, and make non-mandatory all questions after Column L (M to AO)
-    // when both Column J (hasOwnBuilding) and Column L (landSanctioned) are "ಇಲ್ಲ" (or "No").
+    // Block, clear, and make non-mandatory all questions after Column M (N to AP)
+    // when both Column K (hasOwnBuilding) and Column M (landSanctioned) are "ಇಲ್ಲ" (or "No").
     const remainingFieldIds = [
       'totalProperties', 'docType', 'surveyNo', 'hasDemandCopy', 'demandKhataNo',
       'area', 'propertyType', 'propertySource', 'hasGiftDeed',
@@ -1669,7 +2211,7 @@
           el.required = false;
           el.classList.add('blocked');
           if (el.tagName === 'INPUT' && el.type !== 'file' && el.type !== 'date') {
-            el.placeholder = 'J ಮತ್ತು L "ಇಲ್ಲ" — ಅಗತ್ಯವಿಲ್ಲ';
+            el.placeholder = 'K ಮತ್ತು M "ಇಲ್ಲ" — ಅಗತ್ಯವಿಲ್ಲ';
           }
         });
         clearImagePreview('rtcFile', 'rtcPreview');
