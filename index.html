@@ -166,6 +166,9 @@
     .reminder-steps { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 13px; color: #78350f; }
     .reminder-steps ol { margin: 6px 0 0; padding-left: 18px; }
     .reminder-steps li { margin-bottom: 6px; }
+    .manual-link-line { margin: 10px 0 2px; padding-top: 8px; border-top: 1px dashed #fcd34d; font-weight: 700; color: #1e3a8a; }
+    .manual-click-btn { display: inline-block; background: #0284c7; color: #fff; padding: 3px 10px; border-radius: 5px; text-decoration: none; margin-left: 4px; font-weight: 700; }
+    .manual-click-btn:hover { background: #0369a1; }
     .geo-alert-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
     .btn-geo-cancel { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 10px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
     .btn-geo-confirm { background: #0284c7; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
@@ -195,7 +198,7 @@
           💻 Desktop View
         </button>
         <button type="button" id="demoVideoBtn" class="btn-mode" onclick="openDemoVideo()">
-          🎬 ಫಾರ್ಮ್ ತುಂಬುವ demo video
+          🎬 ಫಾರಂ ತುಂಬುವ demo video
         </button>
         <button type="button" id="toggleViewBtn" class="btn-nav" onclick="toggleMainView()">
           📊 ವರದಿ ವೀಕ್ಷಿಸಿ / View Reports
@@ -580,6 +583,10 @@
             <li><strong>ಚಿತ್ರಗಳ ಗಾತ್ರ:</strong> ಪಹಣಿ / ಇ-ಖಾತಾ ಮತ್ತು ಆಸ್ತಿ ಫೋಟೋ ತಲಾ <strong>1 MB ಗಿಂತ ಕಡಿಮೆ</strong> ಇರಬೇಕು.</li>
             <li><strong>GPS / Geotag:</strong> ಶಾಲಾ ಆಸ್ತಿಯ ಸ್ಥಳದಲ್ಲೇ ನಿಂತು ಮೊಬೈಲ್ Location ಆನ್ ಮಾಡಿ Geotag ಪಡೆಯಿರಿ.</li>
           </ol>
+          <p class="manual-link-line">
+            📖 ಫಾರಂ ತುಂಬುವ ಸಂಪೂರ್ಣ ಬಳಕೆದಾರರ ಕೈಪಿಡಿಗಾಗಿ
+            <a href="#" id="downloadManualLink" class="manual-click-btn" onclick="downloadUserManualPdf(event)">ಕ್ಲಿಕ್ ಮಾಡಿ</a>
+          </p>
         </div>
         <div class="geo-alert-actions">
           <button type="button" class="btn-ok-green" onclick="closeStartupReminder()">ಸರಿ, ಅರ್ಥವಾಯಿತು / Got It</button>
@@ -604,6 +611,22 @@
         <div class="geo-alert-actions">
           <button type="button" class="btn-geo-cancel" onclick="closeBothNoReminder()">ಮುಚ್ಚಿ / Close</button>
           <button type="button" class="btn-ok-green" onclick="scrollToSubmit()">Submit ಗೆ ಹೋಗಿ ↓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOTAL PROPERTIES > 1 ALERT POPUP MODAL -->
+  <div id="totalPropsAlertModal" class="modal-overlay" onclick="closeTotalPropsAlertModal()">
+    <div class="modal-box geo-modal-box" onclick="event.stopPropagation()">
+      <div class="modal-hdr">
+        <h4>🔔 ಆಸ್ತಿಗಳ ಸಂಖ್ಯೆ ಸೂಚನೆ / Total Properties Notice</h4>
+        <button type="button" class="modal-close" onclick="closeTotalPropsAlertModal()">✕</button>
+      </div>
+      <div class="modal-body geo-alert-body">
+        <div class="reminder-steps" id="totalPropsAlertMessage" style="font-size: 15px; font-weight: 700;"></div>
+        <div class="geo-alert-actions">
+          <button type="button" class="btn-ok-green" onclick="closeTotalPropsAlertModal()">ಸರಿ</button>
         </div>
       </div>
     </div>
@@ -673,8 +696,114 @@
       window.open(DEMO_VIDEO_URL, '_blank', 'noopener,noreferrer');
     }
 
-    // ================= REMINDER POPUPS =================
+    let isDownloadingManual = false;
+    function base64ToPdfBlob(b64) {
+      const byteChars = atob(b64);
+      const byteNumbers = new Array(byteChars.length);
+      for (let i = 0; i < byteChars.length; i++) {
+        byteNumbers[i] = byteChars.charCodeAt(i);
+      }
+      return new Blob([new Uint8Array(byteNumbers)], { type: 'application/pdf' });
+    }
+
+    function openAndDownloadPdfBlob(blob, fileName) {
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = fileName || 'ಶಾಲಾ_ಆಸ್ತಿ_ಬಳಕೆದಾರರ_ಕೈಪಿಡಿ_2026_27.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.open(blobUrl, '_blank', 'noopener');
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    }
+
+    async function downloadUserManualPdf(event) {
+      if (event) event.preventDefault();
+      if (isDownloadingManual) return;
+
+      const linkEl = document.getElementById('downloadManualLink');
+      const origText = linkEl ? linkEl.textContent : 'ಕ್ಲಿಕ್ ಮಾಡಿ';
+      isDownloadingManual = true;
+      if (linkEl) linkEl.textContent = '⏳ PDF ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ...';
+
+      try {
+        let res;
+        if (isAppsScriptEnv) {
+          res = await new Promise((resolve, reject) => {
+            google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler(reject)
+              .getUserManualPdfBase64();
+          });
+        } else {
+          res = await postToAppsScript({ action: 'getUserManualPdf' }, 2);
+        }
+
+        if (!res || !res.base64) {
+          throw new Error('PDF ಡೇಟಾ ಲಭ್ಯವಾಗಲಿಲ್ಲ.');
+        }
+
+        const pdfBlob = base64ToPdfBlob(res.base64);
+        openAndDownloadPdfBlob(pdfBlob, res.fileName);
+      } catch (err) {
+        console.error('User manual PDF error:', err);
+        alert('ಬಳಕೆದಾರರ ಕೈಪಿಡಿ PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: ' + (err.message || err));
+      } finally {
+        isDownloadingManual = false;
+        if (linkEl) linkEl.textContent = origText;
+      }
+    }
+
+    // ================= REMINDER POPUPS & REPEAT-ENTRY LOCK =================
     let pendingNextPropertyData = null;
+    let isRepeatEntryLocked = false;
+    const repeatEntryFieldIds = [
+      'district', 'taluk', 'cluster', 'schoolName', 'udise',
+      'schoolStatus', 'hmName', 'mobile', 'totalProperties'
+    ];
+
+    function freezeRepeatEntryFields() {
+      isRepeatEntryLocked = true;
+      repeatEntryFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.disabled = true;
+        el.classList.add('locked-field');
+      });
+      if (quickSearchInput) {
+        quickSearchInput.disabled = true;
+        quickSearchInput.classList.add('locked-field');
+      }
+      const clearSearchBtn = document.querySelector('.btn-clear-search');
+      if (clearSearchBtn) {
+        clearSearchBtn.disabled = true;
+        clearSearchBtn.style.opacity = '0.5';
+        clearSearchBtn.style.cursor = 'not-allowed';
+      }
+    }
+
+    function unfreezeRepeatEntryFields() {
+      isRepeatEntryLocked = false;
+      repeatEntryFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.disabled = false;
+        if (id !== 'udise') {
+          el.classList.remove('locked-field');
+        }
+      });
+      if (quickSearchInput) {
+        quickSearchInput.disabled = false;
+        quickSearchInput.classList.remove('locked-field');
+      }
+      const clearSearchBtn = document.querySelector('.btn-clear-search');
+      if (clearSearchBtn) {
+        clearSearchBtn.disabled = false;
+        clearSearchBtn.style.opacity = '1';
+        clearSearchBtn.style.cursor = 'pointer';
+      }
+    }
 
     function openStartupReminder() {
       document.getElementById('startupReminderModal').style.display = 'flex';
@@ -687,6 +816,14 @@
     }
     function closeBothNoReminder() {
       document.getElementById('bothNoReminderModal').style.display = 'none';
+    }
+    function openTotalPropsAlertModal(count) {
+      document.getElementById('totalPropsAlertMessage').textContent =
+        'ಶಾಲಾ ಆಸ್ತಿಗಳ ಸಂಖ್ಯೆ ' + count + ' ಎಂದು ನಮೂದಿಸಿದ್ದೀರಿ. ಮುಂದೆ ಮೊದಲನೇ ಆಸ್ತಿ ಸಂಖ್ಯೆಗೆ ಮಾತ್ರ ಮಾಹಿತಿ ತುಂಬಿ. ನಂತರ ಪ್ರತಿ ಆಸ್ತಿ ಸಂಖ್ಯೆಗೆ ಹೊಸದಾಗಿ ಈ ಫಾರಂ ತುಂಬಿ.';
+      document.getElementById('totalPropsAlertModal').style.display = 'flex';
+    }
+    function closeTotalPropsAlertModal() {
+      document.getElementById('totalPropsAlertModal').style.display = 'none';
     }
     function openPropertyProgressModal(title, message) {
       document.getElementById('propertyProgressTitle').textContent = title;
@@ -715,6 +852,7 @@
           document.getElementById('mobile').value = d.mobile;
           document.getElementById('totalProperties').value = d.totalProperties;
         }
+        freezeRepeatEntryFields();
 
         const villageEl = document.getElementById('village');
         if (villageEl) {
@@ -1138,6 +1276,14 @@
       checkDuplicateUdise();
       schoolStatusSelect.value = autoStatus || '';
       if (typeof updateClosedSchoolFields === 'function') updateClosedSchoolFields();
+    });
+
+    document.getElementById('totalProperties').addEventListener('change', function() {
+      if (isRepeatEntryLocked) return;
+      const val = parseInt(this.value, 10);
+      if (!isNaN(val) && val > 1) {
+        openTotalPropsAlertModal(val);
+      }
     });
 
     const isAppsScriptEnv = typeof google !== 'undefined' && google.script && google.script.run;
@@ -1848,6 +1994,7 @@
           reportLoaded = false;
           status.className = 'success';
           status.innerHTML = 'ಮಾಹಿತಿ ನೀಡಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು<br>ವಿಭಾಗೀಯ ಕಾರ್ಯದರ್ಶಿಗಳ ಕಚೇರಿ<br>ಮೈಸೂರು ವಿಭಾಗ, ಮೈಸೂರು';
+          unfreezeRepeatEntryFields();
           document.getElementById('schoolForm').reset();
           clearQuickSearch();
           clearImagePreview('rtcFile', 'rtcPreview');
@@ -2241,6 +2388,12 @@
         closedBlockedFieldIds.forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
+          if (isRepeatEntryLocked && repeatEntryFieldIds.indexOf(id) !== -1) {
+            el.disabled = true;
+            el.classList.add('locked-field');
+            el.classList.remove('blocked');
+            return;
+          }
           el.disabled = false;
           el.required = el.dataset.origRequired === 'true';
           el.classList.remove('blocked');
@@ -2262,6 +2415,7 @@
         remainingFieldIds.forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
+          if (isRepeatEntryLocked && id === 'totalProperties') return;
           el.value = '';
           el.disabled = true;
           el.required = false;
@@ -2285,6 +2439,12 @@
         remainingFieldIds.forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
+          if (isRepeatEntryLocked && id === 'totalProperties') {
+            el.disabled = true;
+            el.classList.add('locked-field');
+            el.classList.remove('blocked');
+            return;
+          }
           if (closed && closedBlockedFieldIds.indexOf(id) !== -1) {
             applyClosedBlockOnField(el);
             return;
