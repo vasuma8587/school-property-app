@@ -26,15 +26,6 @@
     .btn-mode { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .btn-mode:hover { background: rgba(255,255,255,0.28); }
 
-    /* Notes Banner */
-    .notes-banner { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #d97706; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; color: #78350f; font-size: 13px; line-height: 1.55; }
-    .notes-banner-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-    .notes-banner-hdr strong { font-size: 14px; color: #92400e; }
-    .notes-banner ul { margin: 4px 0 0; padding-left: 18px; }
-    .notes-banner li { margin-bottom: 4px; }
-    .btn-notes-popup { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .btn-notes-popup:hover { background: #fde68a; }
-
     /* Form Styles */
     form { padding: 14px 16px; }
     .section-title { background: #e0f2fe; color: #0c4a6e; padding: 8px 12px; border-left: 4px solid #0284c7; font-weight: bold; margin: 18px 0 12px; border-radius: 4px; font-size: 15px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
@@ -203,6 +194,9 @@
         <button type="button" id="layoutModeBtn" class="btn-mode" onclick="toggleLayoutMode()">
           💻 Desktop View
         </button>
+        <button type="button" id="demoVideoBtn" class="btn-mode" onclick="openDemoVideo()">
+          🎬 ಫಾರ್ಮ್ ತುಂಬುವ demo video
+        </button>
         <button type="button" id="toggleViewBtn" class="btn-nav" onclick="toggleMainView()">
           📊 ವರದಿ ವೀಕ್ಷಿಸಿ / View Reports
         </button>
@@ -212,19 +206,6 @@
     <!-- VIEW 1: DATA ENTRY FORM -->
     <div id="formSection">
       <form id="schoolForm">
-        <div class="notes-banner">
-          <div class="notes-banner-hdr">
-            <strong>📌 ಪ್ರಮುಖ ಸೂಚನೆಗಳು (Important Notes for Teachers):</strong>
-            <button type="button" class="btn-notes-popup" onclick="openStartupReminder()">🔔 ಪೂರ್ಣ ಸೂಚನೆ ಓದಿ / View Popup</button>
-          </div>
-          <ul>
-            <li>ಪ್ರತಿ ಆಸ್ತಿ (ಸರ್ವೆ ನಂಬರ್ / ಗ್ರಾಮ ಠಾಣಾ) ಗೆ ಪ್ರತ್ಯೇಕವಾಗಿ ನಮೂದಿಸಿ (ಒಂದೇ UDISE ಗೆ ಗರಿಷ್ಠ <strong>5</strong> ನಮೂದುಗಳು).</li>
-            <li><strong>ಸ್ವಂತ ಕಟ್ಟಡ (K)</strong> ಮತ್ತು <strong>ಜಾಗ ಮಂಜೂರು (M)</strong> ಎರಡೂ <strong>"ಇಲ್ಲ"</strong> ಎಂದಾದರೆ, ಉಳಿದ ಪ್ರಶ್ನೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ಬಂಧಿಸಲ್ಪಡುತ್ತವೆ — ನೇರವಾಗಿ <strong>Submit</strong> ಮಾಡಬಹುದು.</li>
-            <li>ಪಹಣಿ/ಇ-ಖಾತಾ ಮತ್ತು ಆಸ್ತಿ ಫೋಟೋ ಚಿತ್ರಗಳು ತಲಾ <strong>1 MB ಗಿಂತ ಕಡಿಮೆ</strong> ಇರಬೇಕು.</li>
-            <li>ಮೊಬೈಲ್ <strong>GPS (Location)</strong> ಆನ್ ಮಾಡಿ, ಶಾಲಾ ಆಸ್ತಿ ಸ್ಥಳದಲ್ಲಿ ನಿಂತು Geotag ಪಡೆಯಿರಿ.</li>
-          </ul>
-        </div>
-
         <div class="section-title">
           <span>A. ಶಾಲೆಯ ವಿವರ</span>
           <span id="dirStatusBadge" class="dir-status-badge" onclick="retryLoadSchoolDirectory()">⏳ ಶಾಲಾ ಪಟ್ಟಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ...</span>
@@ -681,6 +662,17 @@
   </div>
 
   <script>
+    // [ACTION_REQUIRED]: Update with your form demo video Google Drive link
+    const DEMO_VIDEO_URL = 'INSERT_DEMO_VIDEO_URL_HERE';
+
+    function openDemoVideo() {
+      if (!DEMO_VIDEO_URL || DEMO_VIDEO_URL.indexOf('https://') !== 0) {
+        alert('ಡೆಮೊ ವೀಡಿಯೊ ಲಿಂಕ್ ಇನ್ನೂ ಅಪ್‌ಡೇಟ್ ಆಗಿಲ್ಲ. ಶೀಘ್ರದಲ್ಲೇ ಸೇರಿಸಲಾಗುವುದು.');
+        return;
+      }
+      window.open(DEMO_VIDEO_URL, '_blank', 'noopener,noreferrer');
+    }
+
     // ================= REMINDER POPUPS =================
     let pendingNextPropertyData = null;
 
@@ -717,9 +709,12 @@
         udiseInput.value = d.udise;
         checkDuplicateUdise();
         schoolStatusSelect.value = d.schoolStatus || '';
-        document.getElementById('hmName').value = d.hmName;
-        document.getElementById('mobile').value = d.mobile;
-        document.getElementById('totalProperties').value = d.totalProperties;
+        if (typeof updateClosedSchoolFields === 'function') updateClosedSchoolFields();
+        if (d.schoolStatus !== 'Closed') {
+          document.getElementById('hmName').value = d.hmName;
+          document.getElementById('mobile').value = d.mobile;
+          document.getElementById('totalProperties').value = d.totalProperties;
+        }
 
         const villageEl = document.getElementById('village');
         if (villageEl) {
@@ -901,7 +896,10 @@
               if (selectedOpt && selectedOpt.dataset.udise) {
                 udiseInput.value = selectedOpt.dataset.udise;
                 checkDuplicateUdise();
-                if (selectedOpt.dataset.status) schoolStatusSelect.value = selectedOpt.dataset.status;
+                if (selectedOpt.dataset.status) {
+                  schoolStatusSelect.value = selectedOpt.dataset.status;
+                  if (typeof updateClosedSchoolFields === 'function') updateClosedSchoolFields();
+                }
               }
             }
           }
@@ -951,6 +949,7 @@
       schoolSelect.innerHTML = '<option value="">ಮೊದಲು ಕ್ಲಸ್ಟರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
       udiseInput.value = '';
       schoolStatusSelect.value = '';
+      if (typeof updateClosedSchoolFields === 'function') updateClosedSchoolFields();
       checkDuplicateUdise();
     }
 
@@ -980,6 +979,7 @@
       schoolSelect.innerHTML = '<option value="">ಮೊದಲು ಕ್ಲಸ್ಟರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
       udiseInput.value = '';
       schoolStatusSelect.value = '';
+      if (typeof updateClosedSchoolFields === 'function') updateClosedSchoolFields();
       checkDuplicateUdise();
     }
 
@@ -1006,6 +1006,7 @@
 
       udiseInput.value = '';
       schoolStatusSelect.value = '';
+      if (typeof updateClosedSchoolFields === 'function') updateClosedSchoolFields();
       checkDuplicateUdise();
     }
 
@@ -1025,6 +1026,7 @@
       udiseInput.value = item.u || '';
       checkDuplicateUdise();
       schoolStatusSelect.value = item.s || '';
+      if (typeof updateClosedSchoolFields === 'function') updateClosedSchoolFields();
 
       quickSearchInput.value = item.n + (item.u ? ' (' + item.u + ')' : '');
       quickSearchResults.style.display = 'none';
@@ -1135,6 +1137,7 @@
       udiseInput.value = autoUdise;
       checkDuplicateUdise();
       schoolStatusSelect.value = autoStatus || '';
+      if (typeof updateClosedSchoolFields === 'function') updateClosedSchoolFields();
     });
 
     const isAppsScriptEnv = typeof google !== 'undefined' && google.script && google.script.run;
@@ -1362,6 +1365,10 @@
     udiseInput.addEventListener('blur', checkDuplicateUdise);
 
     // ================= CONDITIONAL FIELD BLOCKING =================
+    function isSchoolClosed() {
+      return String(schoolStatusSelect.value || '').trim().toLowerCase() === 'closed';
+    }
+
     function setFieldBlocked(el, isBlocked, msg, isRequiredWhenOpen) {
       if (!el) return;
       if (isBlocked) {
@@ -1382,6 +1389,11 @@
     const runningPlaceSelect = document.getElementById('runningPlace');
     const landSanctionedSelect = document.getElementById('landSanctioned');
     function updateOwnBuildingFields() {
+      if (isSchoolClosed()) {
+        setFieldBlocked(runningPlaceSelect, true, '', false);
+        setFieldBlocked(landSanctionedSelect, true, '', false);
+        return;
+      }
       const val = String(hasOwnBuildingSelect.value || '').trim();
       const isYes = val.toLowerCase() === 'yes' || val === 'ಹೌದು';
       const isNo = val.toLowerCase() === 'no' || val === 'ಇಲ್ಲ';
@@ -1462,6 +1474,10 @@
     const hasCompoundSelect = document.getElementById('hasCompound');
     const compoundLengthInput = document.getElementById('compoundLength');
     function updateCompoundField() {
+      if (isSchoolClosed()) {
+        setFieldBlocked(compoundLengthInput, true, 'ಶಾಲೆ ಮುಚ್ಚಿದೆ (Closed) — ಅಗತ್ಯವಿಲ್ಲ', false);
+        return;
+      }
       const needLen = hasCompoundSelect.value === 'ಇಲ್ಲ' || hasCompoundSelect.value === 'ಭಾಗಶಃ ಇದೆ';
       setFieldBlocked(compoundLengthInput, hasCompoundSelect.value === 'ಹೌದು', 'ಕಾಂಪೌಂಡ್ ಇದೆ', needLen);
     }
@@ -1475,6 +1491,7 @@
       updateCourtField();
       updateAppliedField();
       updateCompoundField();
+      if (typeof updateClosedSchoolFields === 'function') updateClosedSchoolFields();
     }
     resetAllToggles();
 
@@ -1830,7 +1847,7 @@
 
           reportLoaded = false;
           status.className = 'success';
-          status.textContent = 'ಮಾಹಿತಿ ನೀಡಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು! ಚಿತ್ರಗಳು Google Drive ನಲ್ಲಿ ಹಾಗೂ ವಿವರಗಳು Supabase ನಲ್ಲಿ ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಾಗಿವೆ.';
+          status.innerHTML = 'ಮಾಹಿತಿ ನೀಡಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು<br>ವಿಭಾಗೀಯ ಕಾರ್ಯದರ್ಶಿಗಳ ಕಚೇರಿ<br>ಮೈಸೂರು ವಿಭಾಗ, ಮೈಸೂರು';
           document.getElementById('schoolForm').reset();
           clearQuickSearch();
           clearImagePreview('rtcFile', 'rtcPreview');
@@ -2173,8 +2190,14 @@
     }
   </script>
   <script>
-    // Block, clear, and make non-mandatory all questions after Column M (N to AP)
+    // Block, clear, and make non-mandatory Columns H, I, L, M, N, AC, AK, AL when schoolStatus is "Closed",
+    // and block, clear, and make non-mandatory all questions after Column M (N to AP)
     // when both Column K (hasOwnBuilding) and Column M (landSanctioned) are "ಇಲ್ಲ" (or "No").
+    const closedBlockedFieldIds = [
+      'hmName', 'mobile', 'runningPlace', 'landSanctioned',
+      'totalProperties', 'taxStatus', 'hasCompound', 'compoundLength'
+    ];
+
     const remainingFieldIds = [
       'totalProperties', 'docType', 'surveyNo', 'hasDemandCopy', 'demandKhataNo',
       'area', 'propertyType', 'propertySource', 'hasGiftDeed',
@@ -2185,9 +2208,9 @@
     ];
 
     // Store each field's initial required state once
-    remainingFieldIds.forEach(id => {
+    closedBlockedFieldIds.concat(remainingFieldIds).forEach(id => {
       const el = document.getElementById(id);
-      if (el) {
+      if (el && !el.dataset.origRequired) {
         el.dataset.origRequired = el.required ? 'true' : 'false';
       }
     });
@@ -2195,6 +2218,39 @@
     function isNoOption(val) {
       const v = String(val || '').trim();
       return v === 'ಇಲ್ಲ' || v.toLowerCase() === 'no';
+    }
+
+    function applyClosedBlockOnField(el) {
+      if (!el) return;
+      el.value = '';
+      el.disabled = true;
+      el.required = false;
+      el.classList.add('blocked');
+      if (el.tagName === 'INPUT' && el.type !== 'file' && el.type !== 'date') {
+        el.placeholder = 'ಶಾಲೆ ಮುಚ್ಚಿದೆ (Closed) — ಅಗತ್ಯವಿಲ್ಲ';
+      }
+    }
+
+    function updateClosedSchoolFields() {
+      const closed = isSchoolClosed();
+      if (closed) {
+        closedBlockedFieldIds.forEach(id => {
+          applyClosedBlockOnField(document.getElementById(id));
+        });
+      } else {
+        closedBlockedFieldIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.disabled = false;
+          el.required = el.dataset.origRequired === 'true';
+          el.classList.remove('blocked');
+          if (el.tagName === 'INPUT' && el.type !== 'file' && el.type !== 'date') {
+            el.placeholder = '';
+          }
+        });
+        updateOwnBuildingFields();
+        toggleRemainingQuestions(false);
+      }
     }
 
     function toggleRemainingQuestions(showPopup) {
@@ -2225,9 +2281,14 @@
           openBothNoReminder();
         }
       } else {
+        const closed = isSchoolClosed();
         remainingFieldIds.forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
+          if (closed && closedBlockedFieldIds.indexOf(id) !== -1) {
+            applyClosedBlockOnField(el);
+            return;
+          }
           el.disabled = false;
           el.required = el.dataset.origRequired === 'true';
           el.classList.remove('blocked');
@@ -2250,13 +2311,16 @@
       }
     }
 
+    schoolStatusSelect.addEventListener('change', updateClosedSchoolFields);
     hasOwnBuildingSelect.addEventListener('change', () => toggleRemainingQuestions(true));
     document.getElementById('landSanctioned').addEventListener('change', () => toggleRemainingQuestions(true));
     window.addEventListener('DOMContentLoaded', () => {
       toggleRemainingQuestions(false);
+      updateClosedSchoolFields();
       openStartupReminder();
     });
     toggleRemainingQuestions(false);
+    updateClosedSchoolFields();
   </script>
 </body>
 </html>
