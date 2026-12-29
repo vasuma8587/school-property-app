@@ -19,11 +19,15 @@
     .helpline { margin-top: 8px; padding: 5px 10px; background: rgba(255,255,255,0.16); border-radius: 6px; font-size: 12px; color: #fef08a; display: inline-block; }
     .helpline a { color: #fff; font-weight: bold; text-decoration: none; background: #0284c7; padding: 2px 8px; border-radius: 4px; margin-left: 4px; }
 
-    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .btn-nav { background: #f59e0b; color: #111827; border: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2); white-space: nowrap; }
+    .header-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: stretch; width: 100%; }
+    @media (min-width: 768px) {
+      .header-actions { width: auto; }
+    }
+    body.desktop-forced .header-actions { width: auto; }
+    .btn-nav { background: #f59e0b; color: #111827; border: none; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2); white-space: normal; text-align: center; line-height: 1.3; display: flex; align-items: center; justify-content: center; }
     .btn-nav:hover { background: #fbbf24; }
     .btn-nav.back { background: #e0f2fe; color: #0c4a6e; }
-    .btn-mode { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-mode { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: normal; text-align: center; line-height: 1.3; display: flex; align-items: center; justify-content: center; }
     .btn-mode:hover { background: rgba(255,255,255,0.28); }
 
     /* Form Styles */
@@ -185,14 +189,14 @@
         <p>ವಿಭಾಗೀಯ ಕಾರ್ಯದರ್ಶಿಗಳ ಕಛೇರಿ, ಮೈಸೂರು ವಿಭಾಗ, ಮೈಸೂರು</p>
         <p><strong>ಶಾಲಾ ಆಸ್ತಿ - ಖಾತೆಗಳ ಮಾಹಿತಿ ಸಂಗ್ರಹಣೆ 2026-27</strong></p>
         <div class="helpline">
-          ಸಹಾಯವಾಣಿ (For queries/assistance):
+          ಸಹಾಯವಾಣಿ:
           <a href="tel:9986161908">📞 9986161908</a>
           
         </div>
       </div>
       <div class="header-actions">
         <button type="button" class="btn-mode" onclick="openStartupReminder()">
-          📋 ಸೂಚನೆಗಳು / Notes
+          📋 ಸೂಚನೆಗಳು
         </button>
         <button type="button" id="layoutModeBtn" class="btn-mode" onclick="toggleLayoutMode()">
           💻 Desktop View
