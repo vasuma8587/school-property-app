@@ -1857,7 +1857,7 @@
           schoolSelect.innerHTML = '<option value="">ಮೊದಲು ಕ್ಲಸ್ಟರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
           resetAllToggles();
 
-          if (totalPropsNum > 1) {
+          if (totalPropsNum >= 1) {
             if (submittedCount < totalPropsNum) {
               const currentLabel = submittedCount === 1 ? 'ಒಂದನೇ' : submittedCount + ' ನೇ';
               const nextNum = submittedCount + 1;
@@ -1868,7 +1868,7 @@
             } else {
               openPropertyProgressModal(
                 '✅ ಎಲ್ಲಾ ಆಸ್ತಿಗಳ ಮಾಹಿತಿ ಪೂರ್ಣಗೊಂಡಿದೆ / Completed',
-                'ಶಾಲೆಯ ಎಲ್ಲಾ ಆಸ್ತಿಗಳ ಮಾಹಿತಿ ತುಂಬಿದ್ದೀರಿ'
+                'ಶಾಲೆಯ ಎಲ್ಲಾ ಆಸ್ತಿಗಳ ಮಾಹಿತಿಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ತುಂಬಿದ್ದೀರಿ, ಧನ್ಯವಾದಗಳು'
               );
             }
           }
