@@ -32,6 +32,8 @@
 
     /* Form Styles */
     form { padding: 14px 16px; }
+    .edit-mode-banner { display: none; background: #fffbeb; border: 2px solid #f59e0b; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; color: #78350f; font-size: 13px; font-weight: 700; }
+    .btn-cancel-edit { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .section-title { background: #e0f2fe; color: #0c4a6e; padding: 8px 12px; border-left: 4px solid #0284c7; font-weight: bold; margin: 18px 0 12px; border-radius: 4px; font-size: 15px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
     .dir-status-badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 12px; background: #fff; color: #0369a1; border: 1px solid #7dd3fc; }
     .dir-status-badge.ready { background: #dcfce7; color: #166534; border-color: #86efac; }
@@ -87,68 +89,55 @@
     #status { margin-top: 16px; padding: 14px; border-radius: 8px; display: none; font-weight: 600; text-align: center; line-height: 1.5; }
     .success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .btn-post-review { display: inline-block; margin-top: 10px; background: #312e81; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-post-review:hover { background: #4338ca; }
 
-    /* Canvas-Style Report Dashboard */
+    /* New Multi-Level Report Dashboard */
     #reportSection { display: none; padding: 16px; background: #f3f5fc; }
     .rep-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
     .rep-badge { background: #e0e7ff; color: #312e81; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
     .btn-refresh { background: #4338ca; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .rep-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; background: #e6ecfa; padding: 5px; border-radius: 10px; width: fit-content; max-width: 100%; }
+    .rep-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; background: #e2e8f0; padding: 5px; border-radius: 10px; width: fit-content; max-width: 100%; }
     .tab-btn { padding: 8px 12px; border: none; border-radius: 7px; background: transparent; color: #1e293b; font-weight: 700; cursor: pointer; font-size: 13px; }
-    .tab-btn.active { background: #4338ca; color: #fff; }
-    .filters { background: #fff; padding: 10px 12px; border-radius: 12px; border: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    .filters select, .filters input { padding: 8px 10px; font-size: 14px; width: 100%; }
-    @media (min-width: 640px) {
-      .filters select { width: auto; }
-      .filters input { flex: 1; min-width: 200px; width: auto; }
-    }
+    .tab-btn.active { background: #312e81; color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.12); }
 
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 18px; }
-    .kpi { padding: 12px; border-radius: 14px; border: 2px solid #e2e8f0; background: #fff; cursor: pointer; text-align: left; transition: transform 0.12s, box-shadow 0.12s; }
-    .kpi:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    .kpi-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .kpi .lbl { font-size: 12px; font-weight: 700; line-height: 1.35; }
-    .kpi .ico { font-size: 18px; padding: 4px 6px; border-radius: 10px; }
-    .kpi .val-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
-    .kpi .val { font-size: 24px; font-weight: 800; }
-    .kpi .hint-clk { font-size: 11px; font-weight: 700; }
+    .filters { background: #fff; padding: 10px 12px; border-radius: 12px; border: 1px solid #cbd5e1; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 16px; }
+    .filters select, .filters input { padding: 8px 10px; font-size: 13px; width: 100%; }
 
-    .split-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
-    @media (max-width: 860px) { .split-grid { grid-template-columns: 1fr; } }
-    body.desktop-forced .split-grid { grid-template-columns: 1.25fr 1fr; }
-    .panel { background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; padding: 14px; }
-    .panel h3 { margin: 0 0 4px; font-size: 16px; color: #0f172a; }
-    .panel .sub { margin: 0 0 14px; font-size: 12px; color: #64748b; }
+    .div-banner { background: linear-gradient(135deg, #1e1b4b, #312e81 60%, #0f766e); color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(30,27,75,0.15); }
+    .div-banner-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .div-banner-hdr h3 { margin: 0; font-size: 16px; color: #fff; }
+    .div-pct-pill { background: #10b981; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 800; }
+    .div-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; }
+    .div-stat-card { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 10px; }
+    .div-stat-lbl { font-size: 11px; color: #e0e7ff; font-weight: 600; line-height: 1.3; }
+    .div-stat-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: #fff; }
 
-    .dist-bar-card { border: 1px solid #e0e7ff; background: linear-gradient(90deg, #f8fafc, #ffffff); border-radius: 10px; padding: 10px 12px; margin-bottom: 9px; cursor: pointer; }
-    .dist-bar-card:hover { border-color: #818cf8; box-shadow: 0 2px 6px rgba(67,56,202,0.08); }
-    .dist-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 13px; flex-wrap: wrap; gap: 6px; }
-    .bar-track { display: flex; height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-    .bar-done { background: #10b981; height: 100%; }
-    .bar-proc { background: #f59e0b; height: 100%; }
-    .bar-pend { background: #f43f5e; height: 100%; }
+    .panel { background: #fff; border-radius: 14px; border: 1px solid #cbd5e1; padding: 14px; margin-bottom: 14px; }
+    .panel h3 { margin: 0 0 4px; font-size: 15px; color: #0f172a; }
+    .panel .sub { margin: 0 0 12px; font-size: 12px; color: #64748b; }
 
-    .crit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 9px; }
-    .crit-card { border-radius: 10px; padding: 10px 12px; border: 1px solid #cbd5e1; cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: space-between; }
-    .crit-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .crit-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; font-size: 12px; font-weight: 700; }
-    .crit-val { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .crit-num { font-size: 18px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+    .prog-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 4px; min-width: 70px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #059669, #10b981); border-radius: 99px; }
 
-    .dist-acc { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 12px; overflow: hidden; }
-    .dist-acc-hdr { background: #e6ecfa; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 14px; color: #312e81; flex-wrap: wrap; gap: 8px; }
-    .table-wrap { overflow-x: auto; max-height: 520px; }
+    .table-wrap { overflow-x: auto; max-height: 540px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
-    th { background: #eef2ff; color: #312e81; padding: 9px 10px; font-weight: 700; white-space: nowrap; position: sticky; top: 0; }
-    td { padding: 8px 10px; border-top: 1px solid #f1f5f9; }
+    th { background: #eef2ff; color: #312e81; padding: 9px 10px; font-weight: 700; white-space: nowrap; position: sticky; top: 0; z-index: 2; border-bottom: 2px solid #c7d2fe; }
+    td { padding: 8px 10px; border-top: 1px solid #f1f5f9; vertical-align: middle; }
     tr:hover td { background: #f8fafc; }
+    tr.clickable-row { cursor: pointer; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .pill { padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .pill { padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; display: inline-block; white-space: nowrap; }
     .pill-yes { background: #d1fae5; color: #065f46; }
     .pill-proc { background: #fef3c7; color: #92400e; }
     .pill-no { background: #ffe4e6; color: #9f1239; }
+    .pill-info { background: #e0f2fe; color: #0369a1; }
     .doc-link { color: #2563eb; font-weight: 600; text-decoration: none; margin-right: 8px; }
     .doc-link:hover { text-decoration: underline; }
+    .btn-review { background: #312e81; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-review:hover { background: #4338ca; }
+    .btn-edit-rec { background: #f59e0b; color: #111827; border: none; padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-edit-rec:hover { background: #fbbf24; }
     .school-table-footer { padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #475569; }
     .btn-load-more { background: #4338ca; color: #fff; border: none; padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-load-more:hover { background: #3730a3; }
@@ -156,12 +145,21 @@
 
     /* Modals */
     .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 999; justify-content: center; align-items: center; padding: 14px; }
-    .modal-box { background: #fff; border-radius: 14px; max-width: 780px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
-    .modal-hdr { padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #eef2ff; }
+    .modal-box { background: #fff; border-radius: 14px; max-width: 820px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+    .modal-hdr { padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #eef2ff; gap: 10px; }
     .modal-hdr h4 { margin: 0; font-size: 16px; color: #312e81; }
     .modal-close { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-weight: 700; }
     .modal-body { padding: 14px 18px; overflow-y: auto; }
     .dd-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    /* Review Modal Grid */
+    .review-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 14px; background: #f8fafc; }
+    .review-card-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 10px; }
+    .review-sec-hdr { font-size: 13px; font-weight: 800; color: #0c4a6e; background: #e0f2fe; padding: 5px 10px; border-left: 3px solid #0284c7; border-radius: 4px; margin: 10px 0 8px; }
+    .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+    .review-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 9px; font-size: 12px; }
+    .review-item small { display: block; color: #64748b; font-size: 11px; margin-bottom: 2px; }
+    .review-item strong { color: #0f172a; word-break: break-word; }
 
     /* Geotag & Reminder Popups */
     .geo-modal-box { max-width: 480px; }
@@ -191,7 +189,6 @@
         <div class="helpline">
           ಸಹಾಯವಾಣಿ:
           <a href="tel:9986161908">📞 9986161908</a>
-          
         </div>
       </div>
       <div class="header-actions">
@@ -205,7 +202,7 @@
           🎬 ಫಾರಂ ತುಂಬುವ demo video
         </button>
         <button type="button" id="toggleViewBtn" class="btn-nav" onclick="toggleMainView()">
-          📊View Reports
+          📊 ವರದಿ ವೀಕ್ಷಿಸಿ / View Reports
         </button>
       </div>
     </div>
@@ -213,6 +210,11 @@
     <!-- VIEW 1: DATA ENTRY FORM -->
     <div id="formSection">
       <form id="schoolForm">
+        <div id="editModeBanner" class="edit-mode-banner">
+          <span id="editModeText">✏️ ತಿದ್ದುಪಡಿ ಮೋಡ್ (Edit &amp; Review Mode)</span>
+          <button type="button" class="btn-cancel-edit" onclick="cancelEditMode()">✕ ತಿದ್ದುಪಡಿ ರದ್ದುಮಾಡಿ / Cancel Edit</button>
+        </div>
+
         <div class="section-title">
           <span>A. ಶಾಲೆಯ ವಿವರ</span>
           <span id="dirStatusBadge" class="dir-status-badge" onclick="retryLoadSchoolDirectory()">⏳ ಶಾಲಾ ಪಟ್ಟಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ...</span>
@@ -508,58 +510,136 @@
       </form>
     </div>
 
-    <!-- VIEW 2: CANVAS-STYLE READ-ONLY REPORT -->
+    <!-- VIEW 2: MULTI-LEVEL TARGET VS FILLED REPORT & SCHOOL REVIEW -->
     <div id="reportSection">
       <div class="rep-top">
-        <span class="rep-badge">🔒 ನೈಜ ಸಮಯದ ವರದಿ • 8 ಜಿಲ್ಲೆಗಳು • 53 ತಾಲ್ಲೂಕುಗಳು | <span id="repUpdatedAt">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</span></span>
+        <span class="rep-badge">📊 ವಿಭಾಗ / ಜಿಲ್ಲೆ / ತಾಲ್ಲೂಕು / ಕ್ಲಸ್ಟರ್ / ಶಾಲಾ ಮಟ್ಟದ ಪ್ರಗತಿ ವರದಿ | <span id="repUpdatedAt">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</span></span>
         <button type="button" class="btn-refresh" onclick="loadReportData()">🔄 ನವೀಕರಿಸಿ / Refresh</button>
       </div>
 
       <div id="repLoading">⚡ ವರದಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ... ದಯವಿಟ್ಟು ಕಾಯಿರಿ</div>
       <div id="repContent" style="display:none;">
         <div class="rep-tabs">
-          <button type="button" class="tab-btn active" onclick="switchReportTab('overview', this)">📊 ಸಾರಾಂಶ / Overview</button>
-          <button type="button" class="tab-btn" onclick="switchReportTab('districts', this)">🏛️ ಜಿಲ್ಲೆ &amp; ತಾಲ್ಲೂಕು / Districts</button>
-          <button type="button" class="tab-btn" onclick="switchReportTab('schools', this)">🏫 ಶಾಲಾ ಪಟ್ಟಿ / Schools</button>
+          <button type="button" class="tab-btn active" onclick="switchReportTab('divdist', this)">🏛️ ವಿಭಾಗ &amp; ಜಿಲ್ಲೆ / Division &amp; District</button>
+          <button type="button" class="tab-btn" onclick="switchReportTab('taluk', this)">📍 ತಾಲ್ಲೂಕು / Taluk</button>
+          <button type="button" class="tab-btn" onclick="switchReportTab('cluster', this)">🗂️ ಕ್ಲಸ್ಟರ್ / Cluster</button>
+          <button type="button" class="tab-btn" onclick="switchReportTab('schools', this)">🏫 ಶಾಲಾ ಮಟ್ಟ / School Review</button>
         </div>
 
         <div class="filters">
-          <select id="repDistFilter" onchange="schoolTableLimit = 300; renderReport()"><option value="All">ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು / All Districts (8)</option></select>
-          <input type="text" id="repSearchBox" placeholder="ಶಾಲೆ, ತಾಲ್ಲೂಕು ಅಥವಾ UDISE ಹುಡುಕಿ..." oninput="schoolTableLimit = 300; renderReport()">
+          <select id="repDistFilter" onchange="onReportDistFilterChange()"><option value="All">ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು / All Districts</option></select>
+          <select id="repTalukFilter" onchange="onReportTalukFilterChange()"><option value="All">ಎಲ್ಲಾ ತಾಲ್ಲೂಕುಗಳು / All Taluks</option></select>
+          <select id="repClusterFilter" onchange="schoolTableLimit = 300; renderReport()"><option value="All">ಎಲ್ಲಾ ಕ್ಲಸ್ಟರ್‌ಗಳು / All Clusters</option></select>
+          <select id="repStatusFilter" onchange="schoolTableLimit = 300; renderReport()">
+            <option value="All">ಎಲ್ಲಾ ಶಾಲೆಗಳು / All Schools</option>
+            <option value="Submitted">✅ ಸಲ್ಲಿಸಿದ ಶಾಲೆಗಳು / Submitted</option>
+            <option value="Pending">⏳ ಬಾಕಿ ಶಾಲೆಗಳು / Pending</option>
+          </select>
+          <input type="text" id="repSearchBox" placeholder="ಶಾಲೆ, UDISE, ಕ್ಲಸ್ಟರ್ ಅಥವಾ ತಾಲ್ಲೂಕು ಹುಡುಕಿ..." oninput="schoolTableLimit = 300; renderReport()">
         </div>
 
-        <!-- TAB 1: OVERVIEW -->
-        <div id="viewOverview">
-          <div class="kpis" id="kpiGrid"></div>
-          <div class="split-grid">
-            <div class="panel">
-              <h3>📍 ಜಿಲ್ಲಾವಾರು ಪ್ರಗತಿ / District-wise Progress (8 ಜಿಲ್ಲೆಗಳು)</h3>
-              <p class="sub">ಶೇ. ಪ್ರಮಾಣದ ಆಧಾರದ ಮೇಲೆ (ಹೆಚ್ಚಿನ % ಮೊದಲು) • ಶಾಲೆಗಳನ್ನು ನೋಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ</p>
-              <div id="distBarsList"></div>
+        <!-- TAB 1: DIVISION & DISTRICT -->
+        <div id="viewDivDist">
+          <div id="divisionBanner" class="div-banner"></div>
+          <div class="panel" style="padding:0; overflow:hidden;">
+            <div style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">
+              <h3>📍 ಜಿಲ್ಲಾವಾರು ಗುರಿ ಮತ್ತು ಪ್ರಗತಿ / District-wise Target vs. Filled</h3>
+              <p class="sub" style="margin-bottom:0;">ತಾಲ್ಲೂಕು ಮಟ್ಟಕ್ಕೆ ಹೋಗಲು ಯಾವುದೇ ಜಿಲ್ಲೆಯ ಸಾಲಿನ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ</p>
             </div>
-            <div class="panel">
-              <h3>📋 ಮಾನದಂಡವಾರು ವಿಶ್ಲೇಷಣೆ / Criteria-wise Analysis</h3>
-              <p class="sub">ಸಂಬಂಧಿತ ಶಾಲೆಗಳನ್ನು ನೋಡಲು ಕಾರ್ಡ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ</p>
-              <div class="crit-grid" id="criteriaGrid"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ಕ್ರಮ</th>
+                    <th>ಜಿಲ್ಲೆ / District</th>
+                    <th class="num">ಗುರಿ ಶಾಲೆಗಳು<br>(Target)</th>
+                    <th class="num">ಕಾರ್ಯಾಚರಣೆ<br>(Operational)</th>
+                    <th class="num">ಮುಚ್ಚಿರುವ<br>(Closed)</th>
+                    <th class="num">ಭರ್ತಿ ಶಾಲೆಗಳು<br>(Filled)</th>
+                    <th class="num">ಆಸ್ತಿ ನಮೂದು<br>(Entries)</th>
+                    <th class="num">ಬಾಕಿ ಶಾಲೆಗಳು<br>(Pending)</th>
+                    <th class="num">ಪ್ರಗತಿ %</th>
+                    <th class="num">ಇ-ಖಾತೆ ಆಗಿದೆ</th>
+                  </tr>
+                </thead>
+                <tbody id="distTableBody"></tbody>
+              </table>
             </div>
           </div>
         </div>
 
-        <!-- TAB 2: DISTRICTS & TALUKS -->
-        <div id="viewDistricts" style="display:none;"></div>
+        <!-- TAB 2: TALUK LEVEL -->
+        <div id="viewTaluk" class="panel" style="display:none; padding:0; overflow:hidden;">
+          <div style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">
+            <h3>📍 ತಾಲ್ಲೂಕು / ಬ್ಲಾಕ್ ಮಟ್ಟದ ಪ್ರಗತಿ / Taluk-wise Target vs. Filled</h3>
+            <p class="sub" style="margin-bottom:0;">ಕ್ಲಸ್ಟರ್ ಮಟ್ಟವನ್ನು ನೋಡಲು ತಾಲ್ಲೂಕಿನ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ಕ್ರಮ</th>
+                  <th>ಜಿಲ್ಲೆ / District</th>
+                  <th>ತಾಲ್ಲೂಕು / Taluk</th>
+                  <th class="num">ಗುರಿ (Target)</th>
+                  <th class="num">Operational</th>
+                  <th class="num">Closed</th>
+                  <th class="num">ಭರ್ತಿ (Filled)</th>
+                  <th class="num">ನಮೂದು (Entries)</th>
+                  <th class="num">ಬಾಕಿ (Pending)</th>
+                  <th class="num">ಪ್ರಗತಿ %</th>
+                  <th class="num">ಇ-ಖಾತೆ ಆಗಿದೆ</th>
+                </tr>
+              </thead>
+              <tbody id="talukTableBody"></tbody>
+            </table>
+          </div>
+        </div>
 
-        <!-- TAB 3: SCHOOL RECORDS -->
+        <!-- TAB 3: CLUSTER LEVEL -->
+        <div id="viewCluster" class="panel" style="display:none; padding:0; overflow:hidden;">
+          <div style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">
+            <h3>🗂️ ಕ್ಲಸ್ಟರ್ ಮಟ್ಟದ ಪ್ರಗತಿ / Cluster-wise Target vs. Filled</h3>
+            <p class="sub" style="margin-bottom:0;">ಶಾಲಾ ಮಟ್ಟದ ವಿವರ ನೋಡಲು ಕ್ಲಸ್ಟರ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ಕ್ರಮ</th>
+                  <th>ಜಿಲ್ಲೆ / ತಾಲ್ಲೂಕು</th>
+                  <th>ಕ್ಲಸ್ಟರ್ / Cluster</th>
+                  <th class="num">ಗುರಿ (Target)</th>
+                  <th class="num">Operational</th>
+                  <th class="num">Closed</th>
+                  <th class="num">ಭರ್ತಿ (Filled)</th>
+                  <th class="num">ನಮೂದು (Entries)</th>
+                  <th class="num">ಬಾಕಿ (Pending)</th>
+                  <th class="num">ಪ್ರಗತಿ %</th>
+                </tr>
+              </thead>
+              <tbody id="clusterTableBody"></tbody>
+            </table>
+          </div>
+          <div id="clusterTableFooter" class="school-table-footer" style="display:none;"></div>
+        </div>
+
+        <!-- TAB 4: SCHOOL LEVEL (VIEW & REVIEW SUBMITTED DATA) -->
         <div id="viewSchools" class="panel" style="display:none; padding:0; overflow:hidden;">
+          <div style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">
+            <h3>🏫 ಶಾಲಾ ಮಟ್ಟದ ವರದಿ / School-Level Submission View &amp; Review</h3>
+            <p class="sub" style="margin-bottom:0;">ಶಿಕ್ಷಕರು ತಾವು ಸಲ್ಲಿಸಿದ ಸಂಪೂರ್ಣ ಮಾಹಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಲು <strong>👁️ ವೀಕ್ಷಿಸಿ / ಪರಿಶೀಲಿಸಿ</strong> ಬಟನ್ ಒತ್ತಿ</p>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>ಶಾಲೆ &amp; UDISE / School</th>
-                  <th>ಜಿಲ್ಲೆ / ತಾಲ್ಲೂಕು</th>
-                  <th>ಆಸ್ತಿ ವಿವರ</th>
-                  <th>ಇ-ಖಾತೆ &amp; ತೆರಿಗೆ</th>
-                  <th>ಒತ್ತುವರಿ / ನ್ಯಾಯಾಲಯ</th>
-                  <th>ದಾಖಲೆಗಳು &amp; Geo</th>
+                  <th>ಜಿಲ್ಲೆ / ತಾಲ್ಲೂಕು / ಕ್ಲಸ್ಟರ್</th>
+                  <th>ಸ್ಥಿತಿ / Status</th>
+                  <th>ನಮೂದುಗಳು / Entries</th>
+                  <th>ದಾಖಲೆ &amp; Geo</th>
+                  <th>ಪರಿಶೀಲನೆ / Review</th>
                 </tr>
               </thead>
               <tbody id="schoolBody"></tbody>
@@ -568,6 +648,20 @@
           <div id="schoolTableFooter" class="school-table-footer" style="display:none;"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- SCHOOL SUBMISSION VIEW & REVIEW MODAL -->
+  <div id="schoolReviewModal" class="modal-overlay" onclick="closeSchoolReviewModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-hdr">
+        <div>
+          <h4 id="reviewModalTitle">ಶಾಲಾ ಸಲ್ಲಿಕೆ ವಿವರ / School Submission Review</h4>
+          <small id="reviewModalSub" style="color:#475569;"></small>
+        </div>
+        <button type="button" class="modal-close" onclick="closeSchoolReviewModal()">✕ ಮುಚ್ಚಿ / Close</button>
+      </div>
+      <div class="modal-body" id="reviewModalBody"></div>
     </div>
   </div>
 
@@ -671,20 +765,6 @@
           <button type="button" class="btn-geo-confirm" onclick="confirmAndCaptureGeotag()">📍 ಈಗಲೇ ಸ್ಥಳ ಪಡೆಯಿರಿ / Capture Now</button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- DRILL-DOWN MODAL -->
-  <div id="ddModal" class="modal-overlay" onclick="closeModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="modal-hdr">
-        <div>
-          <h4 id="ddTitle">Schools</h4>
-          <small id="ddSub" style="color:#475569;"></small>
-        </div>
-        <button type="button" class="modal-close" onclick="closeModal()">✕ ಮುಚ್ಚಿ / Close</button>
-      </div>
-      <div class="modal-body" id="ddBody"></div>
     </div>
   </div>
 
@@ -1049,6 +1129,10 @@
       }
 
       updateDirBadge('✅ ' + flatCount + ' ಶಾಲೆಗಳು ಸಿದ್ಧ', 'ready');
+      if (isReportView && reportLoaded) {
+        populateReportFilters();
+        renderReport();
+      }
     }
 
     function populateDistricts(mapData) {
@@ -1199,7 +1283,6 @@
       const matches = [];
       const MAX_RESULTS = 30;
 
-      // Search within selected District/Taluk first if selected; if none found there, fall back to all 11,614 schools
       for (let pass = 0; pass < 2; pass++) {
         const useFilter = (pass === 0) && (activeDist !== '' || activeTaluk !== '');
         if (pass === 1 && (matches.length > 0 || (!activeDist && !activeTaluk))) break;
@@ -1261,7 +1344,6 @@
       }
     });
 
-    // Populate fallback districts immediately before any external calls
     populateDistricts(DISTRICT_MAP);
     distSelect.addEventListener('change', function() {
       populateTaluks(this.value.trim());
@@ -1283,7 +1365,7 @@
     });
 
     document.getElementById('totalProperties').addEventListener('change', function() {
-      if (isRepeatEntryLocked) return;
+      if (isRepeatEntryLocked || editingRecordId !== null) return;
       const val = parseInt(this.value, 10);
       if (!isNaN(val) && val > 1) {
         openTotalPropsAlertModal(val);
@@ -1473,6 +1555,16 @@
       const val = udiseInput.value.trim();
       if (!val) {
         udiseInfo.style.display = 'none';
+        udiseInput.classList.remove('input-error');
+        udiseInput.setCustomValidity('');
+        submitBtn.disabled = false;
+        return false;
+      }
+
+      if (editingRecordId !== null) {
+        udiseInfo.style.display = 'block';
+        udiseInfo.className = 'udise-info notice';
+        udiseInfo.textContent = '✏️ ತಿದ್ದುಪಡಿ ಮೋಡ್: ಈ ನಮೂದನ್ನು ಪರಿಶೀಲಿಸಿ ನವೀಕರಿಸಬಹುದು.';
         udiseInput.classList.remove('input-error');
         udiseInput.setCustomValidity('');
         submitBtn.disabled = false;
@@ -1881,14 +1973,123 @@
       return { docUrl: result.docUrl || '', photoUrl: result.photoUrl || '' };
     }
 
+    // ================= EDIT & REVIEW MODE STATE =================
+    let editingRecordId = null;
+    let existingDocUrl = '';
+    let existingPhotoUrl = '';
+    let lastSubmittedUdise = '';
+    let lastSubmittedPayload = null;
+
+    function cancelEditMode() {
+      editingRecordId = null;
+      existingDocUrl = '';
+      existingPhotoUrl = '';
+      document.getElementById('editModeBanner').style.display = 'none';
+      submitBtn.textContent = 'ಮಾಹಿತಿ ಸಲ್ಲಿಸಿ (Submit)';
+      unfreezeRepeatEntryFields();
+      document.getElementById('schoolForm').reset();
+      clearQuickSearch();
+      clearImagePreview('rtcFile', 'rtcPreview');
+      clearImagePreview('photoFile', 'photoPreview');
+      talukSelect.innerHTML = '<option value="">ಮೊದಲು ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
+      clusterSelect.innerHTML = '<option value="">ಮೊದಲು ತಾಲ್ಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
+      schoolSelect.innerHTML = '<option value="">ಮೊದಲು ಕ್ಲಸ್ಟರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
+      resetAllToggles();
+      checkDuplicateUdise();
+    }
+
+    function loadRecordIntoFormForEdit(rec) {
+      if (!rec) return;
+      closeSchoolReviewModal();
+      if (isReportView) toggleMainView();
+
+      unfreezeRepeatEntryFields();
+      editingRecordId = rec.id || null;
+      existingDocUrl = rec.docUrl || '';
+      existingPhotoUrl = rec.photoUrl || '';
+
+      distSelect.value = rec.district || '';
+      populateTaluks(rec.district || '');
+      talukSelect.value = rec.taluk || '';
+      populateClusters(rec.district || '', rec.taluk || '');
+      clusterSelect.value = rec.cluster || 'NULL';
+      populateSchools(rec.district || '', rec.taluk || '', rec.cluster || 'NULL');
+      schoolSelect.value = rec.schoolName || '';
+      udiseInput.value = rec.udise || '';
+
+      schoolStatusSelect.value = rec.schoolStatus || '';
+      if (typeof updateClosedSchoolFields === 'function') updateClosedSchoolFields();
+
+      document.getElementById('hmName').value = rec.hmName || '';
+      document.getElementById('mobile').value = rec.mobile || '';
+      document.getElementById('village').value = rec.village || '';
+      document.getElementById('hasOwnBuilding').value = rec.hasOwnBuilding || '';
+      updateOwnBuildingFields();
+      document.getElementById('runningPlace').value = rec.runningPlace || '';
+      document.getElementById('landSanctioned').value = rec.landSanctioned || '';
+      document.getElementById('totalProperties').value = rec.totalProperties || '';
+      document.getElementById('docType').value = rec.docType || '';
+      updatePropertyDocFields();
+      document.getElementById('surveyNo').value = rec.surveyOrGrama || '';
+      document.getElementById('hasDemandCopy').value = rec.demandCopy || '';
+      updatePropertyDocFields();
+      document.getElementById('demandKhataNo').value = rec.demandNo || '';
+      document.getElementById('area').value = rec.totalArea || '';
+      document.getElementById('propertyType').value = rec.propertyNature || '';
+      document.getElementById('propertySource').value = rec.propertySource || '';
+      document.getElementById('hasGiftDeed').value = rec.giftDeed || '';
+
+      document.getElementById('hasEKhata').value = rec.eKhata || '';
+      document.getElementById('reasonNoEKhata').value = rec.noEKhataReason || '';
+      document.getElementById('eKhataName').value = rec.eKhataHolder || '';
+      document.getElementById('eKhataNo').value = rec.eKhataNo || '';
+      document.getElementById('eKhataDate').value = rec.eKhataDate || '';
+      document.getElementById('eSwathuDetails').value = rec.eSwathuDetails || '';
+      document.getElementById('taxStatus').value = rec.taxStatus || '';
+      updateEKhataFields();
+
+      document.getElementById('encroachment').value = rec.encroach || '';
+      updateEncroachmentField();
+      document.getElementById('encroachmentArea').value = rec.encroachmentArea || '';
+      document.getElementById('courtCase').value = rec.court || '';
+      updateCourtField();
+      document.getElementById('courtName').value = rec.courtName || '';
+      document.getElementById('caseNoYear').value = rec.caseNoYear || '';
+      document.getElementById('appliedEKhata').value = rec.applied || '';
+      updateAppliedField();
+      document.getElementById('appliedDate').value = rec.appliedDate || '';
+      document.getElementById('hasCompound').value = rec.compound || '';
+      updateCompoundField();
+      document.getElementById('compoundLength').value = rec.compoundLen || '';
+
+      document.getElementById('geotagInput').value = rec.geoRaw || rec.geotagUrl || '';
+      document.getElementById('remarks').value = rec.remarks || '';
+
+      if (typeof toggleRemainingQuestions === 'function') toggleRemainingQuestions(false);
+
+      // Existing files remain valid unless user uploads replacements
+      if (existingDocUrl) document.getElementById('rtcFile').required = false;
+      if (existingPhotoUrl) document.getElementById('photoFile').required = false;
+
+      const banner = document.getElementById('editModeBanner');
+      banner.style.display = 'flex';
+      document.getElementById('editModeText').textContent =
+        '✏️ ತಿದ್ದುಪಡಿ ಮೋಡ್ (Edit Mode): ' + (rec.schoolName || '') + ' (' + (rec.udise || '') + ') — ಬದಲಾವಣೆ ಮಾಡಿ ನವೀಕರಿಸಿ.';
+      submitBtn.textContent = editingRecordId ? 'ಮಾಹಿತಿ ನವೀಕರಿಸಿ (Update Submission)' : 'ಮಾಹಿತಿ ಸಲ್ಲಿಸಿ (Submit)';
+      checkDuplicateUdise();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     // ================= FORM SUBMISSION =================
     document.getElementById('schoolForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       const preCheckUdise = udiseInput.value.trim();
-      if (preCheckUdise && udiseCountsMap[preCheckUdise] === undefined) {
-        await fetchUdiseCountIfNeeded(preCheckUdise);
+      if (editingRecordId === null) {
+        if (preCheckUdise && udiseCountsMap[preCheckUdise] === undefined) {
+          await fetchUdiseCountIfNeeded(preCheckUdise);
+        }
+        if (checkDuplicateUdise()) return;
       }
-      if (checkDuplicateUdise()) return;
       if (!supabaseClient) {
         alert('Supabase ಸಂಪರ್ಕ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟವನ್ನು Reload ಮಾಡಿ.');
         return;
@@ -1906,10 +2107,15 @@
         const rtcObj = await readFileForDrive(document.getElementById('rtcFile').files[0], 'rtcFile');
         const photoObj = await readFileForDrive(document.getElementById('photoFile').files[0], 'photoFile');
 
-        submitBtn.textContent = 'ಚಿತ್ರಗಳನ್ನು Google Drive ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...';
-        const driveUrls = await uploadToGoogleDrive(udiseVal, schoolVal, rtcObj, photoObj);
+        let driveUrls = { docUrl: existingDocUrl || '', photoUrl: existingPhotoUrl || '' };
+        if (rtcObj || photoObj) {
+          submitBtn.textContent = 'ಚಿತ್ರಗಳನ್ನು Google Drive ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...';
+          const uploaded = await uploadToGoogleDrive(udiseVal, schoolVal, rtcObj, photoObj);
+          if (uploaded.docUrl) driveUrls.docUrl = uploaded.docUrl;
+          if (uploaded.photoUrl) driveUrls.photoUrl = uploaded.photoUrl;
+        }
 
-        submitBtn.textContent = 'ಮಾಹಿತಿ Supabase ಗೆ ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ...';
+        submitBtn.textContent = editingRecordId ? 'ಮಾಹಿತಿ ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ...' : 'ಮಾಹಿತಿ Supabase ಗೆ ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ...';
 
         const rawGeo = document.getElementById('geotagInput').value.trim();
         const geoUrl = rawGeo.indexOf(',') !== -1 && rawGeo.indexOf('http') !== 0
@@ -1963,23 +2169,39 @@
           remarks: document.getElementById('remarks').value.trim()
         };
 
-        const { error } = await supabaseClient
-          .from('school_property_records')
-          .insert([payload]);
+        const wasEditing = editingRecordId !== null;
+        let dbError = null;
+        if (wasEditing) {
+          const { error } = await supabaseClient
+            .from('school_property_records')
+            .update(payload)
+            .eq('id', editingRecordId);
+          dbError = error;
+        } else {
+          const { error } = await supabaseClient
+            .from('school_property_records')
+            .insert([payload]);
+          dbError = error;
+        }
 
         submitBtn.disabled = false;
         submitBtn.textContent = 'ಮಾಹಿತಿ ಸಲ್ಲಿಸಿ (Submit)';
         status.style.display = 'block';
 
-        if (error) {
+        if (dbError) {
           status.className = 'error';
-          status.textContent = 'ದೋಷ: ' + error.message;
+          status.textContent = 'ದೋಷ: ' + dbError.message;
         } else {
-          udiseCountsMap[udiseVal] = (udiseCountsMap[udiseVal] || 0) + 1;
-          const submittedCount = udiseCountsMap[udiseVal];
+          if (!wasEditing) {
+            udiseCountsMap[udiseVal] = (udiseCountsMap[udiseVal] || 0) + 1;
+          }
+          const submittedCount = udiseCountsMap[udiseVal] || 1;
           const totalPropsNum = totalPropRaw !== '' ? parseInt(totalPropRaw, 10) : 0;
 
-          if (totalPropsNum > 1 && submittedCount < totalPropsNum) {
+          lastSubmittedUdise = udiseVal;
+          lastSubmittedPayload = mapSupabaseRowToReportRecord(Object.assign({ id: editingRecordId }, payload));
+
+          if (!wasEditing && totalPropsNum > 1 && submittedCount < totalPropsNum) {
             pendingNextPropertyData = {
               district: payload.district,
               taluk: payload.taluk,
@@ -1995,9 +2217,18 @@
             pendingNextPropertyData = null;
           }
 
+          editingRecordId = null;
+          existingDocUrl = '';
+          existingPhotoUrl = '';
+          document.getElementById('editModeBanner').style.display = 'none';
+
           reportLoaded = false;
           status.className = 'success';
-          status.innerHTML = 'ಮಾಹಿತಿ ನೀಡಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು<br>ವಿಭಾಗೀಯ ಕಾರ್ಯದರ್ಶಿಗಳ ಕಚೇರಿ<br>ಮೈಸೂರು ವಿಭಾಗ, ಮೈಸೂರು';
+          status.innerHTML =
+            (wasEditing ? 'ಮಾಹಿತಿಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ!<br>' : 'ಮಾಹಿತಿ ನೀಡಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು<br>') +
+            'ವಿಭಾಗೀಯ ಕಾರ್ಯದರ್ಶಿಗಳ ಕಚೇರಿ, ಮೈಸೂರು ವಿಭಾಗ<br>' +
+            '<button type="button" class="btn-post-review" onclick="reviewLastSubmittedSchool()">👁️ ಸಲ್ಲಿಸಿದ ಮಾಹಿತಿ ವೀಕ್ಷಿಸಿ / ಪರಿಶೀಲಿಸಿ (View &amp; Review)</button>';
+
           unfreezeRepeatEntryFields();
           document.getElementById('schoolForm').reset();
           clearQuickSearch();
@@ -2008,7 +2239,7 @@
           schoolSelect.innerHTML = '<option value="">ಮೊದಲು ಕ್ಲಸ್ಟರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>';
           resetAllToggles();
 
-          if (totalPropsNum >= 1) {
+          if (!wasEditing && totalPropsNum >= 1) {
             if (submittedCount < totalPropsNum) {
               const currentLabel = submittedCount === 1 ? 'ಒಂದನೇ' : submittedCount + ' ನೇ';
               const nextNum = submittedCount + 1;
@@ -2026,18 +2257,33 @@
         }
       } catch (err) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'ಮಾಹಿತಿ ಸಲ್ಲಿಸಿ (Submit)';
+        submitBtn.textContent = editingRecordId ? 'ಮಾಹಿತಿ ನವೀಕರಿಸಿ (Update Submission)' : 'ಮಾಹಿತಿ ಸಲ್ಲಿಸಿ (Submit)';
         status.style.display = 'block';
         status.className = 'error';
         status.textContent = 'ದೋಷ: ' + (err.message || err);
       }
     });
 
-    // ================= REAL-TIME REPORTING LOGIC =================
+    async function reviewLastSubmittedSchool() {
+      if (!lastSubmittedUdise) return;
+      if (!reportLoaded) {
+        await loadReportData(true);
+      }
+      const list = (SUBMISSIONS_BY_UDISE[lastSubmittedUdise] || []);
+      if (list.length > 0) {
+        openSchoolReview(lastSubmittedUdise);
+      } else if (lastSubmittedPayload) {
+        openSchoolReviewModalWithRecords(lastSubmittedPayload.schoolName, lastSubmittedUdise, [lastSubmittedPayload]);
+      }
+    }
+
+    // ================= MULTI-LEVEL REPORT & SCHOOL REVIEW LOGIC =================
     let isReportView = false, reportLoaded = false;
-    let REPORT_DATA = { taluks: [], schools: [] };
-    let MODAL_LISTS = {};
-    let schoolTableLimit = 300;
+    let REPORT_DATA = { schools: [] };
+    let SUBMISSIONS_BY_UDISE = {};
+    let currentReportTab = 'divdist';
+    let clusterTableLimit = 200;
+    let schoolTableLimit = 200;
 
     function toggleMainView() {
       isReportView = !isReportView;
@@ -2049,301 +2295,666 @@
       if (isReportView) loadReportData();
     }
 
-    function buildTalukStats(schools) {
-      const taluks = [];
-      Object.keys(DISTRICT_MAP).forEach(dist => {
-        (DISTRICT_MAP[dist] || []).forEach(tName => {
-          const tSchools = schools.filter(s => s.district === dist && s.taluk === tName);
-          const done = tSchools.filter(s => s.eKhata === 'ಹೌದು').length;
-          const inProc = tSchools.filter(s => s.eKhata === 'ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ').length;
-          const noKhata = tSchools.filter(s => s.eKhata === 'ಇಲ್ಲ').length;
-          const enc = tSchools.filter(s => s.encroach === 'ಹೌದು').length;
-          const court = tSchools.filter(s => s.court === 'ಹೌದು').length;
-          const total = tSchools.length;
+    function mapSupabaseRowToReportRecord(r) {
+      const geoRaw = String(r.geo_location || '').trim();
+      const geotagUrl = geoRaw.indexOf('http') === 0
+        ? geoRaw
+        : (geoRaw.indexOf(',') !== -1 ? 'https://www.google.com/maps?q=' + geoRaw.replace(/\s+/g, '') : '');
+      return {
+        id: r.id || null,
+        district: String(r.district || '').trim(),
+        taluk: String(r.taluk || '').trim(),
+        cluster: String(r.cluster || '').trim() || 'NULL',
+        schoolName: String(r.school_name || '').trim(),
+        udise: String(r.udise_code || '').trim(),
+        schoolStatus: String(r.school_status || '').trim(),
+        hmName: String(r.hm_name || '').trim(),
+        mobile: String(r.mobile || '').trim(),
+        village: String(r.village_name || '').trim(),
+        hasOwnBuilding: String(r.has_own_building || '').trim(),
+        runningPlace: String(r.school_running_place || '').trim(),
+        landSanctioned: String(r.land_sanctioned || '').trim(),
+        totalProperties: r.total_properties !== null && r.total_properties !== undefined ? String(r.total_properties) : '',
+        docType: String(r.doc_type || '').trim(),
+        surveyOrGrama: String(r.survey_no || '').trim(),
+        demandCopy: String(r.has_demand || '').trim(),
+        demandNo: String(r.demand_no || '').trim(),
+        totalArea: String(r.total_area || '').trim(),
+        propertyNature: String(r.property_nature || '').trim(),
+        propertySource: String(r.property_source || '').trim(),
+        giftDeed: String(r.has_gift_deed || '').trim(),
+        eKhata: String(r.has_ekhata || '').trim(),
+        noEKhataReason: String(r.no_ekhata_reason || '').trim(),
+        eKhataHolder: String(r.ekhata_holder || '').trim(),
+        eKhataNo: String(r.ekhata_no || '').trim(),
+        eKhataDate: r.ekhata_date ? String(r.ekhata_date).slice(0, 10) : '',
+        eSwathuDetails: String(r.eswathu_details || '').trim(),
+        taxStatus: String(r.tax_status || '').trim(),
+        encroach: String(r.has_encroachment || '').trim(),
+        encroachmentArea: String(r.encroachment_area || '').trim(),
+        court: String(r.has_court_case || '').trim(),
+        courtName: String(r.court_name || '').trim(),
+        caseNoYear: String(r.case_no_year || '').trim(),
+        applied: String(r.applied_ekhata || '').trim(),
+        appliedDate: r.applied_date ? String(r.applied_date).slice(0, 10) : '',
+        compound: String(r.has_compound || '').trim(),
+        compoundLen: r.compound_len_m !== null && r.compound_len_m !== undefined ? String(r.compound_len_m) : '',
+        docUrl: String(r.pahani_url || '').trim(),
+        photoUrl: String(r.photo_url || '').trim(),
+        geoRaw: geoRaw,
+        geotagUrl: geotagUrl,
+        remarks: String(r.remarks || '').trim()
+      };
+    }
 
-          taluks.push({
-            district: dist,
-            taluk: tName,
-            total: total,
-            done: done,
-            inProcess: inProc,
-            noKhata: noKhata,
-            pct: total > 0 ? done / total : 0,
-            encroach: enc,
-            court: court
-          });
+    function indexSubmissionsByUdise(schools) {
+      const map = Object.create(null);
+      for (let i = 0; i < schools.length; i++) {
+        const s = schools[i];
+        const key = s.udise || (s.district + '|' + s.taluk + '|' + s.schoolName);
+        if (!map[key]) map[key] = [];
+        map[key].push(s);
+      }
+      SUBMISSIONS_BY_UDISE = map;
+    }
+
+    function populateReportFilters() {
+      const distSel = document.getElementById('repDistFilter');
+      const prevDist = distSel.value || 'All';
+      distSel.innerHTML = '<option value="All">ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು / All Districts (' + Object.keys(DISTRICT_MAP).length + ')</option>';
+      Object.keys(DISTRICT_MAP).sort(fastSortStr).forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        distSel.appendChild(opt);
+      });
+      distSel.value = (prevDist !== 'All' && DISTRICT_MAP[prevDist]) ? prevDist : 'All';
+      populateReportTalukFilter();
+    }
+
+    function populateReportTalukFilter() {
+      const dist = document.getElementById('repDistFilter').value;
+      const talukSel = document.getElementById('repTalukFilter');
+      const prevTaluk = talukSel.value || 'All';
+      talukSel.innerHTML = '<option value="All">ಎಲ್ಲಾ ತಾಲ್ಲೂಕುಗಳು / All Taluks</option>';
+
+      const taluks = dist === 'All'
+        ? Array.from(new Set(Object.values(DISTRICT_MAP).flat())).sort(fastSortStr)
+        : (DISTRICT_MAP[dist] || []);
+      taluks.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        talukSel.appendChild(opt);
+      });
+      talukSel.value = (prevTaluk !== 'All' && taluks.indexOf(prevTaluk) !== -1) ? prevTaluk : 'All';
+      populateReportClusterFilter();
+    }
+
+    function populateReportClusterFilter() {
+      const dist = document.getElementById('repDistFilter').value;
+      const taluk = document.getElementById('repTalukFilter').value;
+      const clusterSel = document.getElementById('repClusterFilter');
+      const prevCluster = clusterSel.value || 'All';
+      clusterSel.innerHTML = '<option value="All">ಎಲ್ಲಾ ಕ್ಲಸ್ಟರ್‌ಗಳು / All Clusters</option>';
+
+      const cSet = new Set();
+      Object.keys(CLUSTER_MAP).forEach(d => {
+        if (dist !== 'All' && d !== dist) return;
+        Object.keys(CLUSTER_MAP[d] || {}).forEach(t => {
+          if (taluk !== 'All' && t !== taluk) return;
+          (CLUSTER_MAP[d][t] || []).forEach(c => cSet.add(c));
         });
       });
-      return taluks;
+      const clusters = Array.from(cSet).sort(fastSortStr);
+      clusters.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c === 'NULL' ? 'NULL (ಕ್ಲಸ್ಟರ್ ರಹಿತ)' : c;
+        clusterSel.appendChild(opt);
+      });
+      clusterSel.value = (prevCluster !== 'All' && cSet.has(prevCluster)) ? prevCluster : 'All';
+    }
+
+    function onReportDistFilterChange() {
+      populateReportTalukFilter();
+      clusterTableLimit = 200;
+      schoolTableLimit = 200;
+      renderReport();
+    }
+
+    function onReportTalukFilterChange() {
+      populateReportClusterFilter();
+      clusterTableLimit = 200;
+      schoolTableLimit = 200;
+      renderReport();
     }
 
     function applyLoadedReport(schools, timeStr) {
-      const taluks = buildTalukStats(schools);
-      REPORT_DATA = { generatedAt: timeStr, schools: schools, taluks: taluks };
+      REPORT_DATA = { generatedAt: timeStr, schools: schools };
+      indexSubmissionsByUdise(schools);
       reportLoaded = true;
-      schoolTableLimit = 300;
+      clusterTableLimit = 200;
+      schoolTableLimit = 200;
 
       document.getElementById('repUpdatedAt').textContent = 'ನವೀಕರಣ: ' + timeStr;
-      const sel = document.getElementById('repDistFilter');
-      sel.innerHTML = '<option value="All">ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು / All Districts (8)</option>';
-      Object.keys(DISTRICT_MAP).sort(fastSortStr).forEach(d => {
-        const opt = document.createElement('option');
-        opt.value = d; opt.textContent = d;
-        sel.appendChild(opt);
-      });
-
+      populateReportFilters();
       renderReport();
       document.getElementById('repLoading').style.display = 'none';
       document.getElementById('repContent').style.display = 'block';
     }
 
-    async function loadReportData() {
-      document.getElementById('repLoading').style.display = 'block';
-      document.getElementById('repLoading').textContent = '⚡ ವರದಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ... ದಯವಿಟ್ಟು ಕಾಯಿರಿ';
-      document.getElementById('repContent').style.display = 'none';
+    async function loadReportData(silent) {
+      if (!silent) {
+        document.getElementById('repLoading').style.display = 'block';
+        document.getElementById('repLoading').textContent = '⚡ ವರದಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ... ದಯವಿಟ್ಟು ಕಾಯಿರಿ';
+        document.getElementById('repContent').style.display = 'none';
+      }
+
+      if (!isDirectoryLoaded) {
+        loadSchoolDirectory();
+      }
 
       if (isAppsScriptEnv) {
-        google.script.run
-          .withSuccessHandler(function(res) {
-            if (res && res.success !== false && res.schools) {
-              applyLoadedReport(res.schools || [], res.generatedAt || '');
-            } else {
-              document.getElementById('repLoading').textContent = 'ವರದಿ ದೋಷ: ' + ((res && res.error) || 'ವರದಿ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.');
-            }
-          })
-          .withFailureHandler(function(e) {
-            document.getElementById('repLoading').textContent = 'ವರದಿ ದೋಷ: ' + (e && e.message ? e.message : e);
-          })
-          .getReadOnlyReportData();
-        return;
+        return new Promise((resolve) => {
+          google.script.run
+            .withSuccessHandler(function(res) {
+              if (res && res.success !== false && res.schools) {
+                applyLoadedReport(res.schools || [], res.generatedAt || '');
+              } else if (!silent) {
+                document.getElementById('repLoading').textContent = 'ವರದಿ ದೋಷ: ' + ((res && res.error) || 'ವರದಿ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.');
+              }
+              resolve();
+            })
+            .withFailureHandler(function(e) {
+              if (!silent) {
+                document.getElementById('repLoading').textContent = 'ವರದಿ ದೋಷ: ' + (e && e.message ? e.message : e);
+              }
+              resolve();
+            })
+            .getReadOnlyReportData();
+        });
       }
 
       if (!supabaseClient) {
-        document.getElementById('repLoading').textContent = 'ವರದಿ ಲೋಡ್ ಮಾಡಲು Supabase ಸಂಪರ್ಕ ಲಭ್ಯವಿಲ್ಲ.';
+        if (!silent) {
+          document.getElementById('repLoading').textContent = 'ವರದಿ ಲೋಡ್ ಮಾಡಲು Supabase ಸಂಪರ್ಕ ಲಭ್ಯವಿಲ್ಲ.';
+        }
         return;
       }
 
       try {
         const data = await fetchAllSupabaseRows('*', 'id');
-
-        const schools = (data || []).map(r => {
-          const geoRaw = String(r.geo_location || '').trim();
-          const geotagUrl = geoRaw.indexOf('http') === 0
-            ? geoRaw
-            : (geoRaw.indexOf(',') !== -1 ? 'https://www.google.com/maps?q=' + geoRaw.replace(/\s+/g, '') : '');
-          return {
-            district: String(r.district || '').trim(),
-            taluk: String(r.taluk || '').trim(),
-            cluster: String(r.cluster || '').trim(),
-            schoolName: String(r.school_name || '').trim(),
-            udise: String(r.udise_code || '').trim(),
-            schoolStatus: String(r.school_status || '').trim(),
-            hmName: String(r.hm_name || '').trim(),
-            hasOwnBuilding: String(r.has_own_building || '').trim(),
-            runningPlace: String(r.school_running_place || '').trim(),
-            landSanctioned: String(r.land_sanctioned || '').trim(),
-            totalProperties: String(r.total_properties || '').trim(),
-            docType: String(r.doc_type || '').trim(),
-            surveyOrGrama: String(r.survey_no || '').trim(),
-            demandCopy: String(r.has_demand || '').trim(),
-            giftDeed: String(r.has_gift_deed || '').trim(),
-            eKhata: String(r.has_ekhata || '').trim(),
-            taxStatus: String(r.tax_status || '').trim(),
-            encroach: String(r.has_encroachment || '').trim(),
-            court: String(r.has_court_case || '').trim(),
-            applied: String(r.applied_ekhata || '').trim(),
-            compound: String(r.has_compound || '').trim(),
-            docUrl: String(r.pahani_url || '').trim(),
-            photoUrl: String(r.photo_url || '').trim(),
-            geotagUrl: geotagUrl
-          };
-        });
-
+        const schools = (data || []).map(mapSupabaseRowToReportRecord);
         const timeStr = new Date().toLocaleString('en-IN');
         applyLoadedReport(schools, timeStr);
       } catch (e) {
-        document.getElementById('repLoading').textContent = 'ವರದಿ ದೋಷ: ' + (e && e.message ? e.message : e);
+        if (!silent) {
+          document.getElementById('repLoading').textContent = 'ವರದಿ ದೋಷ: ' + (e && e.message ? e.message : e);
+        }
       }
     }
 
     function switchReportTab(tab, btn) {
+      currentReportTab = tab;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('viewOverview').style.display = tab === 'overview' ? 'block' : 'none';
-      document.getElementById('viewDistricts').style.display = tab === 'districts' ? 'block' : 'none';
+      if (btn) btn.classList.add('active');
+      document.getElementById('viewDivDist').style.display = tab === 'divdist' ? 'block' : 'none';
+      document.getElementById('viewTaluk').style.display = tab === 'taluk' ? 'block' : 'none';
+      document.getElementById('viewCluster').style.display = tab === 'cluster' ? 'block' : 'none';
       document.getElementById('viewSchools').style.display = tab === 'schools' ? 'block' : 'none';
     }
 
-    function openDrilldown(key, title, sub) {
-      const list = MODAL_LISTS[key] || [];
-      document.getElementById('ddTitle').textContent = title;
-      document.getElementById('ddSub').textContent = (sub ? sub + ' • ' : '') + list.length + ' ಶಾಲೆಗಳು / Records';
-      const displayList = list.slice(0, 300);
-      let html = displayList.length === 0
-        ? '<p style="text-align:center;color:#64748b;padding:20px;">ಈ ವಿಭಾಗದಲ್ಲಿ ಯಾವುದೇ ಶಾಲೆಗಳು ದಾಖಲಾಗಿಲ್ಲ.</p>'
-        : displayList.map(s => {
-            let links = '';
-            if (s.docUrl && s.docUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + s.docUrl + '" target="_blank">📄 ದಾಖಲೆ</a>';
-            if (s.photoUrl && s.photoUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + s.photoUrl + '" target="_blank">📷 ಫೋಟೋ</a>';
-            if (s.geotagUrl && s.geotagUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + s.geotagUrl + '" target="_blank">📍 Map</a>';
-
-            return '<div class="dd-item"><div><strong>' + (s.schoolName || 'Unnamed') + '</strong>' + (s.schoolStatus ? ' <small style="color:#0f766e;">(' + s.schoolStatus + ')</small>' : '') + '<br><small style="color:#475569;">' + s.district + ' • ' + s.taluk + ' • UDISE: ' + s.udise + ' • HM: ' + (s.hmName || '—') + '</small></div><div>' + (links || '<small style="color:#94a3b8;">No Docs</small>') + '</div></div>';
-          }).join('');
-      if (list.length > 300) {
-        html += '<p style="text-align:center;color:#64748b;font-size:12px;">ಮೊದಲ 300 ದಾಖಲೆಗಳನ್ನು ತೋರಿಸಲಾಗಿದೆ (ಒಟ್ಟು ' + list.length + '). ಇತರ ಶಾಲೆಗಳನ್ನು ಹುಡುಕಲು "ಶಾಲಾ ಪಟ್ಟಿ" ಟ್ಯಾಬ್ ಬಳಸಿ.</p>';
-      }
-      document.getElementById('ddBody').innerHTML = html;
-      document.getElementById('ddModal').style.display = 'flex';
-    }
-    function closeModal() { document.getElementById('ddModal').style.display = 'none'; }
-
-    function showMoreSchoolRows() {
-      schoolTableLimit += 300;
+    function drillToTaluk(distName) {
+      document.getElementById('repDistFilter').value = distName;
+      populateReportTalukFilter();
+      const talukTabBtn = document.querySelectorAll('.tab-btn')[1];
+      switchReportTab('taluk', talukTabBtn);
       renderReport();
     }
 
+    function drillToCluster(distName, talukName) {
+      document.getElementById('repDistFilter').value = distName;
+      populateReportTalukFilter();
+      document.getElementById('repTalukFilter').value = talukName;
+      populateReportClusterFilter();
+      clusterTableLimit = 200;
+      const clusterTabBtn = document.querySelectorAll('.tab-btn')[2];
+      switchReportTab('cluster', clusterTabBtn);
+      renderReport();
+    }
+
+    function drillToSchools(distName, talukName, clusterName) {
+      document.getElementById('repDistFilter').value = distName;
+      populateReportTalukFilter();
+      document.getElementById('repTalukFilter').value = talukName;
+      populateReportClusterFilter();
+      document.getElementById('repClusterFilter').value = clusterName;
+      schoolTableLimit = 200;
+      const schoolTabBtn = document.querySelectorAll('.tab-btn')[3];
+      switchReportTab('schools', schoolTabBtn);
+      renderReport();
+    }
+
+    function makeEmptyAgg(label) {
+      return {
+        label: label,
+        target: 0,
+        operational: 0,
+        closed: 0,
+        filled: 0,
+        entries: 0,
+        eKhataDone: 0
+      };
+    }
+
     function renderReport() {
-      MODAL_LISTS = {};
-      const dist = document.getElementById('repDistFilter').value;
+      const distF = document.getElementById('repDistFilter').value;
+      const talukF = document.getElementById('repTalukFilter').value;
+      const clusterF = document.getElementById('repClusterFilter').value;
+      const statusF = document.getElementById('repStatusFilter').value;
       const q = document.getElementById('repSearchBox').value.trim().toLowerCase();
 
-      const filteredSchools = REPORT_DATA.schools.filter(s => {
-        if (dist !== 'All' && s.district !== dist) return false;
-        if (q && (s.schoolName + ' ' + s.udise + ' ' + s.taluk + ' ' + s.district).toLowerCase().indexOf(q) === -1) return false;
-        return true;
-      });
+      const divAgg = makeEmptyAgg('ಮೈಸೂರು ವಿಭಾಗ (8 ಜಿಲ್ಲೆಗಳು)');
+      const distAggMap = {};
+      const talukAggMap = {};
+      const clusterAggMap = {};
+      const schoolRows = [];
+      const seenTargetKeys = new Set();
 
-      const baseSchools = REPORT_DATA.schools.filter(s => dist === 'All' || s.district === dist);
-      const doneList = baseSchools.filter(s => s.eKhata === 'ಹೌದು');
-      const pendList = baseSchools.filter(s => s.eKhata === 'ಇಲ್ಲ');
-      const encList = baseSchools.filter(s => s.encroach === 'ಹೌದು');
-      const courtList = baseSchools.filter(s => s.court === 'ಹೌದು');
-      const pctAll = baseSchools.length ? ((doneList.length / baseSchools.length) * 100).toFixed(1) : '0.0';
-
-      MODAL_LISTS['kpi_all'] = baseSchools;
-      MODAL_LISTS['kpi_done'] = doneList;
-      MODAL_LISTS['kpi_pend'] = pendList;
-      MODAL_LISTS['kpi_enc'] = encList;
-      MODAL_LISTS['kpi_court'] = courtList;
-
-      document.getElementById('kpiGrid').innerHTML = [
-        { k: 'kpi_all', lbl: 'ಒಟ್ಟು ನಮೂದಿಸಿದ ಶಾಲೆಗಳು<br>Total Entered', val: baseSchools.length, ico: '🏫', bg: '#eef2ff', br: '#a5b4fc', fg: '#3730a3', sub: 'ವೀಕ್ಷಿಸಿ →' },
-        { k: 'kpi_done', lbl: 'ಇ-ಖಾತೆ ಆಗಿದೆ<br>e-Khata Done', val: doneList.length, ico: '✅', bg: '#ecfdf5', br: '#6ee7b7', fg: '#065f46', sub: pctAll + '%' },
-        { k: 'kpi_pend', lbl: 'ಇ-ಖಾತೆ ಬಾಕಿ<br>e-Khata Pending', val: pendList.length, ico: '⏳', bg: '#fffbeb', br: '#fcd34d', fg: '#92400e', sub: 'ವೀಕ್ಷಿಸಿ →' },
-        { k: 'kpi_enc', lbl: 'ಒತ್ತುವರಿ<br>Encroachments', val: encList.length, ico: '⚠️', bg: '#fff1f2', br: '#fda4af', fg: '#9f1239', sub: 'ವೀಕ್ಷಿಸಿ →' },
-        { k: 'kpi_court', lbl: 'ನ್ಯಾಯಾಲಯ ಪ್ರಕರಣ<br>Court Cases', val: courtList.length, ico: '⚖️', bg: '#faf5ff', br: '#d8b4fe', fg: '#6b21a8', sub: 'ವೀಕ್ಷಿಸಿ →' }
-      ].map(c =>
-        '<button type="button" class="kpi" style="background:' + c.bg + ';border-color:' + c.br + ';" onclick="openDrilldown(\'' + c.k + '\',\'' + c.lbl.replace('<br>',' / ') + '\',\'\')">' +
-        '<div class="kpi-top"><span class="lbl" style="color:' + c.fg + ';">' + c.lbl + '</span><span class="ico">' + c.ico + '</span></div>' +
-        '<div class="val-row"><span class="val" style="color:' + c.fg + ';">' + c.val + '</span><span class="hint-clk" style="color:' + c.fg + ';">' + c.sub + '</span></div></button>'
-      ).join('');
-
-      const dMap = {};
       Object.keys(DISTRICT_MAP).forEach(d => {
-        if (dist === 'All' || dist === d) {
-          dMap[d] = { district: d, talukCount: (DISTRICT_MAP[d] || []).length, total: 0, done: 0, inProcess: 0, noKhata: 0, encroach: 0, court: 0 };
-        }
+        distAggMap[d] = makeEmptyAgg(d);
       });
-      REPORT_DATA.taluks.forEach(t => {
-        if (!dMap[t.district]) return;
-        dMap[t.district].total += t.total;
-        dMap[t.district].done += t.done;
-        dMap[t.district].inProcess += t.inProcess;
-        dMap[t.district].noKhata += t.noKhata;
-        dMap[t.district].encroach += t.encroach;
-        dMap[t.district].court += t.court;
-      });
-      const dList = Object.values(dMap).map(d => {
-        d.pct = d.total > 0 ? d.done / d.total : 0;
-        return d;
-      }).sort((a, b) => b.pct - a.pct || b.total - a.total || fastSortStr(a.district, b.district));
 
-      const maxTotal = Math.max(...dList.map(x => x.total), 1);
-      document.getElementById('distBarsList').innerHTML = dList.map((d, idx) => {
-        const key = 'dist_' + idx;
-        MODAL_LISTS[key] = REPORT_DATA.schools.filter(s => s.district === d.district);
-        const doneW = d.total ? (d.done / maxTotal) * 100 : 0;
-        const procW = d.total ? (d.inProcess / maxTotal) * 100 : 0;
-        const pendW = d.total ? (d.noKhata / maxTotal) * 100 : 0;
-        return '<div class="dist-bar-card" onclick="openDrilldown(\'' + key + '\',\'' + d.district + ' ಜಿಲ್ಲೆ / District\',\'' + d.talukCount + ' ತಾಲ್ಲೂಕುಗಳು\')">' +
-          '<div class="dist-bar-top"><span><strong>' + (idx + 1) + '. ' + d.district + '</strong> <small style="color:#64748b;">(' + d.talukCount + ' ತಾಲ್ಲೂಕು)</small></span>' +
-          '<span><strong>' + d.total + '</strong> Filled • <span class="pill pill-yes">' + (d.pct * 100).toFixed(1) + '% ಇ-ಖಾತೆ</span></span></div>' +
-          '<div class="bar-track">' +
-          (doneW > 0 ? '<div class="bar-done" style="width:' + Math.max(doneW, 3) + '%"></div>' : '') +
-          (procW > 0 ? '<div class="bar-proc" style="width:' + Math.max(procW, 3) + '%"></div>' : '') +
-          (pendW > 0 ? '<div class="bar-pend" style="width:' + Math.max(pendW, 3) + '%"></div>' : '') +
-          '</div></div>';
-      }).join('');
+      // 1. Aggregate exact targets from SCHOOL LIST (ALL_SCHOOLS_INDEX)
+      for (let i = 0; i < ALL_SCHOOLS_INDEX.length; i++) {
+        const sch = ALL_SCHOOLS_INDEX[i];
+        const key = sch.u || (sch.d + '|' + sch.t + '|' + sch.n);
+        seenTargetKeys.add(key);
 
-      const criteriaDefs = [
-        { id: 'c1', lbl: 'ಇ-ಖಾತೆ ಆಗಿದೆ / e-Khata Done', ico: '✅', bg: '#d1fae5', fg: '#065f46', fn: s => s.eKhata === 'ಹೌದು' },
-        { id: 'c2', lbl: 'ಇ-ಖಾತೆ ಬಾಕಿ / e-Khata Pending', ico: '⏳', bg: '#ffe4e6', fg: '#9f1239', fn: s => s.eKhata === 'ಇಲ್ಲ' },
-        { id: 'c3', lbl: 'ಸರ್ವೆ ನಂಬರ್ / Survey No.', ico: '🗺️', bg: '#dbeafe', fg: '#1e40af', fn: s => s.docType === 'ಸರ್ವೆ ನಂಬರ್' },
-        { id: 'c4', lbl: 'ಗ್ರಾಮ ಠಾಣಾ / Grama Thana', ico: '🏘️', bg: '#f3e8ff', fg: '#6b21a8', fn: s => s.docType === 'ಗ್ರಾಮ ಠಾಣಾ' },
-        { id: 'c5', lbl: 'ಒತ್ತುವರಿ / Encroachments', ico: '⚠️', bg: '#ffe4e6', fg: '#9f1239', fn: s => s.encroach === 'ಹೌದು' },
-        { id: 'c6', lbl: 'ನ್ಯಾಯಾಲಯ / Court Cases', ico: '⚖️', bg: '#fef3c7', fg: '#92400e', fn: s => s.court === 'ಹೌದು' },
-        { id: 'c7', lbl: 'ಡಿಮ್ಯಾಂಡ್ ಪ್ರತಿ / Demand Copy', ico: '📄', bg: '#dbeafe', fg: '#1e40af', fn: s => s.demandCopy === 'ಹೌದು' },
-        { id: 'c8', lbl: 'ದಾನಪತ್ರ / Gift Deed', ico: '📜', bg: '#d1fae5', fg: '#065f46', fn: s => s.giftDeed === 'ಹೌದು' },
-        { id: 'c9', lbl: 'ಆಸ್ತಿ ತೆರಿಗೆ / Property Tax', ico: '🏛️', bg: '#e0e7ff', fg: '#3730a3', fn: s => s.taxStatus !== '' },
-        { id: 'c10', lbl: 'ಕಾಂಪೌಂಡ್ / Compound', ico: '🧱', bg: '#d1fae5', fg: '#065f46', fn: s => s.compound === 'ಹೌದು' },
-        { id: 'c11', lbl: 'ಅರ್ಜಿ ಸಲ್ಲಿಸಲಾಗಿದೆ / Applied', ico: '📝', bg: '#ffedd5', fg: '#9a3412', fn: s => s.applied === 'ಹೌದು' }
-      ];
-      document.getElementById('criteriaGrid').innerHTML = criteriaDefs.map(c => {
-        const list = baseSchools.filter(c.fn);
-        MODAL_LISTS[c.id] = list;
-        return '<button type="button" class="crit-card" style="background:' + c.bg + '66;border-color:' + c.bg + ';" onclick="openDrilldown(\'' + c.id + '\',\'' + c.lbl + '\',\'\')">' +
-          '<div class="crit-top" style="color:' + c.fg + ';"><span>' + c.lbl + '</span><span>' + c.ico + '</span></div>' +
-          '<div class="crit-val"><span class="crit-num" style="background:' + c.bg + ';color:' + c.fg + ';">' + list.length + '</span><span style="color:' + c.fg + ';font-weight:700;">›</span></div></button>';
-      }).join('');
+        const recs = SUBMISSIONS_BY_UDISE[key] || [];
+        const isFilled = recs.length > 0;
+        const entryCount = recs.length;
+        const hasEKhataDone = recs.some(r => r.eKhata === 'ಹೌದು');
+        const isOp = String(sch.s || '').toLowerCase() !== 'closed';
 
-      document.getElementById('viewDistricts').innerHTML = dList.map(d => {
-        const tRows = REPORT_DATA.taluks.filter(t => {
-          if (t.district !== d.district) return false;
-          if (q && (t.taluk + ' ' + t.district).toLowerCase().indexOf(q) === -1) return false;
-          return true;
-        }).sort((a, b) => b.pct - a.pct || b.total - a.total || fastSortStr(a.taluk, b.taluk));
+        // Division
+        divAgg.target++;
+        if (isOp) divAgg.operational++; else divAgg.closed++;
+        if (isFilled) divAgg.filled++;
+        divAgg.entries += entryCount;
+        if (hasEKhataDone) divAgg.eKhataDone++;
 
-        return '<div class="dist-acc"><div class="dist-acc-hdr"><span>📍 ' + d.district + ' (' + d.talukCount + ' ತಾಲ್ಲೂಕು)</span>' +
-          '<span>ಒಟ್ಟು: ' + d.total + ' • ಇ-ಖಾತೆ: ' + d.done + ' (' + (d.pct * 100).toFixed(1) + '%)</span></div>' +
-          '<div class="table-wrap"><table><thead><tr><th>ಕ್ರಮ</th><th>ತಾಲ್ಲೂಕು / Taluk</th><th class="num">ಒಟ್ಟು</th><th class="num">ಖಾತೆ ಆಗಿದೆ</th><th class="num">ಪ್ರಕ್ರಿಯೆ</th><th class="num">ಬಾಕಿ</th><th class="num">ಪ್ರತಿಶತ %</th><th class="num">ಒತ್ತುವರಿ</th><th class="num">ನ್ಯಾಯಾಲಯ</th></tr></thead><tbody>' +
-          tRows.map((t, ti) => {
-            const tKey = 'tal_' + d.district + '_' + ti;
-            MODAL_LISTS[tKey] = REPORT_DATA.schools.filter(s => s.district === d.district && s.taluk === t.taluk);
-            return '<tr style="cursor:pointer;" onclick="openDrilldown(\'' + tKey + '\',\'' + t.taluk + ' ತಾಲ್ಲೂಕು\',\'' + d.district + ' ಜಿಲ್ಲೆ\')"><td>' + (ti + 1) + '</td><td><strong>' + t.taluk + '</strong></td><td class="num">' + t.total + '</td><td class="num" style="color:#059669;font-weight:700;">' + t.done + '</td><td class="num">' + t.inProcess + '</td><td class="num">' + t.noKhata + '</td><td class="num"><strong>' + (t.pct * 100).toFixed(1) + '%</strong></td><td class="num">' + t.encroach + '</td><td class="num">' + t.court + '</td></tr>';
-          }).join('') +
-          '</tbody></table></div></div>';
-      }).join('');
+        // District
+        if (!distAggMap[sch.d]) distAggMap[sch.d] = makeEmptyAgg(sch.d);
+        const dObj = distAggMap[sch.d];
+        dObj.target++;
+        if (isOp) dObj.operational++; else dObj.closed++;
+        if (isFilled) dObj.filled++;
+        dObj.entries += entryCount;
+        if (hasEKhataDone) dObj.eKhataDone++;
 
-      const visibleSchools = filteredSchools.slice(0, schoolTableLimit);
-      document.getElementById('schoolBody').innerHTML = visibleSchools.map(s => {
-        const pillCls = s.eKhata === 'ಹೌದು' ? 'pill-yes' : (s.eKhata === 'ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ' ? 'pill-proc' : 'pill-no');
-        let links = '';
-        if (s.docUrl && s.docUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + s.docUrl + '" target="_blank">📄 ದಾಖಲೆ</a>';
-        if (s.photoUrl && s.photoUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + s.photoUrl + '" target="_blank">📷 ಫೋಟೋ</a>';
-        if (s.geotagUrl && s.geotagUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + s.geotagUrl + '" target="_blank">📍 Map</a>';
-        return '<tr><td><strong>' + (s.schoolName || '—') + '</strong>' + (s.schoolStatus ? ' <small style="color:#0f766e;">(' + s.schoolStatus + ')</small>' : '') + '<br><small style="color:#64748b;">UDISE: ' + s.udise + '</small></td>' +
-          '<td>' + s.district + '<br><small style="color:#64748b;">' + s.taluk + '</small></td>' +
-          '<td>' + (s.docType || '—') + '<br><small>' + (s.surveyOrGrama || '—') + '</small></td>' +
-          '<td><span class="pill ' + pillCls + '">' + (s.eKhata || '—') + '</span><br><small>Tax: ' + (s.taxStatus || '—') + '</small></td>' +
-          '<td>ಒತ್ತುವರಿ: ' + (s.encroach || 'ಇಲ್ಲ') + '<br>ನ್ಯಾಯಾಲಯ: ' + (s.court || 'ಇಲ್ಲ') + '</td>' +
-          '<td>' + (links || '—') + '</td></tr>';
-      }).join('');
+        // Taluk
+        const tKey = sch.d + '||' + sch.t;
+        if (!talukAggMap[tKey]) talukAggMap[tKey] = Object.assign(makeEmptyAgg(sch.t), { district: sch.d, taluk: sch.t });
+        const tObj = talukAggMap[tKey];
+        tObj.target++;
+        if (isOp) tObj.operational++; else tObj.closed++;
+        if (isFilled) tObj.filled++;
+        tObj.entries += entryCount;
+        if (hasEKhataDone) tObj.eKhataDone++;
 
-      const footer = document.getElementById('schoolTableFooter');
-      if (filteredSchools.length > visibleSchools.length) {
-        footer.style.display = 'flex';
-        footer.innerHTML = '<span>ತೋರಿಸಲಾಗುತ್ತಿದೆ: <strong>' + visibleSchools.length + '</strong> / ' + filteredSchools.length + ' ದಾಖಲೆಗಳು</span>' +
-          '<button type="button" class="btn-load-more" onclick="showMoreSchoolRows()">ಇನ್ನಷ್ಟು ತೋರಿಸಿ (+300)</button>';
-      } else {
-        footer.style.display = filteredSchools.length > 0 ? 'flex' : 'none';
-        footer.innerHTML = '<span>ಒಟ್ಟು ದಾಖಲೆಗಳು: <strong>' + filteredSchools.length + '</strong></span>';
+        // Cluster
+        const cKey = sch.d + '||' + sch.t + '||' + sch.c;
+        if (!clusterAggMap[cKey]) clusterAggMap[cKey] = Object.assign(makeEmptyAgg(sch.c), { district: sch.d, taluk: sch.t, cluster: sch.c });
+        const cObj = clusterAggMap[cKey];
+        cObj.target++;
+        if (isOp) cObj.operational++; else cObj.closed++;
+        if (isFilled) cObj.filled++;
+        cObj.entries += entryCount;
+        if (hasEKhataDone) cObj.eKhataDone++;
+
+        // School-level filtered list
+        if (distF !== 'All' && sch.d !== distF) continue;
+        if (talukF !== 'All' && sch.t !== talukF) continue;
+        if (clusterF !== 'All' && sch.c !== clusterF) continue;
+        if (statusF === 'Submitted' && !isFilled) continue;
+        if (statusF === 'Pending' && isFilled) continue;
+        if (q && sch.k.indexOf(q) === -1) continue;
+
+        schoolRows.push({
+          district: sch.d,
+          taluk: sch.t,
+          cluster: sch.c,
+          schoolName: sch.n,
+          udise: sch.u,
+          schoolStatus: sch.s,
+          isFilled: isFilled,
+          recs: recs
+        });
       }
+
+      // 2. Include any submitted records whose UDISE wasn't found in SCHOOL LIST
+      Object.keys(SUBMISSIONS_BY_UDISE).forEach(key => {
+        if (seenTargetKeys.has(key)) return;
+        const recs = SUBMISSIONS_BY_UDISE[key];
+        const first = recs[0];
+        const hasEKhataDone = recs.some(r => r.eKhata === 'ಹೌದು');
+
+        divAgg.filled++;
+        divAgg.entries += recs.length;
+        if (hasEKhataDone) divAgg.eKhataDone++;
+
+        if (!distAggMap[first.district]) distAggMap[first.district] = makeEmptyAgg(first.district);
+        distAggMap[first.district].filled++;
+        distAggMap[first.district].entries += recs.length;
+        if (hasEKhataDone) distAggMap[first.district].eKhataDone++;
+
+        const tKey = first.district + '||' + first.taluk;
+        if (!talukAggMap[tKey]) talukAggMap[tKey] = Object.assign(makeEmptyAgg(first.taluk), { district: first.district, taluk: first.taluk });
+        talukAggMap[tKey].filled++;
+        talukAggMap[tKey].entries += recs.length;
+        if (hasEKhataDone) talukAggMap[tKey].eKhataDone++;
+
+        const cKey = first.district + '||' + first.taluk + '||' + first.cluster;
+        if (!clusterAggMap[cKey]) clusterAggMap[cKey] = Object.assign(makeEmptyAgg(first.cluster), { district: first.district, taluk: first.taluk, cluster: first.cluster });
+        clusterAggMap[cKey].filled++;
+        clusterAggMap[cKey].entries += recs.length;
+
+        if (distF !== 'All' && first.district !== distF) return;
+        if (talukF !== 'All' && first.taluk !== talukF) return;
+        if (clusterF !== 'All' && first.cluster !== clusterF) return;
+        if (statusF === 'Pending') return;
+        const searchStr = (first.schoolName + ' ' + first.udise + ' ' + first.cluster + ' ' + first.taluk).toLowerCase();
+        if (q && searchStr.indexOf(q) === -1) return;
+
+        schoolRows.push({
+          district: first.district,
+          taluk: first.taluk,
+          cluster: first.cluster,
+          schoolName: first.schoolName,
+          udise: first.udise,
+          schoolStatus: first.schoolStatus,
+          isFilled: true,
+          recs: recs
+        });
+      });
+
+      // Render Division Banner
+      const divPending = Math.max(divAgg.target - divAgg.filled, 0);
+      const divPct = divAgg.target > 0 ? ((divAgg.filled / divAgg.target) * 100).toFixed(2) : '0.00';
+      document.getElementById('divisionBanner').innerHTML =
+        '<div class="div-banner-hdr">' +
+          '<h3>🏛️ ವಿಭಾಗ ಮಟ್ಟ: ಮೈಸೂರು ವಿಭಾಗ (8 ಜಿಲ್ಲೆಗಳು • 53 ತಾಲ್ಲೂಕುಗಳು)</h3>' +
+          '<span class="div-pct-pill">ಪ್ರಗತಿ: ' + divPct + '% (' + divAgg.filled + ' / ' + divAgg.target + ')</span>' +
+        '</div>' +
+        '<div class="div-stats-grid">' +
+          '<div class="div-stat-card"><div class="div-stat-lbl">ಒಟ್ಟು ಗುರಿ ಶಾಲೆಗಳು<br>(Target Schools)</div><div class="div-stat-val">' + divAgg.target + '</div></div>' +
+          '<div class="div-stat-card"><div class="div-stat-lbl">ಕಾರ್ಯಾಚರಣೆ / ಮುಚ್ಚಿದ<br>(Op / Closed)</div><div class="div-stat-val">' + divAgg.operational + ' / ' + divAgg.closed + '</div></div>' +
+          '<div class="div-stat-card"><div class="div-stat-lbl">ಭರ್ತಿ ಮಾಡಿದ ಶಾಲೆಗಳು<br>(Filled Schools)</div><div class="div-stat-val" style="color:#6ee7b7;">' + divAgg.filled + '</div></div>' +
+          '<div class="div-stat-card"><div class="div-stat-lbl">ಒಟ್ಟು ಆಸ್ತಿ ನಮೂದುಗಳು<br>(Total Entries)</div><div class="div-stat-val">' + divAgg.entries + '</div></div>' +
+          '<div class="div-stat-card"><div class="div-stat-lbl">ಬಾಕಿ ಶಾಲೆಗಳು<br>(Pending Schools)</div><div class="div-stat-val" style="color:#fca5a5;">' + divPending + '</div></div>' +
+          '<div class="div-stat-card"><div class="div-stat-lbl">ಇ-ಖಾತೆ ಆಗಿದೆ<br>(e-Khata Done)</div><div class="div-stat-val">' + divAgg.eKhataDone + '</div></div>' +
+        '</div>';
+
+      // Render District Table
+      const dList = Object.values(distAggMap)
+        .filter(d => distF === 'All' || d.label === distF)
+        .sort((a, b) => {
+          const pa = a.target > 0 ? a.filled / a.target : 0;
+          const pb = b.target > 0 ? b.filled / b.target : 0;
+          return pb - pa || b.filled - a.filled || fastSortStr(a.label, b.label);
+        });
+
+      document.getElementById('distTableBody').innerHTML = dList.map((d, idx) => {
+        const pending = Math.max(d.target - d.filled, 0);
+        const pctNum = d.target > 0 ? (d.filled / d.target) * 100 : 0;
+        return '<tr class="clickable-row" onclick="drillToTaluk(\'' + d.label.replace(/'/g, "\\'") + '\')">' +
+          '<td>' + (idx + 1) + '</td>' +
+          '<td><strong>' + d.label + '</strong></td>' +
+          '<td class="num">' + d.target + '</td>' +
+          '<td class="num">' + d.operational + '</td>' +
+          '<td class="num">' + d.closed + '</td>' +
+          '<td class="num" style="color:#059669;font-weight:700;">' + d.filled + '</td>' +
+          '<td class="num">' + d.entries + '</td>' +
+          '<td class="num" style="color:#dc2626;">' + pending + '</td>' +
+          '<td class="num"><strong>' + pctNum.toFixed(2) + '%</strong><div class="prog-track"><div class="prog-fill" style="width:' + Math.min(pctNum, 100) + '%"></div></div></td>' +
+          '<td class="num">' + d.eKhataDone + '</td>' +
+          '</tr>';
+      }).join('');
+
+      // Render Taluk Table
+      const tList = Object.values(talukAggMap).filter(t => {
+        if (distF !== 'All' && t.district !== distF) return false;
+        if (talukF !== 'All' && t.taluk !== talukF) return false;
+        if (q && (t.taluk + ' ' + t.district).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      }).sort((a, b) => {
+        const pa = a.target > 0 ? a.filled / a.target : 0;
+        const pb = b.target > 0 ? b.filled / b.target : 0;
+        return pb - pa || b.filled - a.filled || fastSortStr(a.taluk, b.taluk);
+      });
+
+      document.getElementById('talukTableBody').innerHTML = tList.map((t, idx) => {
+        const pending = Math.max(t.target - t.filled, 0);
+        const pctNum = t.target > 0 ? (t.filled / t.target) * 100 : 0;
+        return '<tr class="clickable-row" onclick="drillToCluster(\'' + t.district.replace(/'/g, "\\'") + '\',\'' + t.taluk.replace(/'/g, "\\'") + '\')">' +
+          '<td>' + (idx + 1) + '</td>' +
+          '<td>' + t.district + '</td>' +
+          '<td><strong>' + t.taluk + '</strong></td>' +
+          '<td class="num">' + t.target + '</td>' +
+          '<td class="num">' + t.operational + '</td>' +
+          '<td class="num">' + t.closed + '</td>' +
+          '<td class="num" style="color:#059669;font-weight:700;">' + t.filled + '</td>' +
+          '<td class="num">' + t.entries + '</td>' +
+          '<td class="num" style="color:#dc2626;">' + pending + '</td>' +
+          '<td class="num"><strong>' + pctNum.toFixed(2) + '%</strong><div class="prog-track"><div class="prog-fill" style="width:' + Math.min(pctNum, 100) + '%"></div></div></td>' +
+          '<td class="num">' + t.eKhataDone + '</td>' +
+          '</tr>';
+      }).join('');
+
+      // Render Cluster Table
+      const cList = Object.values(clusterAggMap).filter(c => {
+        if (distF !== 'All' && c.district !== distF) return false;
+        if (talukF !== 'All' && c.taluk !== talukF) return false;
+        if (clusterF !== 'All' && c.cluster !== clusterF) return false;
+        if (q && (c.cluster + ' ' + c.taluk + ' ' + c.district).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      }).sort((a, b) => {
+        const pa = a.target > 0 ? a.filled / a.target : 0;
+        const pb = b.target > 0 ? b.filled / b.target : 0;
+        return pb - pa || b.filled - a.filled || fastSortStr(a.cluster, b.cluster);
+      });
+
+      const visibleClusters = cList.slice(0, clusterTableLimit);
+      document.getElementById('clusterTableBody').innerHTML = visibleClusters.map((c, idx) => {
+        const pending = Math.max(c.target - c.filled, 0);
+        const pctNum = c.target > 0 ? (c.filled / c.target) * 100 : 0;
+        const cDisplay = c.cluster === 'NULL' ? 'NULL (ಕ್ಲಸ್ಟರ್ ರಹಿತ)' : c.cluster;
+        return '<tr class="clickable-row" onclick="drillToSchools(\'' + c.district.replace(/'/g, "\\'") + '\',\'' + c.taluk.replace(/'/g, "\\'") + '\',\'' + c.cluster.replace(/'/g, "\\'") + '\')">' +
+          '<td>' + (idx + 1) + '</td>' +
+          '<td>' + c.district + '<br><small style="color:#64748b;">' + c.taluk + '</small></td>' +
+          '<td><strong>' + cDisplay + '</strong></td>' +
+          '<td class="num">' + c.target + '</td>' +
+          '<td class="num">' + c.operational + '</td>' +
+          '<td class="num">' + c.closed + '</td>' +
+          '<td class="num" style="color:#059669;font-weight:700;">' + c.filled + '</td>' +
+          '<td class="num">' + c.entries + '</td>' +
+          '<td class="num" style="color:#dc2626;">' + pending + '</td>' +
+          '<td class="num"><strong>' + pctNum.toFixed(2) + '%</strong><div class="prog-track"><div class="prog-fill" style="width:' + Math.min(pctNum, 100) + '%"></div></div></td>' +
+          '</tr>';
+      }).join('');
+
+      const cFooter = document.getElementById('clusterTableFooter');
+      if (cList.length > visibleClusters.length) {
+        cFooter.style.display = 'flex';
+        cFooter.innerHTML = '<span>ತೋರಿಸಲಾಗುತ್ತಿದೆ: <strong>' + visibleClusters.length + '</strong> / ' + cList.length + ' ಕ್ಲಸ್ಟರ್‌ಗಳು</span>' +
+          '<button type="button" class="btn-load-more" onclick="clusterTableLimit += 200; renderReport()">ಇನ್ನಷ್ಟು ತೋರಿಸಿ (+200)</button>';
+      } else {
+        cFooter.style.display = cList.length > 0 ? 'flex' : 'none';
+        cFooter.innerHTML = '<span>ಒಟ್ಟು ಕ್ಲಸ್ಟರ್‌ಗಳು: <strong>' + cList.length + '</strong></span>';
+      }
+
+      // Render School-Level Table (Submitted first by default)
+      schoolRows.sort((a, b) => (b.isFilled - a.isFilled) || fastSortStr(a.schoolName, b.schoolName));
+      const visibleSchools = schoolRows.slice(0, schoolTableLimit);
+      document.getElementById('schoolBody').innerHTML = visibleSchools.map(s => {
+        const first = s.recs[0] || {};
+        let links = '';
+        if (first.docUrl && first.docUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + first.docUrl + '" target="_blank">📄 ದಾಖಲೆ</a>';
+        if (first.photoUrl && first.photoUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + first.photoUrl + '" target="_blank">📷 ಫೋಟೋ</a>';
+        if (first.geotagUrl && first.geotagUrl.indexOf('http') === 0) links += '<a class="doc-link" href="' + first.geotagUrl + '" target="_blank">📍 Map</a>';
+
+        const statusBadge = s.isFilled
+          ? '<span class="pill pill-yes">✅ ಸಲ್ಲಿಸಲಾಗಿದೆ</span>'
+          : '<span class="pill pill-no">⏳ ಬಾಕಿ / Pending</span>';
+        const actionBtn = s.isFilled
+          ? '<button type="button" class="btn-review" onclick="openSchoolReview(\'' + (s.udise || (s.district + '|' + s.taluk + '|' + s.schoolName)).replace(/'/g, "\\'") + '\')">👁️ ವೀಕ್ಷಿಸಿ / ಪರಿಶೀಲಿಸಿ</button>'
+          : '<small style="color:#94a3b8;">ಸಲ್ಲಿಕೆಯಾಗಿಲ್ಲ</small>';
+
+        return '<tr>' +
+          '<td><strong>' + (s.schoolName || '—') + '</strong>' + (s.schoolStatus ? ' <small style="color:#0f766e;">(' + s.schoolStatus + ')</small>' : '') + '<br><small style="color:#64748b;">UDISE: ' + (s.udise || '—') + '</small></td>' +
+          '<td>' + s.district + '<br><small style="color:#64748b;">' + s.taluk + ' → ' + s.cluster + '</small></td>' +
+          '<td>' + statusBadge + '</td>' +
+          '<td>' + (s.isFilled ? '<span class="pill pill-info">' + s.recs.length + ' ನಮೂದು</span>' : '0') + '</td>' +
+          '<td>' + (links || '—') + '</td>' +
+          '<td>' + actionBtn + '</td>' +
+          '</tr>';
+      }).join('');
+
+      const sFooter = document.getElementById('schoolTableFooter');
+      if (schoolRows.length > visibleSchools.length) {
+        sFooter.style.display = 'flex';
+        sFooter.innerHTML = '<span>ತೋರಿಸಲಾಗುತ್ತಿದೆ: <strong>' + visibleSchools.length + '</strong> / ' + schoolRows.length + ' ಶಾಲೆಗಳು</span>' +
+          '<button type="button" class="btn-load-more" onclick="schoolTableLimit += 200; renderReport()">ಇನ್ನಷ್ಟು ತೋರಿಸಿ (+200)</button>';
+      } else {
+        sFooter.style.display = schoolRows.length > 0 ? 'flex' : 'none';
+        sFooter.innerHTML = '<span>ಒಟ್ಟು ಶಾಲೆಗಳು: <strong>' + schoolRows.length + '</strong></span>';
+      }
+    }
+
+    // ================= SCHOOL SUBMISSION REVIEW MODAL =================
+    let activeReviewRecords = [];
+
+    function escHtml(str) {
+      return String(str === undefined || str === null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function reviewItemHtml(label, val) {
+      const display = val ? escHtml(val) : '<span style="color:#94a3b8;">—</span>';
+      return '<div class="review-item"><small>' + escHtml(label) + '</small><strong>' + display + '</strong></div>';
+    }
+
+    function openSchoolReview(udiseKey) {
+      const records = SUBMISSIONS_BY_UDISE[udiseKey] || [];
+      if (records.length === 0) {
+        alert('ಈ ಶಾಲೆಯ ಸಲ್ಲಿಕೆ ವಿವರ ಲಭ್ಯವಿಲ್ಲ.');
+        return;
+      }
+      openSchoolReviewModalWithRecords(records[0].schoolName, records[0].udise, records);
+    }
+
+    function openSchoolReviewModalWithRecords(schoolName, udise, records) {
+      activeReviewRecords = records;
+      document.getElementById('reviewModalTitle').textContent = '🏫 ' + (schoolName || 'ಶಾಲಾ ಸಲ್ಲಿಕೆ ವಿವರ');
+      document.getElementById('reviewModalSub').textContent =
+        'UDISE: ' + (udise || '—') + ' • ಒಟ್ಟು ಸಲ್ಲಿಕೆಗಳು: ' + records.length;
+
+      const html = records.map((r, idx) => {
+        const docLink = r.docUrl && r.docUrl.indexOf('http') === 0
+          ? '<a class="doc-link" href="' + escHtml(r.docUrl) + '" target="_blank">📄 ಪಹಣಿ / ಇ-ಖಾತಾ ವೀಕ್ಷಿಸಿ</a>'
+          : '<span style="color:#94a3b8;">ಇಲ್ಲ</span>';
+        const photoLink = r.photoUrl && r.photoUrl.indexOf('http') === 0
+          ? '<a class="doc-link" href="' + escHtml(r.photoUrl) + '" target="_blank">📷 ಆಸ್ತಿ ಫೋಟೋ ವೀಕ್ಷಿಸಿ</a>'
+          : '<span style="color:#94a3b8;">ಇಲ್ಲ</span>';
+        const geoLink = r.geotagUrl && r.geotagUrl.indexOf('http') === 0
+          ? '<a class="doc-link" href="' + escHtml(r.geotagUrl) + '" target="_blank">📍 Google Map ನೋಡಿ</a>'
+          : escHtml(r.geoRaw || '—');
+
+        const editBtnHtml = r.id
+          ? '<button type="button" class="btn-edit-rec" onclick="editReviewRecordAt(' + idx + ')">✏️ ತಿದ್ದುಪಡಿ ಮಾಡಿ / Edit</button>'
+          : '<small style="color:#64748b;">ಪರಿಶೀಲನೆ ಮಾತ್ರ (Read-only)</small>';
+
+        return '<div class="review-card">' +
+          '<div class="review-card-top">' +
+            '<strong>ಆಸ್ತಿ ನಮೂದು #' + (idx + 1) + (r.surveyOrGrama ? ' — ' + escHtml(r.surveyOrGrama) : '') + '</strong>' +
+            editBtnHtml +
+          '</div>' +
+          '<div class="review-sec-hdr">A. ಶಾಲೆಯ ವಿವರ</div>' +
+          '<div class="review-grid">' +
+            reviewItemHtml('ಜಿಲ್ಲೆ', r.district) +
+            reviewItemHtml('ತಾಲ್ಲೂಕು / ಬ್ಲಾಕ್', r.taluk) +
+            reviewItemHtml('ಕ್ಲಸ್ಟರ್', r.cluster) +
+            reviewItemHtml('ಶಾಲಾ ಸ್ಥಿತಿ', r.schoolStatus) +
+            reviewItemHtml('ಮುಖ್ಯ ಶಿಕ್ಷಕರ ಹೆಸರು', r.hmName) +
+            reviewItemHtml('ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', r.mobile) +
+          '</div>' +
+          '<div class="review-sec-hdr">B. ಆಸ್ತಿ ವಿವರ</div>' +
+          '<div class="review-grid">' +
+            reviewItemHtml('ದಾಖಲೆ ಗ್ರಾಮ', r.village) +
+            reviewItemHtml('ಸ್ವಂತ ಕಟ್ಟಡ ಇದೆಯೇ?', r.hasOwnBuilding) +
+            reviewItemHtml('ನಡೆಯುತ್ತಿರುವ ಸ್ಥಳ', r.runningPlace) +
+            reviewItemHtml('ಜಾಗ ಮಂಜೂರಾಗಿದೆಯೇ?', r.landSanctioned) +
+            reviewItemHtml('ಒಟ್ಟು ಆಸ್ತಿಗಳ ಸಂಖ್ಯೆ', r.totalProperties) +
+            reviewItemHtml('ದಾಖಲೆಯ ಸ್ವರೂಪ', r.docType) +
+            reviewItemHtml('ಸರ್ವೆ / ಹಿಸ್ಸಾ ನಂಬರ್', r.surveyOrGrama) +
+            reviewItemHtml('ಡಿಮ್ಯಾಂಡ್ ಪ್ರತಿ ಇದೆಯೇ?', r.demandCopy) +
+            reviewItemHtml('ಡಿಮ್ಯಾಂಡ್ ಸಂಖ್ಯೆ', r.demandNo) +
+            reviewItemHtml('ಒಟ್ಟು ವಿಸ್ತೀರ್ಣ', r.totalArea) +
+            reviewItemHtml('ಆಸ್ತಿಯ ಸ್ವರೂಪ', r.propertyNature) +
+            reviewItemHtml('ಆಸ್ತಿ ಮೂಲ', r.propertySource) +
+            reviewItemHtml('ದಾನಪತ್ರ / ಹಕ್ಕುಪತ್ರ', r.giftDeed) +
+          '</div>' +
+          '<div class="review-sec-hdr">C. ಖಾತೆ / ದಾಖಲೆ ಸ್ಥಿತಿ</div>' +
+          '<div class="review-grid">' +
+            reviewItemHtml('ಇ-ಖಾತೆ ಆಗಿದೆಯೇ?', r.eKhata) +
+            reviewItemHtml('ಆಗದಿದ್ದರೆ ಕಾರಣ', r.noEKhataReason) +
+            reviewItemHtml('ಯಾರ ಹೆಸರಿನಲ್ಲಿದೆ', r.eKhataHolder) +
+            reviewItemHtml('ಇ-ಖಾತೆ ಸಂಖ್ಯೆ', r.eKhataNo) +
+            reviewItemHtml('ಇ-ಖಾತೆ ದಿನಾಂಕ', r.eKhataDate) +
+            reviewItemHtml('ಇ-ಸ್ವತ್ತು / ಎ-ಬಿ ಖಾತಾ', r.eSwathuDetails) +
+            reviewItemHtml('ಆಸ್ತಿ ತೆರಿಗೆ ಸ್ಥಿತಿ', r.taxStatus) +
+          '</div>' +
+          '<div class="review-sec-hdr">D. ಸ್ಥಿತಿ ಮತ್ತು ಸಮಸ್ಯೆಗಳು</div>' +
+          '<div class="review-grid">' +
+            reviewItemHtml('ಒತ್ತುವರಿ ಆಗಿದೆಯೇ?', r.encroach) +
+            reviewItemHtml('ಒತ್ತುವರಿ ವಿಸ್ತೀರ್ಣ', r.encroachmentArea) +
+            reviewItemHtml('ನ್ಯಾಯಾಲಯ ಪ್ರಕರಣ?', r.court) +
+            reviewItemHtml('ನ್ಯಾಯಾಲಯದ ಹೆಸರು', r.courtName) +
+            reviewItemHtml('ಕೇಸ್ ಸಂಖ್ಯೆ & ವರ್ಷ', r.caseNoYear) +
+            reviewItemHtml('ಇ-ಖಾತೆಗೆ ಅರ್ಜಿ?', r.applied) +
+            reviewItemHtml('ಅರ್ಜಿ ದಿನಾಂಕ', r.appliedDate) +
+            reviewItemHtml('ಕಾಂಪೌಂಡ್ ಇದೆಯೇ?', r.compound) +
+            reviewItemHtml('ಕಾಂಪೌಂಡ್ ಉದ್ದ (ಮೀ)', r.compoundLen) +
+          '</div>' +
+          '<div class="review-sec-hdr">E. ದಾಖಲೆಗಳು ಮತ್ತು ಜಿಯೋಟ್ಯಾಗ್</div>' +
+          '<div class="review-grid">' +
+            '<div class="review-item"><small>ಪಹಣಿ / ಇ-ಖಾತಾ ಪ್ರತಿ</small><strong>' + docLink + '</strong></div>' +
+            '<div class="review-item"><small>ಆಸ್ತಿ ಫೋಟೋ</small><strong>' + photoLink + '</strong></div>' +
+            '<div class="review-item"><small>Geo tag</small><strong>' + geoLink + '</strong></div>' +
+            reviewItemHtml('ಷರಾ / ಟಿಪ್ಪಣಿ', r.remarks) +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      document.getElementById('reviewModalBody').innerHTML = html;
+      document.getElementById('schoolReviewModal').style.display = 'flex';
+    }
+
+    function editReviewRecordAt(idx) {
+      const rec = activeReviewRecords[idx];
+      if (rec) loadRecordIntoFormForEdit(rec);
+    }
+
+    function closeSchoolReviewModal() {
+      document.getElementById('schoolReviewModal').style.display = 'none';
     }
   </script>
   <script>
-    // Block, clear, and make non-mandatory Columns H, I, L, M, N, AC, AK, AL when schoolStatus is "Closed",
-    // and block, clear, and make non-mandatory all questions after Column M (N to AP)
-    // when both Column K (hasOwnBuilding) and Column M (landSanctioned) are "ಇಲ್ಲ" (or "No").
     const closedBlockedFieldIds = [
       'hmName', 'mobile', 'runningPlace', 'landSanctioned',
       'totalProperties', 'taxStatus', 'hasCompound', 'compoundLength'
@@ -2358,7 +2969,6 @@
       'rtcFile', 'photoFile', 'geotagInput', 'remarks'
     ];
 
-    // Store each field's initial required state once
     closedBlockedFieldIds.concat(remainingFieldIds).forEach(id => {
       const el = document.getElementById(id);
       if (el && !el.dataset.origRequired) {
@@ -2455,6 +3065,9 @@
           }
           el.disabled = false;
           el.required = el.dataset.origRequired === 'true';
+          if ((id === 'rtcFile' && existingDocUrl) || (id === 'photoFile' && existingPhotoUrl)) {
+            el.required = false;
+          }
           el.classList.remove('blocked');
           if (el.tagName === 'INPUT' && el.type !== 'file' && el.type !== 'date') {
             el.placeholder = id === 'geotagInput' ? 'Latitude, Longitude' : '';
@@ -2465,7 +3078,6 @@
           geoBtn.style.opacity = '1';
           geoBtn.style.cursor = 'pointer';
         }
-        // Re-apply individual sub-field conditions when unblocked
         updatePropertyDocFields();
         updateEKhataFields();
         updateEncroachmentField();
