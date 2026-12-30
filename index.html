@@ -787,6 +787,22 @@
     // [ACTION_REQUIRED]: Update with your form demo video Google Drive link
     const DEMO_VIDEO_URL = 'INSERT_DEMO_VIDEO_URL_HERE';
 
+    // ================= GLOBAL VIEW, EDIT & REPORT STATE (HOISTED TO PREVENT TDZ) =================
+    let isReportView = false;
+    let reportLoaded = false;
+    let REPORT_DATA = { schools: [] };
+    let SUBMISSIONS_BY_UDISE = {};
+    let currentReportTab = 'divdist';
+    let clusterTableLimit = 200;
+    let schoolTableLimit = 200;
+    let LAST_REPORT_EXPORT_DATA = { division: null, districts: [], taluks: [], clusters: [] };
+    let editingRecordId = null;
+    let existingDocUrl = '';
+    let existingPhotoUrl = '';
+    let lastSubmittedUdise = '';
+    let lastSubmittedPayload = null;
+    let activeReviewRecords = [];
+
     function openDemoVideo() {
       if (!DEMO_VIDEO_URL || DEMO_VIDEO_URL.indexOf('https://') !== 0) {
         alert('ಡೆಮೊ ವೀಡಿಯೊ ಲಿಂಕ್ ಇನ್ನೂ ಅಪ್‌ಡೇಟ್ ಆಗಿಲ್ಲ. ಶೀಘ್ರದಲ್ಲೇ ಸೇರಿಸಲಾಗುವುದು.');
@@ -863,7 +879,7 @@
       if (!box) return;
       box.style.marginTop = '';
 
-      // In Apps Script HtmlService on mobile, the iframe expands to full document height
+      // In Apps Script HtmlService on mobile/desktop, the iframe expands to full document height
       // so window.innerHeight can be 2500px+ while the outer page scrolls.
       if (window.innerHeight > 1200 && window.scrollY === 0) {
         overlay.style.alignItems = 'flex-start';
@@ -936,8 +952,8 @@
     function closeStartupReminder() {
       document.getElementById('startupReminderModal').style.display = 'none';
     }
-    function openBothNoReminder() {
-      showModalOverlay('bothNoReminderModal', document.activeElement);
+    function openBothNoReminder(anchorEl) {
+      showModalOverlay('bothNoReminderModal', anchorEl || document.getElementById('landSanctioned') || document.activeElement);
     }
     function closeBothNoReminder() {
       document.getElementById('bothNoReminderModal').style.display = 'none';
@@ -1086,7 +1102,7 @@
         const taluk = dir.taluks[item[1]];
         const cluster = dir.clusters[item[2]];
         const name = item[3];
-        const udise = item[4];
+        const udise = String(item[4] || '').trim();
         const status = item[5];
 
         if (!dist || !taluk || !name) continue;
@@ -1573,7 +1589,13 @@
 
     const cachedLocalDir = readLocalSchoolCache();
     if (cachedLocalDir && cachedLocalDir.schools && cachedLocalDir.schools.length > 0) {
-      buildSchoolHierarchy(cachedLocalDir);
+      try {
+        buildSchoolHierarchy(cachedLocalDir);
+      } catch (cacheErr) {
+        console.warn('Cached directory load failed, refetching:', cacheErr);
+        try { localStorage.removeItem(DIR_LOCAL_CACHE_KEY); } catch (e) {}
+        loadSchoolDirectory();
+      }
     } else {
       loadSchoolDirectory();
     }
@@ -2099,13 +2121,7 @@
       return { docUrl: result.docUrl || '', photoUrl: result.photoUrl || '' };
     }
 
-    // ================= EDIT & REVIEW MODE STATE =================
-    let editingRecordId = null;
-    let existingDocUrl = '';
-    let existingPhotoUrl = '';
-    let lastSubmittedUdise = '';
-    let lastSubmittedPayload = null;
-
+    // ================= EDIT & REVIEW MODE =================
     function cancelEditMode() {
       editingRecordId = null;
       existingDocUrl = '';
@@ -2403,14 +2419,6 @@
     }
 
     // ================= MULTI-LEVEL REPORT & SCHOOL VIEW LOGIC =================
-    let isReportView = false, reportLoaded = false;
-    let REPORT_DATA = { schools: [] };
-    let SUBMISSIONS_BY_UDISE = {};
-    let currentReportTab = 'divdist';
-    let clusterTableLimit = 200;
-    let schoolTableLimit = 200;
-    let LAST_REPORT_EXPORT_DATA = { division: null, districts: [], taluks: [], clusters: [] };
-
     function toggleMainView() {
       isReportView = !isReportView;
       const btn = document.getElementById('toggleViewBtn');
@@ -3063,8 +3071,6 @@
     }
 
     // ================= SCHOOL SUBMISSION VIEW MODAL =================
-    let activeReviewRecords = [];
-
     function escHtml(str) {
       return String(str === undefined || str === null ? '' : str)
         .replace(/&/g, '&amp;')
@@ -3245,7 +3251,7 @@
       }
     }
 
-    function toggleRemainingQuestions(showPopup) {
+    function toggleRemainingQuestions(showPopup, anchorEl) {
       const shouldBlock = isNoOption(hasOwnBuildingSelect.value) &&
                           isNoOption(document.getElementById('landSanctioned').value);
       const geoBtn = document.querySelector('.btn-geotag');
@@ -3271,7 +3277,7 @@
           geoBtn.style.cursor = 'not-allowed';
         }
         if (showPopup === true) {
-          openBothNoReminder();
+          openBothNoReminder(anchorEl);
         }
       } else {
         const closed = isSchoolClosed();
@@ -3313,8 +3319,8 @@
     }
 
     schoolStatusSelect.addEventListener('change', updateClosedSchoolFields);
-    hasOwnBuildingSelect.addEventListener('change', () => toggleRemainingQuestions(true));
-    document.getElementById('landSanctioned').addEventListener('change', () => toggleRemainingQuestions(true));
+    hasOwnBuildingSelect.addEventListener('change', (e) => toggleRemainingQuestions(true, e.target));
+    document.getElementById('landSanctioned').addEventListener('change', (e) => toggleRemainingQuestions(true, e.target));
 
     function initStartupUi() {
       toggleRemainingQuestions(false);
