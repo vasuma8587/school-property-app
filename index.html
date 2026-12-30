@@ -641,9 +641,12 @@
 
         <!-- TAB 4: SCHOOL LEVEL (VIEW FILLED DATA) -->
         <div id="viewSchools" class="panel" style="display:none; padding:0; overflow:hidden;">
-          <div style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">
-            <h3>🏫 ಶಾಲಾ ಮಟ್ಟದ ವರದಿ / School-Level Filled Data</h3>
-            <p class="sub" style="margin-bottom:0;">ಶಾಲೆಯು ಸಲ್ಲಿಸಿದ ಸಂಪೂರ್ಣ ಮಾಹಿತಿಯನ್ನು ನೋಡಲು <strong>👁️ ವೀಕ್ಷಿಸಿ / View Data</strong> ಬಟನ್ ಒತ್ತಿ</p>
+          <div class="panel-hdr-row">
+            <div>
+              <h3>🏫 ಶಾಲಾ ಮಟ್ಟದ ವರದಿ / School-Level Filled Data</h3>
+              <p class="sub" style="margin-bottom:0;">ಶಾಲೆಯು ಸಲ್ಲಿಸಿದ ಸಂಪೂರ್ಣ ಮಾಹಿತಿಯನ್ನು ನೋಡಲು <strong>👁️ ವೀಕ್ಷಿಸಿ / View Data</strong> ಬಟನ್ ಒತ್ತಿ</p>
+            </div>
+            <button type="button" class="btn-export" onclick="exportReportExcel('schools')">📥 Excel ರಫ್ತು / Export Excel</button>
           </div>
           <div class="table-wrap">
             <table>
@@ -795,7 +798,7 @@
     let currentReportTab = 'divdist';
     let clusterTableLimit = 200;
     let schoolTableLimit = 200;
-    let LAST_REPORT_EXPORT_DATA = { division: null, districts: [], taluks: [], clusters: [] };
+    let LAST_REPORT_EXPORT_DATA = { division: null, districts: [], taluks: [], clusters: [], schools: [] };
     let editingRecordId = null;
     let existingDocUrl = '';
     let existingPhotoUrl = '';
@@ -2772,6 +2775,41 @@
           ['Sl No', 'District', 'Taluk', 'Cluster', 'Target Schools', 'Operational', 'Closed', 'Filled Schools', 'Total Entries', 'Pending Schools', 'Progress %'],
           rows
         );
+        return;
+      }
+
+      if (level === 'schools') {
+        const sList = LAST_REPORT_EXPORT_DATA.schools || [];
+        if (sList.length === 0) return;
+        const rows = sList.map((s, idx) => {
+          const first = (s.recs && s.recs[0]) ? s.recs[0] : {};
+          const cDisplay = s.cluster === 'NULL' ? 'NULL (No Cluster)' : s.cluster;
+          const eKhataSummary = s.recs && s.recs.length > 0
+            ? s.recs.map(r => r.eKhata).filter(Boolean).join('; ')
+            : '';
+          return [
+            idx + 1,
+            s.district,
+            s.taluk,
+            cDisplay,
+            s.schoolName,
+            s.udise,
+            s.schoolStatus || '',
+            s.isFilled ? 'Submitted' : 'Pending',
+            s.recs ? s.recs.length : 0,
+            first.hmName || '',
+            first.mobile || '',
+            eKhataSummary,
+            first.docUrl || '',
+            first.photoUrl || '',
+            first.geotagUrl || first.geoRaw || ''
+          ];
+        });
+        downloadCsvForExcel_(
+          'School_Report_' + todayStr + '.csv',
+          ['Sl No', 'District', 'Taluk', 'Cluster', 'School Name', 'UDISE Code', 'School Status', 'Submission Status', 'Entries', 'HM Name', 'Mobile', 'e-Khata', 'Document URL', 'Photo URL', 'Geotag URL'],
+          rows
+        );
       }
     }
 
@@ -2996,13 +3034,6 @@
         return pb - pa || b.filled - a.filled || fastSortStr(a.cluster, b.cluster);
       });
 
-      LAST_REPORT_EXPORT_DATA = {
-        division: divAgg,
-        districts: dList,
-        taluks: tList,
-        clusters: cList
-      };
-
       const visibleClusters = cList.slice(0, clusterTableLimit);
       document.getElementById('clusterTableBody').innerHTML = visibleClusters.map((c, idx) => {
         const pending = Math.max(c.target - c.filled, 0);
@@ -3034,6 +3065,15 @@
 
       // Render School-Level Table (Submitted first by default)
       schoolRows.sort((a, b) => (b.isFilled - a.isFilled) || fastSortStr(a.schoolName, b.schoolName));
+
+      LAST_REPORT_EXPORT_DATA = {
+        division: divAgg,
+        districts: dList,
+        taluks: tList,
+        clusters: cList,
+        schools: schoolRows
+      };
+
       const visibleSchools = schoolRows.slice(0, schoolTableLimit);
       document.getElementById('schoolBody').innerHTML = visibleSchools.map(s => {
         const first = s.recs[0] || {};
