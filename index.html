@@ -45,9 +45,9 @@
     .quick-search-row input { flex: 1; }
     .btn-clear-search { background: #e2e8f0; color: #334155; border: none; padding: 10px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .btn-clear-search:hover { background: #cbd5e1; }
-    .quick-search-results { display: none; position: absolute; left: 12px; right: 12px; top: calc(100% - 4px); background: #fff; border: 1px solid #94a3b8; border-radius: 8px; box-shadow: 0 12px 28px rgba(15,23,42,0.18); max-height: 280px; overflow-y: auto; z-index: 50; }
-    .quick-search-item { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; font-size: 13px; line-height: 1.4; }
-    .quick-search-item:hover { background: #eef2ff; }
+    .quick-search-results { display: none; position: absolute; left: 12px; right: 12px; top: calc(100% - 4px); background: #fff; border: 1px solid #94a3b8; border-radius: 8px; box-shadow: 0 12px 28px rgba(15,23,42,0.18); max-height: 280px; overflow-y: auto; -webkit-overflow-scrolling: touch; z-index: 50; }
+    .quick-search-item { padding: 11px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; font-size: 13px; line-height: 1.4; touch-action: manipulation; -webkit-tap-highlight-color: rgba(67,56,202,0.15); }
+    .quick-search-item:hover, .quick-search-item:active { background: #eef2ff; }
     .quick-search-item strong { color: #1e1b4b; display: block; }
     .quick-search-item small { color: #475569; }
     .quick-search-empty { padding: 10px 12px; font-size: 13px; color: #64748b; text-align: center; }
@@ -150,7 +150,7 @@
     #repLoading { text-align: center; padding: 36px; font-weight: 600; color: #4338ca; }
 
     /* Modals */
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 999; justify-content: center; align-items: center; padding: 14px; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 999; justify-content: center; align-items: center; padding: 14px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .modal-box { background: #fff; border-radius: 14px; max-width: 820px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
     .modal-hdr { padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #eef2ff; gap: 10px; }
     .modal-hdr h4 { margin: 0; font-size: 16px; color: #312e81; }
@@ -317,7 +317,7 @@
             <select id="docType" name="docType" required>
               <option value="">ಆಯ್ಕೆಮಾಡಿ</option>
               <option value="ಸರ್ವೆ ನಂಬರ್">ಸರ್ವೆ ನಂಬರ್</option>
-              <option value="ಗ್ರಾಮ ಠಾಣಾ">ಗ್ರಾಮ ಠಾಣಾ</option>
+              <option value="ಗ್ರಾಮ ಠಾಣಾ(ನಗರ ಸೇರಿ)">ಗ್ರಾಮ ಠಾಣಾ(ನಗರ ಸೇರಿ)</option>
             </select>
           </div>
           <div class="field">
@@ -854,6 +854,32 @@
       }
     }
 
+    // ================= MODAL POSITIONING FOR MOBILE & APPS SCRIPT IFRAME =================
+    function showModalOverlay(modalId, anchorEl) {
+      const overlay = document.getElementById(modalId);
+      if (!overlay) return;
+      overlay.style.display = 'flex';
+      const box = overlay.querySelector('.modal-box');
+      if (!box) return;
+      box.style.marginTop = '';
+
+      // In Apps Script HtmlService on mobile, the iframe expands to full document height
+      // so window.innerHeight can be 2500px+ while the outer page scrolls.
+      if (window.innerHeight > 1200 && window.scrollY === 0) {
+        overlay.style.alignItems = 'flex-start';
+        let topOffset = 20;
+        if (anchorEl && typeof anchorEl.getBoundingClientRect === 'function') {
+          const rect = anchorEl.getBoundingClientRect();
+          if (rect.top > 120) {
+            topOffset = Math.max(20, Math.min(rect.top - 120, window.innerHeight - 360));
+          }
+        }
+        box.style.marginTop = topOffset + 'px';
+      } else {
+        overlay.style.alignItems = 'center';
+      }
+    }
+
     // ================= REMINDER POPUPS & REPEAT-ENTRY LOCK =================
     let pendingNextPropertyData = null;
     let isRepeatEntryLocked = false;
@@ -905,13 +931,13 @@
     }
 
     function openStartupReminder() {
-      document.getElementById('startupReminderModal').style.display = 'flex';
+      showModalOverlay('startupReminderModal', null);
     }
     function closeStartupReminder() {
       document.getElementById('startupReminderModal').style.display = 'none';
     }
     function openBothNoReminder() {
-      document.getElementById('bothNoReminderModal').style.display = 'flex';
+      showModalOverlay('bothNoReminderModal', document.activeElement);
     }
     function closeBothNoReminder() {
       document.getElementById('bothNoReminderModal').style.display = 'none';
@@ -919,7 +945,7 @@
     function openTotalPropsAlertModal(count) {
       document.getElementById('totalPropsAlertMessage').textContent =
         'ಶಾಲಾ ಆಸ್ತಿಗಳ ಸಂಖ್ಯೆ ' + count + ' ಎಂದು ನಮೂದಿಸಿದ್ದೀರಿ. ಮುಂದೆ ಮೊದಲನೇ ಆಸ್ತಿ ಸಂಖ್ಯೆಗೆ ಮಾತ್ರ ಮಾಹಿತಿ ತುಂಬಿ. ನಂತರ ಪ್ರತಿ ಆಸ್ತಿ ಸಂಖ್ಯೆಗೆ ಹೊಸದಾಗಿ ಈ ಫಾರಂ ತುಂಬಿ.';
-      document.getElementById('totalPropsAlertModal').style.display = 'flex';
+      showModalOverlay('totalPropsAlertModal', document.getElementById('totalProperties'));
     }
     function closeTotalPropsAlertModal() {
       document.getElementById('totalPropsAlertModal').style.display = 'none';
@@ -927,7 +953,7 @@
     function openPropertyProgressModal(title, message) {
       document.getElementById('propertyProgressTitle').textContent = title;
       document.getElementById('propertyProgressMessage').textContent = message;
-      document.getElementById('propertyProgressModal').style.display = 'flex';
+      showModalOverlay('propertyProgressModal', document.getElementById('submitBtn'));
     }
     function closePropertyProgressModal() {
       document.getElementById('propertyProgressModal').style.display = 'none';
@@ -1258,6 +1284,7 @@
     // ================= REVERSE-ORDER / QUICK SCHOOL SEARCH =================
     let quickSearchTimer = null;
     let lastQuickMatches = [];
+    let lastTouchSelectTs = 0;
 
     function selectSchoolFromQuickSearch(item) {
       if (!item) return;
@@ -1292,6 +1319,7 @@
       quickSearchResults.style.display = 'none';
       quickSearchResults.innerHTML = '';
       lastQuickMatches = [];
+      quickSearchInput.blur();
     }
 
     function clearQuickSearch() {
@@ -1357,8 +1385,30 @@
         subEl.textContent = item.d + ' → ' + item.t + ' → ' + cLabel + (item.s ? ' • ' + item.s : '');
         div.appendChild(titleEl);
         div.appendChild(subEl);
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        div.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches[0]) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+        div.addEventListener('touchend', (e) => {
+          if (e.changedTouches && e.changedTouches[0]) {
+            const dx = Math.abs(e.changedTouches[0].clientX - touchStartX);
+            const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+            if (dx > 12 || dy > 12) return; // User was scrolling the dropdown
+          }
+          e.preventDefault();
+          lastTouchSelectTs = Date.now();
+          selectSchoolFromQuickSearch(item);
+        });
         div.addEventListener('mousedown', (e) => e.preventDefault());
-        div.addEventListener('click', () => selectSchoolFromQuickSearch(item));
+        div.addEventListener('click', () => {
+          if (Date.now() - lastTouchSelectTs < 500) return;
+          selectSchoolFromQuickSearch(item);
+        });
         frag.appendChild(div);
       });
 
@@ -1727,8 +1777,8 @@
 
     function updatePropertyDocFields() {
       const isSurvey = docTypeSelect.value === 'ಸರ್ವೆ ನಂಬರ್';
-      const isGrama = docTypeSelect.value === 'ಗ್ರಾಮ ಠಾಣಾ';
-      setFieldBlocked(surveyInput, isGrama, 'ಗ್ರಾಮ ಠಾಣಾ ಆಯ್ಕೆಯಾಗಿದೆ', isSurvey);
+      const isGrama = docTypeSelect.value === 'ಗ್ರಾಮ ಠಾಣಾ(ನಗರ ಸೇರಿ)';
+      setFieldBlocked(surveyInput, isGrama, 'ಗ್ರಾಮ ಠಾಣಾ(ನಗರ ಸೇರಿ) ಆಯ್ಕೆಯಾಗಿದೆ', isSurvey);
       setFieldBlocked(hasDemandCopySelect, isSurvey, '', isGrama);
       setFieldBlocked(demandKhataInput, isSurvey || hasDemandCopySelect.value === 'ಇಲ್ಲ', 'ಅಗತ್ಯವಿಲ್ಲ', hasDemandCopySelect.value === 'ಹೌದು');
     }
@@ -1814,7 +1864,7 @@
     resetAllToggles();
 
     // ================= GEOLOCATION =================
-    function openGeoPrompt() { document.getElementById('geoPromptModal').style.display = 'flex'; }
+    function openGeoPrompt() { showModalOverlay('geoPromptModal', document.getElementById('geotagInput')); }
     function closeGeoPrompt() { document.getElementById('geoPromptModal').style.display = 'none'; }
     function confirmAndCaptureGeotag() { closeGeoPrompt(); captureGeotag(); }
 
@@ -3117,7 +3167,7 @@
       }).join('');
 
       document.getElementById('reviewModalBody').innerHTML = html;
-      document.getElementById('schoolReviewModal').style.display = 'flex';
+      showModalOverlay('schoolReviewModal', document.activeElement);
     }
 
     function editReviewRecordAt(idx) {
