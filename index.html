@@ -92,7 +92,7 @@
     .btn-post-review { display: inline-block; margin-top: 10px; background: #312e81; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn-post-review:hover { background: #4338ca; }
 
-    /* New Multi-Level Report Dashboard */
+    /* Multi-Level Report Dashboard */
     #reportSection { display: none; padding: 16px; background: #f3f5fc; }
     .rep-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
     .rep-badge { background: #e0e7ff; color: #312e81; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
@@ -107,6 +107,7 @@
     .div-banner { background: linear-gradient(135deg, #1e1b4b, #312e81 60%, #0f766e); color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(30,27,75,0.15); }
     .div-banner-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .div-banner-hdr h3 { margin: 0; font-size: 16px; color: #fff; }
+    .div-banner-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .div-pct-pill { background: #10b981; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 800; }
     .div-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; }
     .div-stat-card { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 10px; }
@@ -116,6 +117,11 @@
     .panel { background: #fff; border-radius: 14px; border: 1px solid #cbd5e1; padding: 14px; margin-bottom: 14px; }
     .panel h3 { margin: 0 0 4px; font-size: 15px; color: #0f172a; }
     .panel .sub { margin: 0 0 12px; font-size: 12px; color: #64748b; }
+    .panel-hdr-row { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .btn-export { background: #15803d; color: #fff; border: none; padding: 7px 13px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .btn-export:hover { background: #166534; }
+    .btn-export-light { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+    .btn-export-light:hover { background: #d1fae5; }
 
     .prog-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 4px; min-width: 70px; }
     .prog-fill { height: 100%; background: linear-gradient(90deg, #059669, #10b981); border-radius: 99px; }
@@ -510,7 +516,7 @@
       </form>
     </div>
 
-    <!-- VIEW 2: MULTI-LEVEL TARGET VS FILLED REPORT & SCHOOL REVIEW -->
+    <!-- VIEW 2: MULTI-LEVEL TARGET VS FILLED REPORT & SCHOOL VIEW -->
     <div id="reportSection">
       <div class="rep-top">
         <span class="rep-badge">📊 ವಿಭಾಗ / ಜಿಲ್ಲೆ / ತಾಲ್ಲೂಕು / ಕ್ಲಸ್ಟರ್ / ಶಾಲಾ ಮಟ್ಟದ ಪ್ರಗತಿ ವರದಿ | <span id="repUpdatedAt">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</span></span>
@@ -523,28 +529,31 @@
           <button type="button" class="tab-btn active" onclick="switchReportTab('divdist', this)">🏛️ ವಿಭಾಗ &amp; ಜಿಲ್ಲೆ / Division &amp; District</button>
           <button type="button" class="tab-btn" onclick="switchReportTab('taluk', this)">📍 ತಾಲ್ಲೂಕು / Taluk</button>
           <button type="button" class="tab-btn" onclick="switchReportTab('cluster', this)">🗂️ ಕ್ಲಸ್ಟರ್ / Cluster</button>
-          <button type="button" class="tab-btn" onclick="switchReportTab('schools', this)">🏫 ಶಾಲಾ ಮಟ್ಟ / School Review</button>
+          <button type="button" class="tab-btn" onclick="switchReportTab('schools', this)">🏫 ಶಾಲಾ ಮಟ್ಟ / School View</button>
         </div>
 
         <div class="filters">
           <select id="repDistFilter" onchange="onReportDistFilterChange()"><option value="All">ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು / All Districts</option></select>
           <select id="repTalukFilter" onchange="onReportTalukFilterChange()"><option value="All">ಎಲ್ಲಾ ತಾಲ್ಲೂಕುಗಳು / All Taluks</option></select>
-          <select id="repClusterFilter" onchange="schoolTableLimit = 300; renderReport()"><option value="All">ಎಲ್ಲಾ ಕ್ಲಸ್ಟರ್‌ಗಳು / All Clusters</option></select>
-          <select id="repStatusFilter" onchange="schoolTableLimit = 300; renderReport()">
+          <select id="repClusterFilter" onchange="schoolTableLimit = 200; renderReport()"><option value="All">ಎಲ್ಲಾ ಕ್ಲಸ್ಟರ್‌ಗಳು / All Clusters</option></select>
+          <select id="repStatusFilter" onchange="schoolTableLimit = 200; renderReport()">
             <option value="All">ಎಲ್ಲಾ ಶಾಲೆಗಳು / All Schools</option>
             <option value="Submitted">✅ ಸಲ್ಲಿಸಿದ ಶಾಲೆಗಳು / Submitted</option>
             <option value="Pending">⏳ ಬಾಕಿ ಶಾಲೆಗಳು / Pending</option>
           </select>
-          <input type="text" id="repSearchBox" placeholder="ಶಾಲೆ, UDISE, ಕ್ಲಸ್ಟರ್ ಅಥವಾ ತಾಲ್ಲೂಕು ಹುಡುಕಿ..." oninput="schoolTableLimit = 300; renderReport()">
+          <input type="text" id="repSearchBox" placeholder="ಶಾಲೆ, UDISE, ಕ್ಲಸ್ಟರ್ ಅಥವಾ ತಾಲ್ಲೂಕು ಹುಡುಕಿ..." oninput="schoolTableLimit = 200; renderReport()">
         </div>
 
         <!-- TAB 1: DIVISION & DISTRICT -->
         <div id="viewDivDist">
           <div id="divisionBanner" class="div-banner"></div>
           <div class="panel" style="padding:0; overflow:hidden;">
-            <div style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">
-              <h3>📍 ಜಿಲ್ಲಾವಾರು ಗುರಿ ಮತ್ತು ಪ್ರಗತಿ / District-wise Target vs. Filled</h3>
-              <p class="sub" style="margin-bottom:0;">ತಾಲ್ಲೂಕು ಮಟ್ಟಕ್ಕೆ ಹೋಗಲು ಯಾವುದೇ ಜಿಲ್ಲೆಯ ಸಾಲಿನ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ</p>
+            <div class="panel-hdr-row">
+              <div>
+                <h3>📍 ಜಿಲ್ಲಾವಾರು ಗುರಿ ಮತ್ತು ಪ್ರಗತಿ / District-wise Target vs. Filled</h3>
+                <p class="sub" style="margin-bottom:0;">ತಾಲ್ಲೂಕು ಮಟ್ಟಕ್ಕೆ ಹೋಗಲು ಯಾವುದೇ ಜಿಲ್ಲೆಯ ಸಾಲಿನ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ</p>
+              </div>
+              <button type="button" class="btn-export" onclick="exportReportExcel('district')">📥 Excel ರಫ್ತು / Export Excel</button>
             </div>
             <div class="table-wrap">
               <table>
@@ -570,9 +579,12 @@
 
         <!-- TAB 2: TALUK LEVEL -->
         <div id="viewTaluk" class="panel" style="display:none; padding:0; overflow:hidden;">
-          <div style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">
-            <h3>📍 ತಾಲ್ಲೂಕು / ಬ್ಲಾಕ್ ಮಟ್ಟದ ಪ್ರಗತಿ / Taluk-wise Target vs. Filled</h3>
-            <p class="sub" style="margin-bottom:0;">ಕ್ಲಸ್ಟರ್ ಮಟ್ಟವನ್ನು ನೋಡಲು ತಾಲ್ಲೂಕಿನ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ</p>
+          <div class="panel-hdr-row">
+            <div>
+              <h3>📍 ತಾಲ್ಲೂಕು / ಬ್ಲಾಕ್ ಮಟ್ಟದ ಪ್ರಗತಿ / Taluk-wise Target vs. Filled</h3>
+              <p class="sub" style="margin-bottom:0;">ಕ್ಲಸ್ಟರ್ ಮಟ್ಟವನ್ನು ನೋಡಲು ತಾಲ್ಲೂಕಿನ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ</p>
+            </div>
+            <button type="button" class="btn-export" onclick="exportReportExcel('taluk')">📥 Excel ರಫ್ತು / Export Excel</button>
           </div>
           <div class="table-wrap">
             <table>
@@ -598,9 +610,12 @@
 
         <!-- TAB 3: CLUSTER LEVEL -->
         <div id="viewCluster" class="panel" style="display:none; padding:0; overflow:hidden;">
-          <div style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">
-            <h3>🗂️ ಕ್ಲಸ್ಟರ್ ಮಟ್ಟದ ಪ್ರಗತಿ / Cluster-wise Target vs. Filled</h3>
-            <p class="sub" style="margin-bottom:0;">ಶಾಲಾ ಮಟ್ಟದ ವಿವರ ನೋಡಲು ಕ್ಲಸ್ಟರ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ</p>
+          <div class="panel-hdr-row">
+            <div>
+              <h3>🗂️ ಕ್ಲಸ್ಟರ್ ಮಟ್ಟದ ಪ್ರಗತಿ / Cluster-wise Target vs. Filled</h3>
+              <p class="sub" style="margin-bottom:0;">ಶಾಲಾ ಮಟ್ಟದ ವಿವರ ನೋಡಲು ಕ್ಲಸ್ಟರ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ</p>
+            </div>
+            <button type="button" class="btn-export" onclick="exportReportExcel('cluster')">📥 Excel ರಫ್ತು / Export Excel</button>
           </div>
           <div class="table-wrap">
             <table>
@@ -624,11 +639,11 @@
           <div id="clusterTableFooter" class="school-table-footer" style="display:none;"></div>
         </div>
 
-        <!-- TAB 4: SCHOOL LEVEL (VIEW & REVIEW SUBMITTED DATA) -->
+        <!-- TAB 4: SCHOOL LEVEL (VIEW FILLED DATA) -->
         <div id="viewSchools" class="panel" style="display:none; padding:0; overflow:hidden;">
           <div style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">
-            <h3>🏫 ಶಾಲಾ ಮಟ್ಟದ ವರದಿ / School-Level Submission View &amp; Review</h3>
-            <p class="sub" style="margin-bottom:0;">ಶಿಕ್ಷಕರು ತಾವು ಸಲ್ಲಿಸಿದ ಸಂಪೂರ್ಣ ಮಾಹಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಲು <strong>👁️ ವೀಕ್ಷಿಸಿ / ಪರಿಶೀಲಿಸಿ</strong> ಬಟನ್ ಒತ್ತಿ</p>
+            <h3>🏫 ಶಾಲಾ ಮಟ್ಟದ ವರದಿ / School-Level Filled Data</h3>
+            <p class="sub" style="margin-bottom:0;">ಶಾಲೆಯು ಸಲ್ಲಿಸಿದ ಸಂಪೂರ್ಣ ಮಾಹಿತಿಯನ್ನು ನೋಡಲು <strong>👁️ ವೀಕ್ಷಿಸಿ / View Data</strong> ಬಟನ್ ಒತ್ತಿ</p>
           </div>
           <div class="table-wrap">
             <table>
@@ -639,7 +654,7 @@
                   <th>ಸ್ಥಿತಿ / Status</th>
                   <th>ನಮೂದುಗಳು / Entries</th>
                   <th>ದಾಖಲೆ &amp; Geo</th>
-                  <th>ಪರಿಶೀಲನೆ / Review</th>
+                  <th>ಮಾಹಿತಿ ವೀಕ್ಷಣೆ / View</th>
                 </tr>
               </thead>
               <tbody id="schoolBody"></tbody>
@@ -651,12 +666,12 @@
     </div>
   </div>
 
-  <!-- SCHOOL SUBMISSION VIEW & REVIEW MODAL -->
+  <!-- SCHOOL SUBMISSION VIEW MODAL -->
   <div id="schoolReviewModal" class="modal-overlay" onclick="closeSchoolReviewModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-hdr">
         <div>
-          <h4 id="reviewModalTitle">ಶಾಲಾ ಸಲ್ಲಿಕೆ ವಿವರ / School Submission Review</h4>
+          <h4 id="reviewModalTitle">ಶಾಲಾ ಸಲ್ಲಿಕೆ ವಿವರ / School Submission Details</h4>
           <small id="reviewModalSub" style="color:#475569;"></small>
         </div>
         <button type="button" class="modal-close" onclick="closeSchoolReviewModal()">✕ ಮುಚ್ಚಿ / Close</button>
@@ -977,6 +992,7 @@
     let SCHOOL_LIST_MAP = {};
     let ALL_SCHOOLS_INDEX = [];
     let isDirectoryLoaded = false;
+    let directoryLoadPromise = null;
 
     const DIR_LOCAL_CACHE_KEY = 'mysore_school_dir_v1';
     const DIR_LOCAL_CACHE_TTL = 6 * 60 * 60 * 1000; // 6 hours
@@ -1068,7 +1084,7 @@
           n: name,
           u: udise,
           s: status,
-          k: (name + ' ' + udise + ' ' + cluster + ' ' + taluk).toLowerCase()
+          k: (name + ' ' + udise + ' ' + cluster + ' ' + taluk).replace(/\s+/g, ' ').toLowerCase()
         };
       }
       flatIndex.length = flatCount;
@@ -1129,6 +1145,9 @@
       }
 
       updateDirBadge('✅ ' + flatCount + ' ಶಾಲೆಗಳು ಸಿದ್ಧ', 'ready');
+      if (quickSearchInput && quickSearchInput.value.trim().length >= 2 && document.activeElement === quickSearchInput) {
+        renderQuickSearchResults();
+      }
       if (isReportView && reportLoaded) {
         populateReportFilters();
         renderReport();
@@ -1248,7 +1267,21 @@
       populateClusters(item.d, item.t);
       clusterSelect.value = item.c;
       populateSchools(item.d, item.t, item.c);
-      schoolSelect.value = item.n;
+
+      let matchedByUdise = false;
+      if (item.u) {
+        const opts = schoolSelect.options;
+        for (let i = 0; i < opts.length; i++) {
+          if (opts[i].dataset && opts[i].dataset.udise === item.u) {
+            schoolSelect.selectedIndex = i;
+            matchedByUdise = true;
+            break;
+          }
+        }
+      }
+      if (!matchedByUdise) {
+        schoolSelect.value = item.n;
+      }
 
       udiseInput.value = item.u || '';
       checkDuplicateUdise();
@@ -1269,7 +1302,7 @@
     }
 
     function renderQuickSearchResults() {
-      const q = quickSearchInput.value.trim().toLowerCase();
+      const q = quickSearchInput.value.trim().replace(/\s+/g, ' ').toLowerCase();
       if (q.length < 2) {
         quickSearchResults.style.display = 'none';
         quickSearchResults.innerHTML = '';
@@ -1324,6 +1357,7 @@
         subEl.textContent = item.d + ' → ' + item.t + ' → ' + cLabel + (item.s ? ' • ' + item.s : '');
         div.appendChild(titleEl);
         div.appendChild(subEl);
+        div.addEventListener('mousedown', (e) => e.preventDefault());
         div.addEventListener('click', () => selectSchoolFromQuickSearch(item));
         frag.appendChild(div);
       });
@@ -1435,24 +1469,32 @@
     }
 
     function loadSchoolDirectory() {
+      if (directoryLoadPromise) return directoryLoadPromise;
       updateDirBadge('⏳ ಶಾಲಾ ಪಟ್ಟಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ...', '');
+
       if (isAppsScriptEnv) {
-        google.script.run
-          .withSuccessHandler(function(dir) {
-            if (dir && dir.schools && dir.schools.length > 0) {
-              writeLocalSchoolCache(dir);
-              buildSchoolHierarchy(dir);
-            } else {
-              updateDirBadge('⚠️ ಶಾಲಾ ಪಟ್ಟಿ ಲಭ್ಯವಿಲ್ಲ (ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ)', 'err');
-            }
-          })
-          .withFailureHandler(function(err) {
-            console.error('School directory load fallback used:', err);
-            updateDirBadge('⚠️ ಶಾಲಾ ಪಟ್ಟಿ ಲೋಡ್ ದೋಷ (ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ)', 'err');
-          })
-          .getSchoolDirectory();
+        directoryLoadPromise = new Promise((resolve) => {
+          google.script.run
+            .withSuccessHandler(function(dir) {
+              if (dir && dir.schools && dir.schools.length > 0) {
+                writeLocalSchoolCache(dir);
+                buildSchoolHierarchy(dir);
+              } else {
+                updateDirBadge('⚠️ ಶಾಲಾ ಪಟ್ಟಿ ಲಭ್ಯವಿಲ್ಲ (ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ)', 'err');
+              }
+              directoryLoadPromise = null;
+              resolve(isDirectoryLoaded);
+            })
+            .withFailureHandler(function(err) {
+              console.error('School directory load fallback used:', err);
+              updateDirBadge('⚠️ ಶಾಲಾ ಪಟ್ಟಿ ಲೋಡ್ ದೋಷ (ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ)', 'err');
+              directoryLoadPromise = null;
+              resolve(false);
+            })
+            .getSchoolDirectory();
+        });
       } else {
-        postToAppsScript({ action: 'getSchoolDirectory' }, 3)
+        directoryLoadPromise = postToAppsScript({ action: 'getSchoolDirectory' }, 3)
           .then(res => {
             if (res && res.directory && res.directory.schools && res.directory.schools.length > 0) {
               writeLocalSchoolCache(res.directory);
@@ -1460,12 +1502,17 @@
             } else {
               updateDirBadge('⚠️ ಶಾಲಾ ಪಟ್ಟಿ ಲಭ್ಯವಿಲ್ಲ (ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ)', 'err');
             }
+            directoryLoadPromise = null;
+            return isDirectoryLoaded;
           })
           .catch(err => {
             console.error('School directory fetch error:', err);
             updateDirBadge('⚠️ ಶಾಲಾ ಪಟ್ಟಿ ಲೋಡ್ ದೋಷ (ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ)', 'err');
+            directoryLoadPromise = null;
+            return false;
           });
       }
+      return directoryLoadPromise;
     }
 
     function retryLoadSchoolDirectory() {
@@ -2096,7 +2143,6 @@
 
       if (typeof toggleRemainingQuestions === 'function') toggleRemainingQuestions(false);
 
-      // Existing files remain valid unless user uploads replacements
       if (existingDocUrl) document.getElementById('rtcFile').required = false;
       if (existingPhotoUrl) document.getElementById('photoFile').required = false;
 
@@ -2255,8 +2301,8 @@
           status.className = 'success';
           status.innerHTML =
             (wasEditing ? 'ಮಾಹಿತಿಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ!<br>' : 'ಮಾಹಿತಿ ನೀಡಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು<br>') +
-            'ವಿಭಾಗೀಯ ಕಾರ್ಯದರ್ಶಿಗಳ ಕಚೇರಿ, ಮೈಸೂರು ವಿಭಾಗ<br>' +
-            '<button type="button" class="btn-post-review" onclick="reviewLastSubmittedSchool()">👁️ ಸಲ್ಲಿಸಿದ ಮಾಹಿತಿ ವೀಕ್ಷಿಸಿ / ಪರಿಶೀಲಿಸಿ (View &amp; Review)</button>';
+            'ವಿಭಾಗೀಯ ಕಾರ್ಯದರ್ಶಿಗಳ ಕಛೇರಿ, ಮೈಸೂರು ವಿಭಾಗ<br>' +
+            '<button type="button" class="btn-post-review" onclick="reviewLastSubmittedSchool()">👁️ ಸಲ್ಲಿಸಿದ ಮಾಹಿತಿ ವೀಕ್ಷಿಸಿ (View Submitted Data)</button>';
 
           unfreezeRepeatEntryFields();
           document.getElementById('schoolForm').reset();
@@ -2306,13 +2352,14 @@
       }
     }
 
-    // ================= MULTI-LEVEL REPORT & SCHOOL REVIEW LOGIC =================
+    // ================= MULTI-LEVEL REPORT & SCHOOL VIEW LOGIC =================
     let isReportView = false, reportLoaded = false;
     let REPORT_DATA = { schools: [] };
     let SUBMISSIONS_BY_UDISE = {};
     let currentReportTab = 'divdist';
     let clusterTableLimit = 200;
     let schoolTableLimit = 200;
+    let LAST_REPORT_EXPORT_DATA = { division: null, districts: [], taluks: [], clusters: [] };
 
     function toggleMainView() {
       isReportView = !isReportView;
@@ -2481,47 +2528,52 @@
       }
 
       if (!isDirectoryLoaded) {
-        loadSchoolDirectory();
+        await loadSchoolDirectory();
       }
 
-      if (isAppsScriptEnv) {
-        return new Promise((resolve) => {
-          google.script.run
-            .withSuccessHandler(function(res) {
-              if (res && res.success !== false && res.schools) {
-                applyLoadedReport(res.schools || [], res.generatedAt || '');
-              } else if (!silent) {
-                document.getElementById('repLoading').textContent = 'ವರದಿ ದೋಷ: ' + ((res && res.error) || 'ವರದಿ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.');
-              }
-              resolve();
-            })
-            .withFailureHandler(function(e) {
-              if (!silent) {
-                document.getElementById('repLoading').textContent = 'ವರದಿ ದೋಷ: ' + (e && e.message ? e.message : e);
-              }
-              resolve();
-            })
-            .getReadOnlyReportData();
-        });
+      let schools = null;
+      let timeStr = new Date().toLocaleString('en-IN');
+
+      if (supabaseClient) {
+        try {
+          const data = await fetchAllSupabaseRows('*', 'id');
+          schools = (data || []).map(mapSupabaseRowToReportRecord);
+        } catch (sbErr) {
+          console.error('Supabase report fetch failed, falling back to Apps Script if available:', sbErr);
+        }
       }
 
-      if (!supabaseClient) {
+      if ((schools === null || schools.length === 0) && isAppsScriptEnv) {
+        try {
+          const res = await new Promise((resolve, reject) => {
+            google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler(reject)
+              .getReadOnlyReportData();
+          });
+          if (res && res.success !== false && Array.isArray(res.schools)) {
+            if (schools === null || res.schools.length > 0) {
+              schools = res.schools;
+              if (res.generatedAt) timeStr = res.generatedAt;
+            }
+          }
+        } catch (gsErr) {
+          console.error('Apps Script report fallback error:', gsErr);
+          if (schools === null && !silent) {
+            document.getElementById('repLoading').textContent = 'ವರದಿ ದೋಷ: ' + (gsErr && gsErr.message ? gsErr.message : gsErr);
+            return;
+          }
+        }
+      }
+
+      if (schools === null) {
         if (!silent) {
-          document.getElementById('repLoading').textContent = 'ವರದಿ ಲೋಡ್ ಮಾಡಲು Supabase ಸಂಪರ್ಕ ಲಭ್ಯವಿಲ್ಲ.';
+          document.getElementById('repLoading').textContent = 'ವರದಿ ಲೋಡ್ ಮಾಡಲು ಡೇಟಾ ಮೂಲ ಲಭ್ಯವಿಲ್ಲ.';
         }
         return;
       }
 
-      try {
-        const data = await fetchAllSupabaseRows('*', 'id');
-        const schools = (data || []).map(mapSupabaseRowToReportRecord);
-        const timeStr = new Date().toLocaleString('en-IN');
-        applyLoadedReport(schools, timeStr);
-      } catch (e) {
-        if (!silent) {
-          document.getElementById('repLoading').textContent = 'ವರದಿ ದೋಷ: ' + (e && e.message ? e.message : e);
-        }
-      }
+      applyLoadedReport(schools, timeStr);
     }
 
     function switchReportTab(tab, btn) {
@@ -2575,6 +2627,94 @@
         entries: 0,
         eKhataDone: 0
       };
+    }
+
+    function csvCell_(val) {
+      const s = val === undefined || val === null ? '' : String(val);
+      if (s.indexOf(',') !== -1 || s.indexOf('"') !== -1 || s.indexOf('\n') !== -1 || s.indexOf('\r') !== -1) {
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      return s;
+    }
+
+    function downloadCsvForExcel_(fileName, headers, rows) {
+      const lines = [headers.map(csvCell_).join(',')];
+      for (let i = 0; i < rows.length; i++) {
+        lines.push(rows[i].map(csvCell_).join(','));
+      }
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+
+    function exportReportExcel(level) {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      if (level === 'division') {
+        const divAgg = LAST_REPORT_EXPORT_DATA.division;
+        if (!divAgg) return;
+        const pending = Math.max(divAgg.target - divAgg.filled, 0);
+        const pct = divAgg.target > 0 ? ((divAgg.filled / divAgg.target) * 100).toFixed(2) + '%' : '0.00%';
+        downloadCsvForExcel_(
+          'Mysore_Division_Report_' + todayStr + '.csv',
+          ['Division', 'Target Schools', 'Operational', 'Closed', 'Filled Schools', 'Total Entries', 'Pending Schools', 'Progress %', 'e-Khata Done'],
+          [[divAgg.label, divAgg.target, divAgg.operational, divAgg.closed, divAgg.filled, divAgg.entries, pending, pct, divAgg.eKhataDone]]
+        );
+        return;
+      }
+
+      if (level === 'district') {
+        const dList = LAST_REPORT_EXPORT_DATA.districts || [];
+        if (dList.length === 0) return;
+        const rows = dList.map((d, idx) => {
+          const pending = Math.max(d.target - d.filled, 0);
+          const pct = d.target > 0 ? ((d.filled / d.target) * 100).toFixed(2) + '%' : '0.00%';
+          return [idx + 1, d.label, d.target, d.operational, d.closed, d.filled, d.entries, pending, pct, d.eKhataDone];
+        });
+        downloadCsvForExcel_(
+          'District_Report_' + todayStr + '.csv',
+          ['Sl No', 'District', 'Target Schools', 'Operational', 'Closed', 'Filled Schools', 'Total Entries', 'Pending Schools', 'Progress %', 'e-Khata Done'],
+          rows
+        );
+        return;
+      }
+
+      if (level === 'taluk') {
+        const tList = LAST_REPORT_EXPORT_DATA.taluks || [];
+        if (tList.length === 0) return;
+        const rows = tList.map((t, idx) => {
+          const pending = Math.max(t.target - t.filled, 0);
+          const pct = t.target > 0 ? ((t.filled / t.target) * 100).toFixed(2) + '%' : '0.00%';
+          return [idx + 1, t.district, t.taluk, t.target, t.operational, t.closed, t.filled, t.entries, pending, pct, t.eKhataDone];
+        });
+        downloadCsvForExcel_(
+          'Taluk_Report_' + todayStr + '.csv',
+          ['Sl No', 'District', 'Taluk', 'Target Schools', 'Operational', 'Closed', 'Filled Schools', 'Total Entries', 'Pending Schools', 'Progress %', 'e-Khata Done'],
+          rows
+        );
+        return;
+      }
+
+      if (level === 'cluster') {
+        const cList = LAST_REPORT_EXPORT_DATA.clusters || [];
+        if (cList.length === 0) return;
+        const rows = cList.map((c, idx) => {
+          const pending = Math.max(c.target - c.filled, 0);
+          const pct = c.target > 0 ? ((c.filled / c.target) * 100).toFixed(2) + '%' : '0.00%';
+          const cDisplay = c.cluster === 'NULL' ? 'NULL (No Cluster)' : c.cluster;
+          return [idx + 1, c.district, c.taluk, cDisplay, c.target, c.operational, c.closed, c.filled, c.entries, pending, pct];
+        });
+        downloadCsvForExcel_(
+          'Cluster_Report_' + todayStr + '.csv',
+          ['Sl No', 'District', 'Taluk', 'Cluster', 'Target Schools', 'Operational', 'Closed', 'Filled Schools', 'Total Entries', 'Pending Schools', 'Progress %'],
+          rows
+        );
+      }
     }
 
     function renderReport() {
@@ -2715,7 +2855,10 @@
       document.getElementById('divisionBanner').innerHTML =
         '<div class="div-banner-hdr">' +
           '<h3>🏛️ ವಿಭಾಗ ಮಟ್ಟ: ಮೈಸೂರು ವಿಭಾಗ (8 ಜಿಲ್ಲೆಗಳು • 53 ತಾಲ್ಲೂಕುಗಳು)</h3>' +
-          '<span class="div-pct-pill">ಪ್ರಗತಿ: ' + divPct + '% (' + divAgg.filled + ' / ' + divAgg.target + ')</span>' +
+          '<div class="div-banner-actions">' +
+            '<span class="div-pct-pill">ಪ್ರಗತಿ: ' + divPct + '% (' + divAgg.filled + ' / ' + divAgg.target + ')</span>' +
+            '<button type="button" class="btn-export btn-export-light" onclick="exportReportExcel(\'division\')">📥 Excel ರಫ್ತು / Export</button>' +
+          '</div>' +
         '</div>' +
         '<div class="div-stats-grid">' +
           '<div class="div-stat-card"><div class="div-stat-lbl">ಒಟ್ಟು ಗುರಿ ಶಾಲೆಗಳು<br>(Target Schools)</div><div class="div-stat-val">' + divAgg.target + '</div></div>' +
@@ -2795,6 +2938,13 @@
         return pb - pa || b.filled - a.filled || fastSortStr(a.cluster, b.cluster);
       });
 
+      LAST_REPORT_EXPORT_DATA = {
+        division: divAgg,
+        districts: dList,
+        taluks: tList,
+        clusters: cList
+      };
+
       const visibleClusters = cList.slice(0, clusterTableLimit);
       document.getElementById('clusterTableBody').innerHTML = visibleClusters.map((c, idx) => {
         const pending = Math.max(c.target - c.filled, 0);
@@ -2838,7 +2988,7 @@
           ? '<span class="pill pill-yes">✅ ಸಲ್ಲಿಸಲಾಗಿದೆ</span>'
           : '<span class="pill pill-no">⏳ ಬಾಕಿ / Pending</span>';
         const actionBtn = s.isFilled
-          ? '<button type="button" class="btn-review" onclick="openSchoolReview(\'' + (s.udise || (s.district + '|' + s.taluk + '|' + s.schoolName)).replace(/'/g, "\\'") + '\')">👁️ ವೀಕ್ಷಿಸಿ / ಪರಿಶೀಲಿಸಿ</button>'
+          ? '<button type="button" class="btn-review" onclick="openSchoolReview(\'' + (s.udise || (s.district + '|' + s.taluk + '|' + s.schoolName)).replace(/'/g, "\\'") + '\')">👁️ ವೀಕ್ಷಿಸಿ / View Data</button>'
           : '<small style="color:#94a3b8;">ಸಲ್ಲಿಕೆಯಾಗಿಲ್ಲ</small>';
 
         return '<tr>' +
@@ -2862,7 +3012,7 @@
       }
     }
 
-    // ================= SCHOOL SUBMISSION REVIEW MODAL =================
+    // ================= SCHOOL SUBMISSION VIEW MODAL =================
     let activeReviewRecords = [];
 
     function escHtml(str) {
@@ -2904,14 +3054,10 @@
           ? '<a class="doc-link" href="' + escHtml(r.geotagUrl) + '" target="_blank">📍 Google Map ನೋಡಿ</a>'
           : escHtml(r.geoRaw || '—');
 
-        const editBtnHtml = r.id
-          ? '<button type="button" class="btn-edit-rec" onclick="editReviewRecordAt(' + idx + ')">✏️ ತಿದ್ದುಪಡಿ ಮಾಡಿ / Edit</button>'
-          : '<small style="color:#64748b;">ಪರಿಶೀಲನೆ ಮಾತ್ರ (Read-only)</small>';
-
         return '<div class="review-card">' +
           '<div class="review-card-top">' +
             '<strong>ಆಸ್ತಿ ನಮೂದು #' + (idx + 1) + (r.surveyOrGrama ? ' — ' + escHtml(r.surveyOrGrama) : '') + '</strong>' +
-            editBtnHtml +
+            '<span class="pill pill-yes">ಸಲ್ಲಿಸಲಾಗಿದೆ / Submitted</span>' +
           '</div>' +
           '<div class="review-sec-hdr">A. ಶಾಲೆಯ ವಿವರ</div>' +
           '<div class="review-grid">' +
@@ -3125,6 +3271,7 @@
       updateClosedSchoolFields();
       openStartupReminder();
     }
+
     if (document.readyState === 'loading') {
       window.addEventListener('DOMContentLoaded', initStartupUi);
     } else {
