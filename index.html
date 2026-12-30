@@ -202,7 +202,7 @@
           🎬 ಫಾರಂ ತುಂಬುವ demo video
         </button>
         <button type="button" id="toggleViewBtn" class="btn-nav" onclick="toggleMainView()">
-          📊View Reports
+          📊 ವರದಿ ವೀಕ್ಷಿಸಿ / View Reports
         </button>
       </div>
     </div>
@@ -1238,6 +1238,7 @@
 
     // ================= REVERSE-ORDER / QUICK SCHOOL SEARCH =================
     let quickSearchTimer = null;
+    let lastQuickMatches = [];
 
     function selectSchoolFromQuickSearch(item) {
       if (!item) return;
@@ -1257,12 +1258,14 @@
       quickSearchInput.value = item.n + (item.u ? ' (' + item.u + ')' : '');
       quickSearchResults.style.display = 'none';
       quickSearchResults.innerHTML = '';
+      lastQuickMatches = [];
     }
 
     function clearQuickSearch() {
       quickSearchInput.value = '';
       quickSearchResults.style.display = 'none';
       quickSearchResults.innerHTML = '';
+      lastQuickMatches = [];
     }
 
     function renderQuickSearchResults() {
@@ -1270,11 +1273,13 @@
       if (q.length < 2) {
         quickSearchResults.style.display = 'none';
         quickSearchResults.innerHTML = '';
+        lastQuickMatches = [];
         return;
       }
       if (!isDirectoryLoaded || ALL_SCHOOLS_INDEX.length === 0) {
         quickSearchResults.innerHTML = '<div class="quick-search-empty">⏳ ಶಾಲಾ ಪಟ್ಟಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ... ದಯವಿಟ್ಟು 1-2 ಸೆಕೆಂಡ್ ಕಾಯಿರಿ.</div>';
         quickSearchResults.style.display = 'block';
+        lastQuickMatches = [];
         return;
       }
 
@@ -1299,6 +1304,8 @@
           }
         }
       }
+
+      lastQuickMatches = matches;
 
       if (matches.length === 0) {
         quickSearchResults.innerHTML = '<div class="quick-search-empty">ಯಾವುದೇ ಶಾಲೆ ಕಂಡುಬಂದಿಲ್ಲ. ಹೆಸರು ಅಥವಾ UDISE ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.</div>';
@@ -1336,6 +1343,18 @@
     quickSearchInput.addEventListener('input', function() {
       clearTimeout(quickSearchTimer);
       quickSearchTimer = setTimeout(renderQuickSearchResults, 120);
+    });
+
+    quickSearchInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        renderQuickSearchResults();
+        const q = quickSearchInput.value.trim().toLowerCase();
+        if (lastQuickMatches.length > 0) {
+          const exact = lastQuickMatches.find(item => String(item.u || '').toLowerCase() === q);
+          selectSchoolFromQuickSearch(exact || lastQuickMatches[0]);
+        }
+      }
     });
 
     document.addEventListener('click', function(e) {
@@ -1516,20 +1535,30 @@
       const promise = (async () => {
         try {
           let count = 0;
-          if (isAppsScriptEnv) {
+          if (supabaseClient) {
+            const { count: sbCount, error } = await supabaseClient
+              .from('school_property_records')
+              .select('id', { count: 'exact', head: true })
+              .eq('udise_code', val);
+            if (!error && typeof sbCount === 'number') {
+              count = sbCount;
+            } else if (isAppsScriptEnv) {
+              count = await new Promise((resolve, reject) => {
+                google.script.run
+                  .withSuccessHandler(res => resolve(Number(res) || 0))
+                  .withFailureHandler(reject)
+                  .getUdiseSubmissionCount(val);
+              });
+            } else if (error) {
+              throw error;
+            }
+          } else if (isAppsScriptEnv) {
             count = await new Promise((resolve, reject) => {
               google.script.run
                 .withSuccessHandler(res => resolve(Number(res) || 0))
                 .withFailureHandler(reject)
                 .getUdiseSubmissionCount(val);
             });
-          } else if (supabaseClient) {
-            const { count: sbCount, error } = await supabaseClient
-              .from('school_property_records')
-              .select('id', { count: 'exact', head: true })
-              .eq('udise_code', val);
-            if (error) throw error;
-            count = typeof sbCount === 'number' ? sbCount : 0;
           }
           udiseCountsMap[val] = count;
           return count;
@@ -3090,13 +3119,17 @@
     schoolStatusSelect.addEventListener('change', updateClosedSchoolFields);
     hasOwnBuildingSelect.addEventListener('change', () => toggleRemainingQuestions(true));
     document.getElementById('landSanctioned').addEventListener('change', () => toggleRemainingQuestions(true));
-    window.addEventListener('DOMContentLoaded', () => {
+
+    function initStartupUi() {
       toggleRemainingQuestions(false);
       updateClosedSchoolFields();
       openStartupReminder();
-    });
-    toggleRemainingQuestions(false);
-    updateClosedSchoolFields();
+    }
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initStartupUi);
+    } else {
+      initStartupUi();
+    }
   </script>
 </body>
 </html>
