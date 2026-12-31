@@ -88,6 +88,7 @@
     .btn-submit:disabled { background: #9ca3af; cursor: not-allowed; }
     #status { margin-top: 16px; padding: 14px; border-radius: 8px; display: none; font-weight: 600; text-align: center; line-height: 1.5; }
     .success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .waiting { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .btn-post-review { display: inline-block; margin-top: 10px; background: #312e81; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn-post-review:hover { background: #4338ca; }
@@ -805,6 +806,7 @@
     let lastSubmittedUdise = '';
     let lastSubmittedPayload = null;
     let activeReviewRecords = [];
+    let uploadedDriveCache = { rtcSig: '', docUrl: '', photoSig: '', photoUrl: '' };
 
     function openDemoVideo() {
       if (!DEMO_VIDEO_URL || DEMO_VIDEO_URL.indexOf('https://') !== 0) {
@@ -855,7 +857,7 @@
               .getUserManualPdfBase64();
           });
         } else {
-          res = await postToAppsScript({ action: 'getUserManualPdf' }, 2);
+          res = await postToAppsScript({ action: 'getUserManualPdf' }, 3);
         }
 
         if (!res || !res.base64) {
@@ -1339,6 +1341,7 @@
       quickSearchResults.innerHTML = '';
       lastQuickMatches = [];
       quickSearchInput.blur();
+      scheduleDraftSave();
     }
 
     function clearQuickSearch() {
@@ -1499,11 +1502,11 @@
     // [ACTION_REQUIRED]: Update with your deployed Google Apps Script Web App URL
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxFpIT8xnIyiKY0ipPiIZbQW0uZTpCOhhCh_3_aLLhXRMDB3qJKg8xJifPH3H5ATSXbLQ/exec';
 
-    async function postToAppsScript(payloadObj, maxAttempts) {
+    async function postToAppsScript(payloadObj, maxAttempts, onRetry) {
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('https://') !== 0) {
         throw new Error('APPS_SCRIPT_URL ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ. ದಯವಿಟ್ಟು Web App /exec ಲಿಂಕ್ ಅನ್ನು ಸೇರಿಸಿ.');
       }
-      const attempts = maxAttempts || 3;
+      const attempts = maxAttempts || 4;
       let lastErr = null;
       for (let attempt = 1; attempt <= attempts; attempt++) {
         try {
@@ -1514,7 +1517,10 @@
             body: JSON.stringify(payloadObj)
           });
           if (!response.ok) {
-            throw new Error('HTTP ' + response.status);
+            const busyHttp = response.status === 429 || response.status === 503;
+            const err = new Error(busyHttp ? 'ಸರ್ವರ್ ಕಾರ್ಯನಿರತವಾಗಿದೆ (Server busy: HTTP ' + response.status + ')' : 'HTTP ' + response.status);
+            err.isBusy = busyHttp;
+            throw err;
           }
           const text = await response.text();
           let json;
@@ -1524,13 +1530,19 @@
             throw new Error('Apps Script ನಿಂದ ಅಮಾನ್ಯ ಪ್ರತಿಕ್ರಿಯೆ ಬಂದಿದೆ (Web App Access = Anyone ಇದೆಯೇ ಪರಿಶೀಲಿಸಿ).');
           }
           if (!json || json.success === false) {
-            throw new Error((json && json.error) || 'Apps Script ಕಾರ್ಯಾಚರಣೆ ವಿಫಲವಾಗಿದೆ.');
+            const err = new Error((json && json.error) || 'Apps Script ಕಾರ್ಯಾಚರಣೆ ವಿಫಲವಾಗಿದೆ.');
+            err.isBusy = Boolean(json && json.busy);
+            throw err;
           }
           return json;
         } catch (err) {
           lastErr = err;
           if (attempt < attempts) {
-            await new Promise(r => setTimeout(r, attempt * 1000));
+            const waitMs = attempt * 2000;
+            if (typeof onRetry === 'function') {
+              onRetry(attempt, attempts, Math.round(waitMs / 1000), Boolean(err && err.isBusy));
+            }
+            await new Promise(r => setTimeout(r, waitMs));
           }
         }
       }
@@ -1563,7 +1575,7 @@
             .getSchoolDirectory();
         });
       } else {
-        directoryLoadPromise = postToAppsScript({ action: 'getSchoolDirectory' }, 3)
+        directoryLoadPromise = postToAppsScript({ action: 'getSchoolDirectory' }, 4)
           .then(res => {
             if (res && res.directory && res.directory.schools && res.directory.schools.length > 0) {
               writeLocalSchoolCache(res.directory);
@@ -1902,12 +1914,16 @@
       inputField.value = 'ಸ್ಥಳ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತಿದೆ...';
 
       navigator.geolocation.getCurrentPosition(
-        (pos) => { inputField.value = pos.coords.latitude.toFixed(6) + ', ' + pos.coords.longitude.toFixed(6); },
+        (pos) => {
+          inputField.value = pos.coords.latitude.toFixed(6) + ', ' + pos.coords.longitude.toFixed(6);
+          scheduleDraftSave();
+        },
         () => {
           const watchId = navigator.geolocation.watchPosition(
             (pos) => {
               inputField.value = pos.coords.latitude.toFixed(6) + ', ' + pos.coords.longitude.toFixed(6);
               navigator.geolocation.clearWatch(watchId);
+              scheduleDraftSave();
             },
             () => {
               inputField.value = '';
@@ -2022,6 +2038,13 @@
 
     function clearImagePreview(inputId, previewId) {
       compressedImageCache[inputId] = null;
+      if (inputId === 'rtcFile') {
+        uploadedDriveCache.rtcSig = '';
+        uploadedDriveCache.docUrl = '';
+      } else if (inputId === 'photoFile') {
+        uploadedDriveCache.photoSig = '';
+        uploadedDriveCache.photoUrl = '';
+      }
       const box = document.getElementById(previewId);
       if (box) {
         box.style.display = 'none';
@@ -2039,6 +2062,13 @@
       }
 
       compressedImageCache[inputId] = null;
+      if (inputId === 'rtcFile') {
+        uploadedDriveCache.rtcSig = '';
+        uploadedDriveCache.docUrl = '';
+      } else if (inputId === 'photoFile') {
+        uploadedDriveCache.photoSig = '';
+        uploadedDriveCache.photoUrl = '';
+      }
       box.style.display = 'flex';
       box.innerHTML = '<span class="img-preview-loading">ಚಿತ್ರವನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ (Compressing)...</span>';
 
@@ -2100,18 +2130,29 @@
       return res ? { name: res.name, mimeType: res.mimeType, base64: res.base64 } : null;
     }
 
-    async function uploadToGoogleDrive(udise, schoolName, rtcObj, photoObj) {
+    async function uploadToGoogleDrive(udise, schoolName, rtcObj, photoObj, onBusyWait) {
       if (!rtcObj && !photoObj) {
         return { docUrl: '', photoUrl: '' };
       }
 
       if (isAppsScriptEnv) {
-        return new Promise((resolve, reject) => {
-          google.script.run
-            .withSuccessHandler(resolve)
-            .withFailureHandler((err) => reject(new Error('ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ದೋಷ (10 ಸೆಕೆಂಡ್ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ): ' + (err.message || err))))
-            .uploadPropertyFiles(udise, schoolName, rtcObj, photoObj);
-        });
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          try {
+            return await new Promise((resolve, reject) => {
+              google.script.run
+                .withSuccessHandler(resolve)
+                .withFailureHandler(reject)
+                .uploadPropertyFiles(udise, schoolName, rtcObj, photoObj);
+            });
+          } catch (err) {
+            if (attempt < 3) {
+              if (typeof onBusyWait === 'function') onBusyWait(attempt, 3, attempt * 2, true);
+              await new Promise(r => setTimeout(r, attempt * 2000));
+            } else {
+              throw new Error('ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ದೋಷ (10 ಸೆಕೆಂಡ್ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ): ' + (err.message || err));
+            }
+          }
+        }
       }
 
       const result = await postToAppsScript({
@@ -2120,15 +2161,104 @@
         schoolName: schoolName,
         rtcObj: rtcObj,
         photoObj: photoObj
-      }, 3);
+      }, 4, onBusyWait);
       return { docUrl: result.docUrl || '', photoUrl: result.photoUrl || '' };
     }
+
+    // ================= AUTO-SAVE DRAFT (PREVENT ACCIDENTAL DATA LOSS) =================
+    const FORM_DRAFT_KEY = 'mysore_school_form_draft_v1';
+    const DRAFT_TEXT_FIELDS = [
+      'schoolStatus', 'hmName', 'mobile', 'village', 'hasOwnBuilding',
+      'runningPlace', 'landSanctioned', 'totalProperties', 'docType', 'surveyNo',
+      'hasDemandCopy', 'demandKhataNo', 'area', 'propertyType', 'propertySource',
+      'hasGiftDeed', 'hasEKhata', 'reasonNoEKhata', 'eKhataName', 'eKhataNo',
+      'eKhataDate', 'eSwathuDetails', 'taxStatus', 'encroachment', 'encroachmentArea',
+      'courtCase', 'courtName', 'caseNoYear', 'appliedEKhata', 'appliedDate',
+      'hasCompound', 'compoundLength', 'geotagInput', 'remarks'
+    ];
+    let draftSaveTimer = null;
+
+    function saveFormDraftNow() {
+      if (editingRecordId !== null) return;
+      try {
+        const draft = {
+          ts: Date.now(),
+          district: distSelect.value || '',
+          taluk: talukSelect.value || '',
+          cluster: clusterSelect.value || '',
+          schoolName: schoolSelect.value || '',
+          udise: udiseInput.value || '',
+          fields: {}
+        };
+        let hasContent = Boolean(draft.district || draft.udise);
+        DRAFT_TEXT_FIELDS.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            draft.fields[id] = el.value || '';
+            if (el.value) hasContent = true;
+          }
+        });
+        if (hasContent) {
+          localStorage.setItem(FORM_DRAFT_KEY, JSON.stringify(draft));
+        }
+      } catch (e) {}
+    }
+
+    function scheduleDraftSave() {
+      clearTimeout(draftSaveTimer);
+      draftSaveTimer = setTimeout(saveFormDraftNow, 400);
+    }
+
+    function clearFormDraft() {
+      clearTimeout(draftSaveTimer);
+      try { localStorage.removeItem(FORM_DRAFT_KEY); } catch (e) {}
+    }
+
+    function restoreFormDraftIfAvailable() {
+      if (editingRecordId !== null || isRepeatEntryLocked) return;
+      try {
+        const raw = localStorage.getItem(FORM_DRAFT_KEY);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        if (!draft || !draft.ts || (Date.now() - draft.ts > 24 * 60 * 60 * 1000)) {
+          clearFormDraft();
+          return;
+        }
+        if (draft.district && DISTRICT_MAP[draft.district]) {
+          distSelect.value = draft.district;
+          populateTaluks(draft.district);
+          if (draft.taluk) {
+            talukSelect.value = draft.taluk;
+            populateClusters(draft.district, draft.taluk);
+            if (draft.cluster) {
+              clusterSelect.value = draft.cluster;
+              populateSchools(draft.district, draft.taluk, draft.cluster);
+              if (draft.schoolName) schoolSelect.value = draft.schoolName;
+            }
+          }
+        }
+        if (draft.udise) udiseInput.value = draft.udise;
+        if (draft.fields) {
+          DRAFT_TEXT_FIELDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && draft.fields[id] !== undefined) el.value = draft.fields[id];
+          });
+        }
+        resetAllToggles();
+        checkDuplicateUdise();
+      } catch (e) {}
+    }
+
+    document.getElementById('schoolForm').addEventListener('input', scheduleDraftSave);
+    document.getElementById('schoolForm').addEventListener('change', scheduleDraftSave);
 
     // ================= EDIT & REVIEW MODE =================
     function cancelEditMode() {
       editingRecordId = null;
       existingDocUrl = '';
       existingPhotoUrl = '';
+      uploadedDriveCache = { rtcSig: '', docUrl: '', photoSig: '', photoUrl: '' };
+      clearFormDraft();
       document.getElementById('editModeBanner').style.display = 'none';
       submitBtn.textContent = 'ಮಾಹಿತಿ ಸಲ್ಲಿಸಿ (Submit)';
       unfreezeRepeatEntryFields();
@@ -2244,19 +2374,49 @@
       submitBtn.textContent = 'ಚಿತ್ರಗಳನ್ನು ಕಂಪ್ರೆಸ್ ಮಾಡಲಾಗುತ್ತಿದೆ...';
       status.style.display = 'none';
 
+      function showBusyWaitingStatus(attempt, maxAttempts, waitSec, isBusy) {
+        status.style.display = 'block';
+        status.className = 'waiting';
+        status.textContent =
+          '⏳ ' + (isBusy ? 'ಸರ್ವರ್‌ನಲ್ಲಿ ಹೆಚ್ಚಿನ ದಟ್ಟಣೆ ಇದೆ (Server Busy). ' : 'ಸಂಪರ್ಕ ನಿಧಾನವಾಗಿದೆ. ') +
+          'ದಯವಿಟ್ಟು ಪುಟವನ್ನು ಮುಚ್ಚಬೇಡಿ — ' + waitSec + ' ಸೆಕೆಂಡ್‌ನಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ (ಪ್ರಯತ್ನ ' +
+          attempt + '/' + maxAttempts + ')... ನಿಮ್ಮ ಮಾಹಿತಿ ಸುರಕ್ಷಿತವಾಗಿದೆ.';
+        submitBtn.textContent = '⏳ ದಯವಿಟ್ಟು ಕಾಯಿರಿ (' + attempt + '/' + maxAttempts + ')...';
+      }
+
       try {
         const udiseVal = document.getElementById('udise').value.trim();
         const schoolVal = document.getElementById('schoolName').value.trim();
 
-        const rtcObj = await readFileForDrive(document.getElementById('rtcFile').files[0], 'rtcFile');
-        const photoObj = await readFileForDrive(document.getElementById('photoFile').files[0], 'photoFile');
+        const rtcRawFile = document.getElementById('rtcFile').files[0] || null;
+        const photoRawFile = document.getElementById('photoFile').files[0] || null;
+        const rtcSig = rtcRawFile ? (rtcRawFile.name + '_' + rtcRawFile.size + '_' + rtcRawFile.lastModified) : '';
+        const photoSig = photoRawFile ? (photoRawFile.name + '_' + photoRawFile.size + '_' + photoRawFile.lastModified) : '';
 
-        let driveUrls = { docUrl: existingDocUrl || '', photoUrl: existingPhotoUrl || '' };
+        const needRtcUpload = rtcRawFile && (!uploadedDriveCache.docUrl || uploadedDriveCache.rtcSig !== rtcSig);
+        const needPhotoUpload = photoRawFile && (!uploadedDriveCache.photoUrl || uploadedDriveCache.photoSig !== photoSig);
+
+        const rtcObj = needRtcUpload ? await readFileForDrive(rtcRawFile, 'rtcFile') : null;
+        const photoObj = needPhotoUpload ? await readFileForDrive(photoRawFile, 'photoFile') : null;
+
+        let driveUrls = {
+          docUrl: (rtcSig && uploadedDriveCache.rtcSig === rtcSig && uploadedDriveCache.docUrl) ? uploadedDriveCache.docUrl : (existingDocUrl || ''),
+          photoUrl: (photoSig && uploadedDriveCache.photoSig === photoSig && uploadedDriveCache.photoUrl) ? uploadedDriveCache.photoUrl : (existingPhotoUrl || '')
+        };
+
         if (rtcObj || photoObj) {
           submitBtn.textContent = 'ಚಿತ್ರಗಳನ್ನು Google Drive ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...';
-          const uploaded = await uploadToGoogleDrive(udiseVal, schoolVal, rtcObj, photoObj);
-          if (uploaded.docUrl) driveUrls.docUrl = uploaded.docUrl;
-          if (uploaded.photoUrl) driveUrls.photoUrl = uploaded.photoUrl;
+          const uploaded = await uploadToGoogleDrive(udiseVal, schoolVal, rtcObj, photoObj, showBusyWaitingStatus);
+          if (uploaded.docUrl) {
+            driveUrls.docUrl = uploaded.docUrl;
+            uploadedDriveCache.rtcSig = rtcSig;
+            uploadedDriveCache.docUrl = uploaded.docUrl;
+          }
+          if (uploaded.photoUrl) {
+            driveUrls.photoUrl = uploaded.photoUrl;
+            uploadedDriveCache.photoSig = photoSig;
+            uploadedDriveCache.photoUrl = uploaded.photoUrl;
+          }
         }
 
         submitBtn.textContent = editingRecordId ? 'ಮಾಹಿತಿ ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ...' : 'ಮಾಹಿತಿ Supabase ಗೆ ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ...';
@@ -2315,17 +2475,28 @@
 
         const wasEditing = editingRecordId !== null;
         let dbError = null;
-        if (wasEditing) {
-          const { error } = await supabaseClient
-            .from('school_property_records')
-            .update(payload)
-            .eq('id', editingRecordId);
-          dbError = error;
-        } else {
-          const { error } = await supabaseClient
-            .from('school_property_records')
-            .insert([payload]);
-          dbError = error;
+        for (let dbAttempt = 1; dbAttempt <= 3; dbAttempt++) {
+          try {
+            if (wasEditing) {
+              const { error } = await supabaseClient
+                .from('school_property_records')
+                .update(payload)
+                .eq('id', editingRecordId);
+              dbError = error;
+            } else {
+              const { error } = await supabaseClient
+                .from('school_property_records')
+                .insert([payload]);
+              dbError = error;
+            }
+            if (!dbError) break;
+          } catch (netErr) {
+            dbError = netErr;
+          }
+          if (dbAttempt < 3) {
+            showBusyWaitingStatus(dbAttempt, 3, dbAttempt * 2, true);
+            await new Promise(r => setTimeout(r, dbAttempt * 2000));
+          }
         }
 
         submitBtn.disabled = false;
@@ -2333,8 +2504,11 @@
         status.style.display = 'block';
 
         if (dbError) {
+          saveFormDraftNow();
           status.className = 'error';
-          status.textContent = 'ದೋಷ: ' + dbError.message;
+          status.innerHTML =
+            '⚠️ ಸರ್ವರ್ ಕಾರ್ಯನಿರತವಾಗಿದೆ / ಇಂಟರ್ನೆಟ್ ದೋಷ: ' + escHtml(dbError.message || dbError) + '<br>' +
+            '<strong>ನಿಮ್ಮ ಎಲ್ಲಾ ಮಾಹಿತಿ ಸುರಕ್ಷಿತವಾಗಿದೆ (ಕಳೆದುಹೋಗಿಲ್ಲ).</strong> ದಯವಿಟ್ಟು 10 ಸೆಕೆಂಡ್ ಕಾಯ್ದು ಪುನಃ <strong>ಮಾಹಿತಿ ಸಲ್ಲಿಸಿ (Submit)</strong> ಬಟನ್ ಒತ್ತಿ.';
         } else {
           if (!wasEditing) {
             udiseCountsMap[udiseVal] = (udiseCountsMap[udiseVal] || 0) + 1;
@@ -2364,6 +2538,8 @@
           editingRecordId = null;
           existingDocUrl = '';
           existingPhotoUrl = '';
+          uploadedDriveCache = { rtcSig: '', docUrl: '', photoSig: '', photoUrl: '' };
+          clearFormDraft();
           document.getElementById('editModeBanner').style.display = 'none';
 
           reportLoaded = false;
@@ -2400,11 +2576,14 @@
           }
         }
       } catch (err) {
+        saveFormDraftNow();
         submitBtn.disabled = false;
         submitBtn.textContent = editingRecordId ? 'ಮಾಹಿತಿ ನವೀಕರಿಸಿ (Update Submission)' : 'ಮಾಹಿತಿ ಸಲ್ಲಿಸಿ (Submit)';
         status.style.display = 'block';
         status.className = 'error';
-        status.textContent = 'ದೋಷ: ' + (err.message || err);
+        status.innerHTML =
+          '⚠️ ' + escHtml(err.message || err) + '<br>' +
+          '<strong>ನಿಮ್ಮ ಎಲ್ಲಾ ಮಾಹಿತಿ ಸುರಕ್ಷಿತವಾಗಿದೆ (ಕಳೆದುಹೋಗಿಲ್ಲ).</strong> ದಯವಿಟ್ಟು 10-15 ಸೆಕೆಂಡ್ ಕಾಯ್ದು ಪುನಃ <strong>ಮಾಹಿತಿ ಸಲ್ಲಿಸಿ (Submit)</strong> ಬಟನ್ ಒತ್ತಿ.';
       }
     });
 
@@ -3365,6 +3544,7 @@
     function initStartupUi() {
       toggleRemainingQuestions(false);
       updateClosedSchoolFields();
+      restoreFormDraftIfAvailable();
       openStartupReminder();
     }
 
