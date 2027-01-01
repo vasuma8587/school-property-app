@@ -65,6 +65,7 @@
     input[type="file"] { padding: 8px; background: #f8fafc; border: 1px dashed #64748b; cursor: pointer; font-size: 13px; }
     .img-preview-box { margin-top: 8px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .img-preview-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid #94a3b8; flex-shrink: 0; background: #fff; }
+    .pdf-preview-badge { width: 64px; height: 64px; border-radius: 6px; border: 1px solid #fca5a5; flex-shrink: 0; background: #fee2e2; color: #991b1b; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.2; }
     .img-preview-meta { flex: 1; min-width: 0; font-size: 12px; color: #1e293b; line-height: 1.45; overflow: hidden; }
     .img-preview-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
     .img-preview-size { color: #065f46; margin-top: 2px; }
@@ -489,9 +490,9 @@
         <div class="section-title">E. ದಾಖಲೆಗಳು ಮತ್ತು ಸ್ಥಳೀಯ ಜಿಯೋಟ್ಯಾಗ್</div>
         <div class="grid">
           <div class="field">
-            <label>ಪಹಣಿ / ಇ-ಖಾತಾ ಪ್ರತಿ (Image Upload) <span class="req">*</span></label>
-            <input type="file" id="rtcFile" accept="image/*" required>
-            <span class="hint">ಚಿತ್ರ ಆಯ್ಕೆಮಾಡಿ (500 KB ಗಿಂತ ಹೆಚ್ಚಿದ್ದರೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಂಪ್ರೆಸ್ ಆಗುತ್ತದೆ)</span>
+            <label>ಪಹಣಿ / ಇ-ಖಾತಾ ಪ್ರತಿ (Image / PDF Upload) <span class="req">*</span></label>
+            <input type="file" id="rtcFile" accept="image/*,application/pdf,.pdf" required>
+            <span class="hint">ಚಿತ್ರ ಅಥವಾ PDF ಆಯ್ಕೆಮಾಡಿ (ಚಿತ್ರ 500 KB ಗಿಂತ ಹೆಚ್ಚಿದ್ದರೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಂಪ್ರೆಸ್ ಆಗುತ್ತದೆ; PDF ಗರಿಷ್ಠ 500 KB)</span>
             <div id="rtcPreview" class="img-preview-box" style="display:none;"></div>
           </div>
           <div class="field">
@@ -699,7 +700,7 @@
           <ol>
             <li><strong>ಪ್ರತಿ ಆಸ್ತಿಗೆ ಒಂದು ನಮೂದು:</strong> ಒಂದು ಶಾಲೆಗೆ ಹಲವು ಸರ್ವೆ ನಂಬರ್‌ಗಳಿದ್ದರೆ, ಪ್ರತಿ ಆಸ್ತಿಗೆ ಪ್ರತ್ಯೇಕವಾಗಿ ಸಲ್ಲಿಸಿ (ಒಂದೇ UDISE ಕೋಡ್‌ಗೆ ಗರಿಷ್ಠ <strong>5</strong> ನಮೂದುಗಳು).</li>
             <li><strong>ಸ್ವಂತ ಕಟ್ಟಡ &amp; ಜಾಗ ಇಲ್ಲದಿದ್ದರೆ:</strong> ಕಾಲಂ K (ಸ್ವಂತ ಕಟ್ಟಡ) ಮತ್ತು ಕಾಲಂ M (ಜಾಗ ಮಂಜೂರು) ಎರಡಕ್ಕೂ <strong>"ಇಲ್ಲ"</strong> ಆಯ್ಕೆಮಾಡಿದರೆ, ಉಳಿದ ಪ್ರಶ್ನೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ಬಂಧಿಸಲ್ಪಡುತ್ತವೆ. ನೀವು ನೇರವಾಗಿ <strong>Submit</strong> ಮಾಡಬಹುದು.</li>
-            <li><strong>ಚಿತ್ರಗಳ ಗಾತ್ರ:</strong> ಪಹಣಿ / ಇ-ಖಾತಾ ಮತ್ತು ಆಸ್ತಿ ಫೋಟೋ ತಲಾ <strong>500 KB ಗಿಂತ ಕಡಿಮೆ</strong> ಇರಬೇಕು.</li>
+            <li><strong>ದಾಖಲೆ ಮತ್ತು ಫೋಟೋ ಗಾತ್ರ:</strong> ಪಹಣಿ / ಇ-ಖಾತಾ (ಚಿತ್ರ ಅಥವಾ PDF) ಮತ್ತು ಆಸ್ತಿ ಫೋಟೋ ತಲಾ <strong>500 KB ಗಿಂತ ಕಡಿಮೆ</strong> ಇರಬೇಕು.</li>
             <li><strong>GPS / Geotag:</strong> ಶಾಲಾ ಆಸ್ತಿಯ ಸ್ಥಳದಲ್ಲೇ ನಿಂತು ಮೊಬೈಲ್ Location ಆನ್ ಮಾಡಿ Geotag ಪಡೆಯಿರಿ.</li>
           </ol>
           <p class="manual-link-line">
@@ -1938,9 +1939,14 @@
       );
     }
 
-    // ================= FILE READERS, COMPRESSION (<500 KB), PREVIEW & DRIVE UPLOAD =================
+    // ================= FILE READERS, COMPRESSION (<500 KB), PDF SUPPORT, PREVIEW & DRIVE UPLOAD =================
     const MAX_IMAGE_BYTES = 500 * 1024; // 500 KB
     const compressedImageCache = { rtcFile: null, photoFile: null };
+
+    function isPdfFile(file) {
+      if (!file) return false;
+      return file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+    }
 
     function formatBytes(bytes) {
       if (!bytes && bytes !== 0) return '';
@@ -1957,7 +1963,7 @@
           mimeType: mimeType,
           base64: reader.result.split(',')[1]
         });
-        reader.onerror = () => reject(new Error('ಚಿತ್ರವನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.'));
+        reader.onerror = () => reject(new Error('ಫೈಲ್ ಅನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.'));
         reader.readAsDataURL(blob);
       });
     }
@@ -1974,11 +1980,26 @@
     function compressImageUnder500KB(file) {
       return new Promise((resolve, reject) => {
         if (!file) return resolve(null);
+
+        if (isPdfFile(file)) {
+          if (file.size > MAX_IMAGE_BYTES) {
+            return reject(new Error('PDF ಫೈಲ್ ಗಾತ್ರ 500 KB ಗಿಂತ ಕಡಿಮೆ ಇರಬೇಕು (ಪ್ರಸ್ತುತ ಗಾತ್ರ: ' + formatBytes(file.size) + ').'));
+          }
+          return blobToBase64Obj(file, file.name, 'application/pdf').then((obj) => {
+            obj.originalSize = file.size;
+            obj.compressedSize = file.size;
+            obj.wasCompressed = false;
+            obj.isPdf = true;
+            resolve(obj);
+          }, reject);
+        }
+
         if (file.size <= MAX_IMAGE_BYTES) {
           return blobToBase64Obj(file, file.name, file.type || 'image/jpeg').then((obj) => {
             obj.originalSize = file.size;
             obj.compressedSize = file.size;
             obj.wasCompressed = false;
+            obj.isPdf = false;
             resolve(obj);
           }, reject);
         }
@@ -2025,6 +2046,7 @@
             compressedObj.originalSize = file.size;
             compressedObj.compressedSize = blob.size;
             compressedObj.wasCompressed = true;
+            compressedObj.isPdf = false;
             resolve(compressedObj);
           } catch (err) {
             reject(err);
@@ -2063,6 +2085,13 @@
         return;
       }
 
+      if (inputId === 'photoFile' && isPdfFile(file)) {
+        inputEl.value = '';
+        clearImagePreview(inputId, previewId);
+        alert('ಆಸ್ತಿ ಫೋಟೋಗೆ ಕೇವಲ ಚಿತ್ರ (Image) ಮಾತ್ರ ಆಯ್ಕೆಮಾಡಿ.');
+        return;
+      }
+
       compressedImageCache[inputId] = null;
       if (inputId === 'rtcFile') {
         uploadedDriveCache.rtcSig = '';
@@ -2072,7 +2101,9 @@
         uploadedDriveCache.photoUrl = '';
       }
       box.style.display = 'flex';
-      box.innerHTML = '<span class="img-preview-loading">ಚಿತ್ರವನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ (Compressing)...</span>';
+      box.innerHTML = '<span class="img-preview-loading">' +
+        (isPdfFile(file) ? 'PDF ಫೈಲ್ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...' : 'ಚಿತ್ರವನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ (Compressing)...') +
+        '</span>';
 
       try {
         const result = await compressImageUnder500KB(file);
@@ -2086,14 +2117,26 @@
 
         const origText = formatBytes(result.originalSize);
         const compText = formatBytes(result.compressedSize);
-        const sizeLabel = result.wasCompressed
-          ? 'ಮೂಲ ಗಾತ್ರ: ' + origText + ' → <strong>ಕಂಪ್ರೆಸ್ ಆದ ಗಾತ್ರ: ' + compText + '</strong>'
-          : '<strong>ಚಿತ್ರದ ಗಾತ್ರ: ' + compText + '</strong> (500 KB ಒಳಗಿದೆ)';
+        let sizeLabel;
+        if (result.isPdf) {
+          sizeLabel = '<strong>PDF ಗಾತ್ರ: ' + compText + '</strong> (500 KB ಒಳಗಿದೆ)';
+        } else if (result.wasCompressed) {
+          sizeLabel = 'ಮೂಲ ಗಾತ್ರ: ' + origText + ' → <strong>ಕಂಪ್ರೆಸ್ ಆದ ಗಾತ್ರ: ' + compText + '</strong>';
+        } else {
+          sizeLabel = '<strong>ಚಿತ್ರದ ಗಾತ್ರ: ' + compText + '</strong> (500 KB ಒಳಗಿದೆ)';
+        }
 
-        const img = document.createElement('img');
-        img.className = 'img-preview-thumb';
-        img.alt = 'Thumbnail Preview';
-        img.src = 'data:' + result.mimeType + ';base64,' + result.base64;
+        let thumbEl;
+        if (result.isPdf) {
+          thumbEl = document.createElement('div');
+          thumbEl.className = 'pdf-preview-badge';
+          thumbEl.textContent = '📄 PDF';
+        } else {
+          thumbEl = document.createElement('img');
+          thumbEl.className = 'img-preview-thumb';
+          thumbEl.alt = 'Thumbnail Preview';
+          thumbEl.src = 'data:' + result.mimeType + ';base64,' + result.base64;
+        }
 
         const meta = document.createElement('div');
         meta.className = 'img-preview-meta';
@@ -2104,19 +2147,20 @@
         clearBtn.type = 'button';
         clearBtn.className = 'btn-img-clear';
         clearBtn.textContent = '✕ ತೆರವು / Clear';
-        clearBtn.title = 'ಚಿತ್ರವನ್ನು ತೆರವುಗೊಳಿಸಿ / Clear or retake photo';
+        clearBtn.title = 'ಫೈಲ್ ಅನ್ನು ತೆರವುಗೊಳಿಸಿ / Clear file';
         clearBtn.addEventListener('click', () => {
           inputEl.value = '';
           clearImagePreview(inputId, previewId);
         });
 
         box.innerHTML = '';
-        box.appendChild(img);
+        box.appendChild(thumbEl);
         box.appendChild(meta);
         box.appendChild(clearBtn);
       } catch (err) {
+        if (inputEl) inputEl.value = '';
         clearImagePreview(inputId, previewId);
-        alert('ಚಿತ್ರ ದೋಷ: ' + (err.message || err));
+        alert('ಫೈಲ್ ದೋಷ: ' + (err.message || err));
       }
     }
 
@@ -2125,6 +2169,9 @@
 
     async function readFileForDrive(file, inputId) {
       if (!file) return null;
+      if (inputId === 'photoFile' && isPdfFile(file)) {
+        throw new Error('ಆಸ್ತಿ ಫೋಟೋಗೆ ಕೇವಲ ಚಿತ್ರ (Image) ಮಾತ್ರ ಆಯ್ಕೆಮಾಡಿ.');
+      }
       if (inputId && compressedImageCache[inputId]) {
         return compressedImageCache[inputId];
       }
@@ -2151,7 +2198,7 @@
               if (typeof onBusyWait === 'function') onBusyWait(attempt, 3, attempt * 2, true);
               await new Promise(r => setTimeout(r, attempt * 2000));
             } else {
-              throw new Error('ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ದೋಷ (10 ಸೆಕೆಂಡ್ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ): ' + (err.message || err));
+              throw new Error('ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ದೋಷ (10 ಸೆಕೆಂಡ್ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ): ' + (err.message || err));
             }
           }
         }
@@ -2373,7 +2420,7 @@
 
       const status = document.getElementById('status');
       submitBtn.disabled = true;
-      submitBtn.textContent = 'ಚಿತ್ರಗಳನ್ನು ಕಂಪ್ರೆಸ್ ಮಾಡಲಾಗುತ್ತಿದೆ...';
+      submitBtn.textContent = 'ಫೈಲ್‌ಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...';
       status.style.display = 'none';
 
       function showBusyWaitingStatus(attempt, maxAttempts, waitSec, isBusy) {
@@ -2407,7 +2454,7 @@
         };
 
         if (rtcObj || photoObj) {
-          submitBtn.textContent = 'ಚಿತ್ರಗಳನ್ನು Google Drive ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...';
+          submitBtn.textContent = 'ಫೈಲ್‌ಗಳನ್ನು Google Drive ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...';
           const uploaded = await uploadToGoogleDrive(udiseVal, schoolVal, rtcObj, photoObj, showBusyWaitingStatus);
           if (uploaded.docUrl) {
             driveUrls.docUrl = uploaded.docUrl;
